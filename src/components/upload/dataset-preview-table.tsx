@@ -1,98 +1,84 @@
 'use client';
 
 import { Maximize2 } from 'lucide-react';
-import { getBangladeshiStudentName } from '@/lib/student-names';
+import type { CsvPreviewRow } from '@/lib/csv-parser';
 
-export interface PreviewRow {
-  id: string;
-  name: string;
-  quiz: string;
-  assign: string;
-  midterm: string;
-  final: string;
-  att: string;
-  pres: string;
-  total: string;
-  gradeLabel: string;
-  gradeType: 'high-pass' | 'critical' | 'warning' | 'standard';
-  tierLabel: string;
-  tierType: 'low' | 'moderate' | 'critical';
-}
+export type PreviewRow = CsvPreviewRow;
 
 export const DEFAULT_PREVIEW_ROWS: PreviewRow[] = [
   {
     id: '232-15-072',
-    name: getBangladeshiStudentName('232-15-072'),
-    quiz: '13.5',
-    assign: '4.8',
-    midterm: '22.5',
-    final: '35.0',
-    att: '6.5',
-    pres: '7.5',
-    total: '89.8',
+    name: 'Ruhul Amin Badsha',
+    quiz: '10.6',
+    assign: '3.6',
+    midterm: '19.4',
+    final: '30.5',
+    att: '5.5',
+    pres: '5.9',
+    total: '75.5',
     gradeLabel: 'High Pass',
     gradeType: 'high-pass',
     tierLabel: 'Tier 1 (Low Risk)',
     tierType: 'low',
   },
   {
-    id: '241-33-118',
-    name: getBangladeshiStudentName('241-33-118'),
-    quiz: '5.5',
-    assign: '2.0',
-    midterm: '9.0',
-    final: '14.5',
-    att: '2.8',
-    pres: '3.2',
-    total: '37.0',
+    id: '253-15-214',
+    name: 'Ayesha Parvin',
+    quiz: '13.5',
+    assign: '4.6',
+    midterm: '22.8',
+    final: '36.2',
+    att: '6.8',
+    pres: '7.4',
+    total: '91.3',
+    gradeLabel: 'High Pass',
+    gradeType: 'high-pass',
+    tierLabel: 'Tier 1 (Low Risk)',
+    tierType: 'low',
+  },
+  {
+    id: '253-15-502',
+    name: 'Mst. Fatema Sultana',
+    quiz: '12.6',
+    assign: '4.4',
+    midterm: '21.7',
+    final: '34.6',
+    att: '5.5',
+    pres: '7.1',
+    total: '85.9',
+    gradeLabel: 'High Pass',
+    gradeType: 'high-pass',
+    tierLabel: 'Tier 1 (Low Risk)',
+    tierType: 'low',
+  },
+  {
+    id: '253-33-343',
+    name: 'Raisa Sultana',
+    quiz: '4.2',
+    assign: '1.8',
+    midterm: '10.1',
+    final: '16.5',
+    att: '3.1',
+    pres: '3.9',
+    total: '39.6',
     gradeLabel: 'Critical Deficit',
     gradeType: 'critical',
     tierLabel: 'Tier 4 (Critical)',
     tierType: 'critical',
   },
   {
-    id: '251-15-204',
-    name: getBangladeshiStudentName('251-15-204'),
-    quiz: '10.5',
-    assign: '3.5',
-    midterm: '16.5',
-    final: '26.0',
-    att: '5.2',
-    pres: '5.8',
-    total: '67.5',
+    id: '241-11-946',
+    name: 'Ariful Ahmed',
+    quiz: '8.7',
+    assign: '3.1',
+    midterm: '16.3',
+    final: '26.2',
+    att: '4.8',
+    pres: '5.2',
+    total: '64.3',
     gradeLabel: 'Standard Pass',
     gradeType: 'standard',
     tierLabel: 'Tier 2 (Moderate)',
-    tierType: 'moderate',
-  },
-  {
-    id: '233-11-309',
-    name: getBangladeshiStudentName('233-11-309'),
-    quiz: '14.5',
-    assign: '5.0',
-    midterm: '24.0',
-    final: '38.0',
-    att: '6.8',
-    pres: '7.8',
-    total: '96.1',
-    gradeLabel: 'High Pass',
-    gradeType: 'high-pass',
-    tierLabel: 'Tier 1 (Low Risk)',
-    tierType: 'low',
-  },
-  {
-    id: '262-35-145',
-    name: getBangladeshiStudentName('262-35-145'),
-    quiz: '8.0',
-    assign: '2.5',
-    midterm: '12.0',
-    final: '21.0',
-    att: '4.2',
-    pres: '4.5',
-    total: '52.2',
-    gradeLabel: 'At-Risk',
-    gradeType: 'warning',
-    tierLabel: 'Tier 3 (High Risk)',
     tierType: 'moderate',
   },
 ];

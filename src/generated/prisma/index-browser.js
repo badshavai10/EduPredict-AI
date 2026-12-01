@@ -163,6 +163,7 @@ exports.Prisma.VerificationTokenScalarFieldEnum = {
 exports.Prisma.StudentScalarFieldEnum = {
   id: 'id',
   studentCode: 'studentCode',
+  name: 'name',
   department: 'department',
   currentSemester: 'currentSemester',
   cumulativeGpa: 'cumulativeGpa',

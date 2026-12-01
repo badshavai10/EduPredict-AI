@@ -125,11 +125,12 @@ model VerificationToken {
 // Student Profile & Academic Telemetry
 // ==========================================
 model Student {
-  id              String @id @default(cuid())
-  studentCode     String @unique
+  id              String  @id @default(cuid())
+  studentCode     String  @unique
+  name            String?
   department      String
-  currentSemester Int    @default(4)
-  cumulativeGpa   Float  @default(3.00)
+  currentSemester Int     @default(4)
+  cumulativeGpa   Float   @default(3.00)
 
   // Exact 100-Mark Components
   quiz         Float @default(0.0) // 0–15 marks

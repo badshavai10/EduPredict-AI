@@ -1,67 +1,63 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import Papa from 'papaparse';
-import {
-  formatUniversityStudentId,
-  getBangladeshiStudentName,
-  getNameInitials,
-} from '../src/lib/student-names';
+import { parseStudentAcademicCsv } from '../src/lib/csv-parser';
+import { resolveStudentAcademicCsvPath } from '../src/lib/survey-file';
+import { getNameInitials } from '../src/lib/student-names';
 
-interface SampleStudentRow {
-  studentCode: string;
-  department: string;
-  currentSemester: string;
-  cumulativeGpa: string;
-  quiz: string;
-  assignment: string;
-  midterm: string;
-  final: string;
-  attendance: string;
-  presentation: string;
-  totalScore: string;
-  attendanceRate: string;
-  weeklyStudyHours: string;
-  finalOutcome: string;
+const csvPath = resolveStudentAcademicCsvPath();
+if (!csvPath) {
+  console.error('Error: Could not find Student_Academic.csv');
+  process.exit(1);
 }
 
-const csvPath = path.resolve(process.cwd(), 'data/sample_students.csv');
 const rawContent = fs.readFileSync(csvPath, 'utf8');
-const parsed = Papa.parse<SampleStudentRow>(rawContent, {
-  header: true,
-  skipEmptyLines: true,
-});
+const parsed = parseStudentAcademicCsv(rawContent);
 
-console.log(`Processing ${parsed.data.length} real students for cohort data...`);
+console.log(`Processing ${parsed.totalRows} rows from ${csvPath}...`);
 
-const cohortRecords = parsed.data.map((row, idx) => {
-  const code = formatUniversityStudentId(row.studentCode, idx);
-  const fullName = getBangladeshiStudentName(code);
-  const dept = row.department || 'Computer Science';
-  const semester = parseInt(row.currentSemester, 10) || 4;
-  const gpa = parseFloat(row.cumulativeGpa) || 3.0;
-  const quiz = parseFloat(row.quiz) || 10.0;
-  const assignment = parseFloat(row.assignment) || 3.5;
-  const midterm = parseFloat(row.midterm) || 18.0;
-  const final = parseFloat(row.final) || 28.0;
-  const attendance = parseFloat(row.attendance) || 5.5;
-  const presentation = parseFloat(row.presentation) || 6.0;
-  const totalScore = parseFloat(row.totalScore) || (quiz + assignment + midterm + final + attendance + presentation);
-  const attendanceRate = parseFloat(row.attendanceRate) || 80.0;
-  const weeklyStudyHours = parseFloat(row.weeklyStudyHours) || 15.0;
+// Select a balanced 120-student cohort from the 5,000 rows for fast client rendering
+// Always keep the top 15 rows (including Ruhul Amin Badsha, Ayesha Parvin, Raisa Sultana)
+// plus diverse CRITICAL/HIGH, MEDIUM, and LOW tier representatives.
+const topRows = parsed.records.slice(0, 15);
+const usedCodes = new Set(topRows.map((r) => r.studentCode));
+
+const extraHigh = parsed.records
+  .filter((r) => !usedCodes.has(r.studentCode) && (r.currentRiskLevel === 'CRITICAL' || r.currentRiskLevel === 'HIGH'))
+  .slice(0, 30);
+extraHigh.forEach((r) => usedCodes.add(r.studentCode));
+
+const extraMedium = parsed.records
+  .filter((r) => !usedCodes.has(r.studentCode) && r.currentRiskLevel === 'MEDIUM')
+  .slice(0, 35);
+extraMedium.forEach((r) => usedCodes.add(r.studentCode));
+
+const extraLow = parsed.records
+  .filter((r) => !usedCodes.has(r.studentCode) && r.currentRiskLevel === 'LOW')
+  .slice(0, 40);
+
+const selectedRecords = [...topRows, ...extraHigh, ...extraMedium, ...extraLow];
+
+const cohortRecords = selectedRecords.map((row, idx) => {
+  const code = row.studentCode;
+  const fullName = row.name;
+  const dept = row.department;
+  const semester = row.currentSemester;
+  const gpa = row.cumulativeGpa;
+  const { quiz, assignment, midterm, final, attendance, presentation, totalScore, attendanceRate, weeklyStudyHours } = row;
 
   let riskStatus: 'High' | 'Medium' | 'Safe';
   let riskScore: number;
   let riskClassPill: string;
 
-  if (totalScore < 45 || attendance < 3.5) {
+  if (row.currentRiskLevel === 'CRITICAL') {
     riskStatus = 'High';
     riskScore = Math.min(95.0, Math.round((100 - totalScore) * 10) / 10);
     riskClassPill = `Tier 4 Critical Deficit (${riskScore}% Risk)`;
-  } else if (totalScore < 60) {
+  } else if (row.currentRiskLevel === 'HIGH') {
     riskStatus = 'High';
     riskScore = Math.min(88.0, Math.round((100 - totalScore) * 10) / 10);
     riskClassPill = `Tier 3 High Risk (${riskScore}% Risk)`;
-  } else if (totalScore < 75) {
+  } else if (row.currentRiskLevel === 'MEDIUM') {
     riskStatus = 'Medium';
     riskScore = Math.min(65.0, Math.round((80 - totalScore + 30) * 10) / 10);
     riskClassPill = `Tier 2 Moderate Risk (${riskScore}% Risk)`;
@@ -130,9 +126,8 @@ const cohortRecords = parsed.data.map((row, idx) => {
   };
 });
 
-const fileHeader = `// Generated real student cohort data (100 university records)
-// Derived directly from data/sample_students.csv (Student_Academy survey)
-// All demo/fictitious students removed in favor of real student cohort.
+const fileHeader = `// Generated cohort data derived from the 5,000-row Student_Academic.csv survey
+// Uses exact student full names and university Student IDs (XXX-XX-XXX).
 
 export interface RealStudentCohortRecord {
   id: string;
@@ -180,4 +175,4 @@ if (!fs.existsSync(path.dirname(outputPath))) {
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 }
 fs.writeFileSync(outputPath, fileHeader);
-console.log(`✓ Wrote ${cohortRecords.length} real student cohort records to ${outputPath}`);
+console.log(`✓ Wrote ${cohortRecords.length} student cohort records to ${outputPath}`);

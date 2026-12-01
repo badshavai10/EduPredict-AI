@@ -7,7 +7,6 @@ import {
   History,
   Info,
 } from 'lucide-react';
-import Papa from 'papaparse';
 import { useState } from 'react';
 import {
   DatasetPreviewTable,
@@ -18,98 +17,16 @@ import { IngestionMetricsGrid } from '@/components/upload/ingestion-metrics-grid
 import { InteractiveColumnMapping } from '@/components/upload/interactive-column-mapping';
 import { UploadActionFooter } from '@/components/upload/upload-action-footer';
 import { UploadDropzone } from '@/components/upload/upload-dropzone';
-import { formatUniversityStudentId, getBangladeshiStudentName } from '@/lib/student-names';
-
-function pickRowField(row: Record<string, unknown>, candidates: string[]): string {
-  const entries = Object.entries(row);
-  for (const candidate of candidates) {
-    const target = candidate.toLowerCase().replace(/[^a-z0-9]/g, '');
-    const match = entries.find(
-      ([key]) => key.toLowerCase().replace(/[^a-z0-9]/g, '') === target
-    );
-    if (match && match[1] !== undefined && match[1] !== null && String(match[1]).trim() !== '') {
-      return String(match[1]).trim();
-    }
-  }
-  return '';
-}
-
-function buildPreviewRow(row: Record<string, unknown>, idx: number): PreviewRow {
-  const rawId = pickRowField(row, [
-    'Student ID',
-    'student_id',
-    'studentCode',
-    'STUD_ID',
-    'studentId',
-    'id',
-  ]);
-  const studentId = rawId
-    ? /^\d{3}-\d{2}-\d{3}$/.test(rawId)
-      ? rawId
-      : rawId
-    : formatUniversityStudentId(undefined, idx);
-
-  const rawName = pickRowField(row, ['Name', 'Student Name', 'student_name', 'fullName']);
-  const name = getBangladeshiStudentName(studentId, rawName);
-
-  const quizNum = Number.parseFloat(pickRowField(row, ['quiz', 'Quiz'])) || 0;
-  const assignNum = Number.parseFloat(pickRowField(row, ['assignment', 'assign', 'Assignment'])) || 0;
-  const midNum = Number.parseFloat(pickRowField(row, ['midterm', 'mid', 'Midterm'])) || 0;
-  const finalNum = Number.parseFloat(pickRowField(row, ['final', 'Final'])) || 0;
-  const attNum = Number.parseFloat(pickRowField(row, ['attendance', 'att', 'Attendance'])) || 0;
-  const presNum = Number.parseFloat(pickRowField(row, ['presentation', 'pres', 'Presentation'])) || 0;
-  const rawTotal = Number.parseFloat(pickRowField(row, ['totalScore', 'total', 'Total']));
-  const totalNum = Number.isFinite(rawTotal)
-    ? rawTotal
-    : quizNum + assignNum + midNum + finalNum + attNum + presNum;
-
-  let gradeLabel = 'Standard Pass';
-  let gradeType: PreviewRow['gradeType'] = 'standard';
-  let tierLabel = 'Tier 2 (Moderate)';
-  let tierType: PreviewRow['tierType'] = 'moderate';
-
-  if (totalNum >= 75) {
-    gradeLabel = 'High Pass';
-    gradeType = 'high-pass';
-    tierLabel = 'Tier 1 (Low Risk)';
-    tierType = 'low';
-  } else if (totalNum < 45 || attNum < 3.0) {
-    gradeLabel = 'Critical Deficit';
-    gradeType = 'critical';
-    tierLabel = 'Tier 4 (Critical)';
-    tierType = 'critical';
-  } else if (totalNum < 60) {
-    gradeLabel = 'At-Risk';
-    gradeType = 'warning';
-    tierLabel = 'Tier 3 (High Risk)';
-    tierType = 'moderate';
-  }
-
-  return {
-    id: studentId,
-    name,
-    quiz: quizNum.toFixed(1),
-    assign: assignNum.toFixed(1),
-    midterm: midNum.toFixed(1),
-    final: finalNum.toFixed(1),
-    att: attNum.toFixed(1),
-    pres: presNum.toFixed(1),
-    total: totalNum.toFixed(1),
-    gradeLabel,
-    gradeType,
-    tierLabel,
-    tierType,
-  };
-}
+import { parseStudentAcademicCsv } from '@/lib/csv-parser';
 
 export default function UploadDatasetPage() {
   const [file, setFile] = useState<{ name: string; size: string } | null>({
-    name: 'fall_semester_students_v2.csv',
-    size: '2.4 MB',
+    name: 'Student_Academic.csv',
+    size: '1.61 MB',
   });
-  const [progress, setProgress] = useState(98);
+  const [progress, setProgress] = useState(100);
   const [previewRows, setPreviewRows] = useState<PreviewRow[]>(DEFAULT_PREVIEW_ROWS);
-  const [totalRowCount, setTotalRowCount] = useState<number>(100);
+  const [totalRowCount, setTotalRowCount] = useState<number>(5000);
 
   const handleFileSelect = (selectedFile: File) => {
     const sizeText =
@@ -125,26 +42,36 @@ export default function UploadDatasetPage() {
 
     selectedFile
       .text()
-      .then((csvText) => {
-        const parsed = Papa.parse<Record<string, unknown>>(csvText, {
-          header: true,
-          skipEmptyLines: true,
-        });
+      .then(async (csvText) => {
+        const parsed = parseStudentAcademicCsv(csvText);
+        if (parsed.totalRows > 0) {
+          setTotalRowCount(parsed.totalRows);
+          setPreviewRows(parsed.previewRows);
+        }
 
-        if (parsed.data && parsed.data.length > 0) {
-          setTotalRowCount(parsed.data.length);
-          setPreviewRows(parsed.data.slice(0, 8).map((row, idx) => buildPreviewRow(row, idx)));
+        // Also validate via API endpoint
+        const res = await fetch('/api/upload-dataset', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fileName: selectedFile.name, csvText }),
+        });
+        if (res.ok) {
+          const payload = await res.json();
+          if (payload?.success && payload?.data) {
+            setTotalRowCount(payload.data.totalRows);
+            setPreviewRows(payload.data.previewRows);
+          }
         }
       })
       .catch(() => {
-        // Keep current preview on non-CSV binary files
+        // Keep current preview if file is unreadable
       });
   };
 
   const handleRemove = () => {
     setFile(null);
     setPreviewRows(DEFAULT_PREVIEW_ROWS);
-    setTotalRowCount(100);
+    setTotalRowCount(5000);
   };
 
   return (

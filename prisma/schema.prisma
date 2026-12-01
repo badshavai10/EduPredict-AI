@@ -127,6 +127,7 @@ model VerificationToken {
 model Student {
   id              String    @id @default(cuid())
   studentCode     String    @unique
+  name            String?
   department      String
   currentSemester Int       @default(4)
   cumulativeGpa   Float     @default(3.00)
