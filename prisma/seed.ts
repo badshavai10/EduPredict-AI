@@ -1,6 +1,13 @@
 import 'dotenv/config';
 import { prisma } from '../src/lib/prisma';
-import type { RootCauseTag, RiskLevel, RecommendationType, RecommendationStatus, ModelAlgorithm, Role } from '@prisma/client';
+import type {
+  RootCauseTag,
+  RiskLevel,
+  RecommendationType,
+  RecommendationStatus,
+  ModelAlgorithm,
+  Role,
+} from '@prisma/client';
 
 interface SeedStudentData {
   studentCode: string;
