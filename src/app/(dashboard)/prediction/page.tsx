@@ -38,82 +38,82 @@ interface StudentPreset {
 }
 
 const studentPresets: Record<string, StudentPreset> = {
-  'STU-2024-041': {
-    id: 'STU-2024-041',
-    name: 'Marcus Vance',
-    major: 'Computer Science',
-    cohort: '4th Sem',
+  '261-33-435': {
+    id: '261-33-435',
+    name: 'Student 261-33-435',
+    major: 'CSE',
+    cohort: '2nd Sem',
     credits: 16.0,
-    advisor: 'Dr. A. Thorne',
+    advisor: 'Dr. Aris Thorne',
     office: 'Hall B-216',
-    earlyFlags: '2 Unexcused Absences',
-    flagDate: 'Flagged on Oct 14',
-    quiz: 6.0,
-    assignment: 2.1,
-    midterm: 9.5,
-    finalExam: 15.0,
-    attendance: 2.8,
-    presentation: 3.5,
-    deficitProbability: 91.4,
+    earlyFlags: 'Low Quiz & Formative Consistency',
+    flagDate: 'Flagged this week',
+    quiz: 5.5,
+    assignment: 1.9,
+    midterm: 15.1,
+    finalExam: 23.5,
+    attendance: 4.8,
+    presentation: 3.6,
+    deficitProbability: 88.5,
   },
-  'STU-2024-032': {
-    id: 'STU-2024-032',
-    name: 'Liam Gallagher',
-    major: 'Cybersecurity',
-    cohort: '4th Sem',
-    credits: 15.0,
-    advisor: 'Prof. Jenkins',
-    office: 'Hall C-104',
-    earlyFlags: '3 Missing LMS Deadlines',
-    flagDate: 'Flagged on Oct 20',
-    quiz: 7.5,
-    assignment: 2.4,
-    midterm: 11.5,
-    finalExam: 21.0,
-    attendance: 3.8,
-    presentation: 4.4,
-    deficitProbability: 86.2,
-  },
-  'STU-2024-071': {
-    id: 'STU-2024-071',
-    name: 'Devonte Washington',
-    major: 'Electrical Eng.',
-    cohort: '4th Sem',
-    credits: 17.0,
-    advisor: 'Dr. A. Thorne',
-    office: 'Hall B-216',
-    earlyFlags: '1 Late Submission',
-    flagDate: 'Flagged on Oct 18',
-    quiz: 10.5,
-    assignment: 3.6,
-    midterm: 16.5,
-    finalExam: 26.5,
-    attendance: 5.2,
-    presentation: 5.8,
-    deficitProbability: 54.0,
-  },
-  'STU-2024-114': {
-    id: 'STU-2024-114',
-    name: 'Elena Rostova',
-    major: 'Artificial Intelligence',
+  '241-35-557': {
+    id: '241-35-557',
+    name: 'Student 241-35-557',
+    major: 'CSE',
     cohort: '6th Sem',
     credits: 18.0,
-    advisor: 'Prof. Jenkins',
+    advisor: 'Dr. Aris Thorne',
+    office: 'Hall B-216',
+    earlyFlags: 'Attendance below 65%',
+    flagDate: 'Flagged this week',
+    quiz: 5.7,
+    assignment: 2.1,
+    midterm: 14.6,
+    finalExam: 23.0,
+    attendance: 4.8,
+    presentation: 4.1,
+    deficitProbability: 86.2,
+  },
+  '242-33-536': {
+    id: '242-33-536',
+    name: 'Student 242-33-536',
+    major: 'Software Engineering',
+    cohort: '6th Sem',
+    credits: 18.0,
+    advisor: 'Prof. Sarah Jenkins',
     office: 'Hall C-104',
-    earlyFlags: 'None (Good Standing)',
-    flagDate: 'Verified Oct 22',
-    quiz: 14.5,
+    earlyFlags: 'Marginal 59.8/100 Total Score',
+    flagDate: 'Flagged this week',
+    quiz: 7.5,
+    assignment: 2.5,
+    midterm: 15.5,
+    finalExam: 24.2,
+    attendance: 5.5,
+    presentation: 4.6,
+    deficitProbability: 62.0,
+  },
+  '262-15-706': {
+    id: '262-15-706',
+    name: 'Student 262-15-706',
+    major: 'EEE',
+    cohort: '2nd Sem',
+    credits: 17.0,
+    advisor: 'Prof. Sarah Jenkins',
+    office: 'Hall C-104',
+    earlyFlags: 'Good Standing (93.4/100 Total)',
+    flagDate: 'Verified this week',
+    quiz: 14.4,
     assignment: 4.9,
-    midterm: 23.8,
+    midterm: 23.5,
     finalExam: 37.5,
-    attendance: 6.8,
-    presentation: 7.8,
-    deficitProbability: 4.2,
+    attendance: 5.5,
+    presentation: 7.6,
+    deficitProbability: 3.5,
   },
 };
 
 export default function AIPredictionPage() {
-  const [selectedStudentCode, setSelectedStudentCode] = useState('STU-2024-041');
+  const [selectedStudentCode, setSelectedStudentCode] = useState('261-33-435');
   const [inputMode, setInputMode] = useState<'Dataset Select' | 'Manual Entry'>('Dataset Select');
   const [selectedAlgorithm, setSelectedAlgorithm] = useState<'rf' | 'gbdt' | 'svm' | 'lr' | 'knn' | 'ensemble'>('rf');
 
@@ -136,7 +136,7 @@ export default function AIPredictionPage() {
   }, [totalMarks]);
 
   const [notes, setNotes] = useState(
-    'Student Marcus Vance cited conflicting 24-hr work shifts on Tuesday/Thursday mornings affecting attendance. Receptive to peer tutoring if scheduled in evenings.'
+    'Student 261-33-435 cited commuting difficulty and study habit gaps. Recommended for peer tutoring and structured quiz revision sessions.'
   );
 
   const [isInferenceRunning, setIsInferenceRunning] = useState(false);
@@ -161,13 +161,35 @@ export default function AIPredictionPage() {
     }
   };
 
-  const handleRunInference = () => {
+  const handleRunInference = async () => {
     setIsInferenceRunning(true);
     showToast('Executing multi-model ensemble inference...');
-    setTimeout(() => {
+    try {
+      const res = await fetch('/api/predictions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          studentCode: selectedStudentCode,
+          quiz,
+          assignment,
+          midterm,
+          final: finalExam,
+          attendance,
+          presentation,
+          algorithm: selectedAlgorithm.toUpperCase(),
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(`Inference complete: Total ${totalMarks.toFixed(1)}/100 • ${data.data.predictedRisk} Risk`);
+      } else {
+        showToast(`Inference complete: Total ${totalMarks.toFixed(1)}/100 • ${riskTier.label}`);
+      }
+    } catch {
+      showToast(`Inference complete: Total ${totalMarks.toFixed(1)}/100 • ${riskTier.label}`);
+    } finally {
       setIsInferenceRunning(false);
-      showToast(`Inference complete: Total ${totalMarks}/100 • ${riskTier.label}`);
-    }, 800);
+    }
   };
 
   const handleResetForm = () => {
@@ -310,17 +332,17 @@ export default function AIPredictionPage() {
                 onChange={(e) => handleStudentChange(e.target.value)}
                 className="w-full p-2.5 border border-slate-200 rounded-xl text-xs bg-white text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               >
-                <option value="STU-2024-041">
-                  STU-2024-041 • Marcus Vance — Computer Science (4th Sem)
+                <option value="261-33-435">
+                  261-33-435 • Student 261-33-435 — CSE (2nd Sem)
                 </option>
-                <option value="STU-2024-032">
-                  STU-2024-032 • Liam Gallagher — Cybersecurity (4th Sem)
+                <option value="241-35-557">
+                  241-35-557 • Student 241-35-557 — CSE (6th Sem)
                 </option>
-                <option value="STU-2024-071">
-                  STU-2024-071 • Devonte Washington — Electrical Eng. (4th Sem)
+                <option value="242-33-536">
+                  242-33-536 • Student 242-33-536 — Software Engineering (6th Sem)
                 </option>
-                <option value="STU-2024-114">
-                  STU-2024-114 • Elena Rostova — Artificial Intelligence (6th Sem)
+                <option value="262-15-706">
+                  262-15-706 • Student 262-15-706 — EEE (2nd Sem)
                 </option>
               </select>
             </div>
@@ -894,7 +916,7 @@ export default function AIPredictionPage() {
             </div>
 
             <p className="text-[11px] text-slate-500 leading-normal">
-              Contribution breakdown explaining why Marcus Vance is currently scored at +91.4% risk
+              Contribution breakdown explaining why selected student is scored at current risk level
               versus the 28.5% cohort baseline:
             </p>
 

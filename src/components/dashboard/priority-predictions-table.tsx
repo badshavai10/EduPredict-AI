@@ -4,78 +4,25 @@ import { ChevronDown, ChevronRight, SlidersHorizontal } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 
-const priorityStudents = [
-  {
-    id: 'ST-1001',
-    name: 'Liam Johnson',
-    initials: 'LJ',
-    avatarBg: 'bg-red-100 text-red-700',
-    meta: 'Grade 11 • AP Biology',
-    attendance: '55.2%',
-    attendanceNote: '5 unexcused absences',
-    attendanceAlert: true,
-    gpa: '1.92',
-    tierLabel: 'Tier 3 (86%)',
-    tierType: 'critical',
-    action: 'Parent-Advisor Conference',
-  },
-  {
-    id: 'ST-1045',
-    name: 'Marcus Vance',
-    initials: 'MV',
-    avatarBg: 'bg-red-100 text-red-700',
-    meta: 'Grade 10 • Algebra II',
-    attendance: '64.8%',
-    attendanceNote: '4 unexcused absences',
-    attendanceAlert: true,
-    gpa: '2.10',
-    tierLabel: 'Tier 3 (89%)',
-    tierType: 'critical',
-    action: 'Attendance Contract Log',
-  },
-  {
-    id: 'ST-0972',
-    name: 'Sophia Patel',
-    initials: 'SP',
-    avatarBg: 'bg-amber-100 text-amber-700',
-    meta: 'Grade 12 • Chemistry',
-    attendance: '81.0%',
-    attendanceNote: '2 tardies this month',
-    attendanceAlert: false,
-    gpa: '2.68',
-    tierLabel: 'Tier 2 (67%)',
-    tierType: 'moderate',
-    action: 'Chemistry Peer Tutor',
-  },
-  {
-    id: 'ST-1022',
-    name: 'David Kim',
-    initials: 'DK',
-    avatarBg: 'bg-amber-100 text-amber-700',
-    meta: 'Grade 9 • English I',
-    attendance: '83.1%',
-    attendanceNote: '1 unexcused absence',
-    attendanceAlert: false,
-    gpa: '2.75',
-    tierLabel: 'Tier 2 (55%)',
-    tierType: 'moderate',
-    action: 'Study Skills Coaching',
-  },
-  {
-    id: 'ST-1104',
-    name: 'Emily Chen',
-    initials: 'EC',
-    avatarBg: 'bg-emerald-100 text-emerald-700',
-    meta: 'Grade 11 • World History',
-    attendance: '95.5%',
-    attendanceNote: 'Consistent on-time',
-    attendanceAlert: false,
-    gpa: '3.89',
-    tierLabel: 'Tier 1 (18%)',
-    tierType: 'low',
-    action: 'Maintain Current Plan',
-  },
-];
+import { REAL_STUDENT_COHORT } from '@/data/real-cohort-data';
+
+const priorityStudents = [...REAL_STUDENT_COHORT]
+  .sort((a, b) => b.riskScore - a.riskScore)
+  .slice(0, 6)
+  .map((s) => ({
+    id: s.code,
+    name: s.name,
+    initials: s.initials,
+    avatarBg: s.riskStatus === 'High' ? 'bg-red-100 text-red-700' : s.riskStatus === 'Medium' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700',
+    meta: `${s.cohort} • ${s.department}`,
+    attendance: `${s.attendanceRate.toFixed(1)}%`,
+    attendanceNote: s.attendanceRate < 70 ? `${s.unexcusedAbsences} unexcused absences` : s.attendanceRate < 85 ? '1 tardy this month' : 'Consistent on-time',
+    attendanceAlert: s.attendanceRate < 75,
+    gpa: s.gpa.toFixed(2),
+    tierLabel: s.riskClassPill,
+    tierType: (s.riskStatus === 'High' ? 'critical' : s.riskStatus === 'Medium' ? 'moderate' : 'low') as 'critical' | 'moderate' | 'low',
+    action: s.riskStatus === 'High' ? 'Advisor Intervention Session' : s.riskStatus === 'Medium' ? 'Peer Tutoring & Quiz Review' : 'Maintain Current Plan',
+  }));
 
 export function PriorityPredictionsTable() {
   const [filter, setFilter] = useState('All');

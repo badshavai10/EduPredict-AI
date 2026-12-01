@@ -25,7 +25,7 @@ export function compareModels(
     const { matrix } = computeConfusionMatrix(y_test, yPred);
 
     return {
-      algorithm: model.algorithm,
+      algorithm: model.algorithm || model.name,
       name: model.name,
       accuracy: computeAccuracy(y_test, yPred),
       precision: computePrecision(y_test, yPred),

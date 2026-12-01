@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
+import supabaseAdmin from '@/lib/supabase-admin';
 
 export async function GET(
   _req: Request,
@@ -7,14 +7,13 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const prediction = await prisma.prediction.findUnique({
-      where: { id },
-      include: {
-        student: true,
-        recommendations: true,
-      },
-    });
-    if (!prediction) {
+    const { data: prediction, error } = await supabaseAdmin
+      .from('predictions')
+      .select('*, students(*), recommendations(*)')
+      .eq('id', id)
+      .single();
+
+    if (error || !prediction) {
       return NextResponse.json({ success: false, error: 'Prediction not found' }, { status: 404 });
     }
     return NextResponse.json({ success: true, data: prediction });

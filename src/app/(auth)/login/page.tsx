@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Sparkles, CheckCircle2 } from 'lucide-react';
 
-type PortalContext = 'Advisor / Faculty' | 'Dept. Chair' | 'System Admin';
+type PortalContext = 'Student Portal' | 'Advisor / Faculty' | 'Dept. Chair' | 'System Admin';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -18,12 +18,22 @@ export default function LoginPage() {
   const [notification, setNotification] = useState<string | null>(null);
 
   // Quick fill demo credentials
-  const fillCredentials = (role: 'thorne' | 'admin') => {
-    if (role === 'thorne') {
-      setEmail('thorne@university.edu');
+  const fillCredentials = (role: 'student' | 'thorne' | 'chair' | 'admin') => {
+    if (role === 'student') {
+      setEmail('student@edupredict.ai');
+      setPassword('••••••••••••');
+      setPortalContext('Student Portal');
+      setNotification('Populated demo credentials for Student (Marcus Vance • 261-33-435)');
+    } else if (role === 'thorne') {
+      setEmail('advisor@edupredict.ai');
       setPassword('••••••••••••');
       setPortalContext('Advisor / Faculty');
       setNotification('Populated credentials for Dr. Aris Thorne (Advisor)');
+    } else if (role === 'chair') {
+      setEmail('chairman@edupredict.ai');
+      setPassword('••••••••••••');
+      setPortalContext('Dept. Chair');
+      setNotification('Populated credentials for Department Chairperson');
     } else {
       setEmail('admin@university.edu');
       setPassword('••••••••••••');
@@ -37,7 +47,11 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
     setTimeout(() => {
-      router.push('/dashboard');
+      if (portalContext === 'Student Portal' || email === 'student@edupredict.ai') {
+        router.push('/my-progress');
+      } else {
+        router.push('/dashboard');
+      }
     }, 600);
   };
 
@@ -45,7 +59,11 @@ export default function LoginPage() {
     setIsLoading(true);
     setNotification('Connecting to University SSO (Canvas / Okta)...');
     setTimeout(() => {
-      router.push('/dashboard');
+      if (portalContext === 'Student Portal') {
+        router.push('/my-progress');
+      } else {
+        router.push('/dashboard');
+      }
     }, 800);
   };
 
@@ -254,23 +272,28 @@ export default function LoginPage() {
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Select Portal Context
               </label>
-              <div className="bg-slate-100 p-1 rounded-lg grid grid-cols-3 gap-1 border border-slate-200">
-                {(['Advisor / Faculty', 'Dept. Chair', 'System Admin'] as PortalContext[]).map(
-                  (tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => setPortalContext(tab)}
-                      className={`py-1.5 text-xs rounded-md transition-all font-medium text-center ${
-                        portalContext === tab
-                          ? 'bg-white text-slate-900 shadow-sm font-semibold'
-                          : 'text-slate-500 hover:text-slate-800'
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  )
-                )}
+              <div className="bg-slate-100 p-1 rounded-lg grid grid-cols-2 sm:grid-cols-4 gap-1 border border-slate-200">
+                {(
+                  [
+                    'Student Portal',
+                    'Advisor / Faculty',
+                    'Dept. Chair',
+                    'System Admin',
+                  ] as PortalContext[]
+                ).map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setPortalContext(tab)}
+                    className={`py-1.5 px-1 text-xs rounded-md transition-all font-medium text-center ${
+                      portalContext === tab
+                        ? 'bg-white text-slate-900 shadow-sm font-semibold'
+                        : 'text-slate-500 hover:text-slate-800'
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -384,15 +407,29 @@ export default function LoginPage() {
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => fillCredentials('thorne')}
-                className="py-1.5 px-2 bg-white hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs font-medium rounded-lg transition shadow-2xs text-center"
+                onClick={() => fillCredentials('student')}
+                className="py-1.5 px-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition shadow-2xs text-center cursor-pointer"
               >
-                Dr. Thorne (Advisor)
+                Student (Marcus Vance)
+              </button>
+              <button
+                type="button"
+                onClick={() => fillCredentials('thorne')}
+                className="py-1.5 px-2 bg-white hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs font-medium rounded-lg transition shadow-2xs text-center cursor-pointer"
+              >
+                Advisor (Dr. Thorne)
+              </button>
+              <button
+                type="button"
+                onClick={() => fillCredentials('chair')}
+                className="py-1.5 px-2 bg-white hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs font-medium rounded-lg transition shadow-2xs text-center cursor-pointer"
+              >
+                Dept. Chair (Prof. Ross)
               </button>
               <button
                 type="button"
                 onClick={() => fillCredentials('admin')}
-                className="py-1.5 px-2 bg-white hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs font-medium rounded-lg transition shadow-2xs text-center"
+                className="py-1.5 px-2 bg-white hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs font-medium rounded-lg transition shadow-2xs text-center cursor-pointer"
               >
                 Registrar / Admin
               </button>

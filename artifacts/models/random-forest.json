@@ -2,154 +2,154 @@
   "baseModel": {
     "indexes": [
       [
-        3,
-        1,
+        5,
+        2,
         2,
         4
       ],
       [
-        5,
         1,
-        5,
-        4
-      ],
-      [
-        2,
-        5,
-        2,
-        3
-      ],
-      [
-        3,
-        4,
-        0,
-        0
-      ],
-      [
-        5,
-        3,
-        2,
-        1
-      ],
-      [
-        5,
-        2,
-        3,
-        1
-      ],
-      [
-        5,
-        0,
-        0,
-        4
-      ],
-      [
-        3,
-        3,
-        3,
-        0
-      ],
-      [
-        4,
         1,
-        5,
-        1
-      ],
-      [
-        0,
-        1,
-        0,
-        3
-      ],
-      [
-        3,
-        2,
-        5,
-        1
-      ],
-      [
-        5,
-        3,
-        3,
-        0
-      ],
-      [
-        0,
-        3,
-        3,
-        4
-      ],
-      [
-        2,
-        2,
-        4,
-        4
-      ],
-      [
-        0,
-        5,
-        0,
-        3
-      ],
-      [
-        5,
-        4,
-        0,
-        3
-      ],
-      [
-        0,
-        1,
-        3,
-        2
-      ],
-      [
-        1,
-        4,
         3,
         1
       ],
       [
         2,
-        0,
-        4,
-        2
-      ],
-      [
-        5,
-        3,
-        5,
-        2
-      ],
-      [
-        1,
-        0,
-        1,
-        2
-      ],
-      [
         5,
         1,
-        4,
-        0
-      ],
-      [
-        2,
-        1,
-        3,
-        2
-      ],
-      [
-        1,
-        1,
-        2,
         5
       ],
       [
+        1,
+        1,
         2,
+        0
+      ],
+      [
+        4,
+        5,
+        4,
+        5
+      ],
+      [
+        4,
         3,
         5,
+        1
+      ],
+      [
+        5,
+        1,
+        0,
+        3
+      ],
+      [
+        0,
+        3,
+        3,
+        0
+      ],
+      [
+        5,
+        3,
+        4,
+        2
+      ],
+      [
+        5,
+        4,
+        3,
+        3
+      ],
+      [
+        1,
+        4,
+        0,
+        2
+      ],
+      [
+        5,
+        3,
+        3,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        2,
+        2,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        3,
+        4
+      ],
+      [
+        5,
+        1,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        3,
+        2,
+        4,
         5
+      ],
+      [
+        3,
+        1,
+        4,
+        1
+      ],
+      [
+        3,
+        0,
+        4,
+        5
+      ],
+      [
+        5,
+        5,
+        0,
+        0
+      ],
+      [
+        2,
+        3,
+        3,
+        3
+      ],
+      [
+        5,
+        4,
+        1,
+        2
       ]
     ],
     "n": 4,
@@ -175,62 +175,10 @@
           "minNumSamples": 3,
           "maxDepth": null,
           "gainThreshold": 0.01,
-          "splitValue": -0.26033595974980056,
-          "splitColumn": 0,
-          "gain": 0.4549999999999995,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0.9999999999999998
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999998
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.17387731667071463,
-          "splitColumn": 0,
-          "gain": 0.4999999999999999,
-          "numberSamples": 20,
+          "splitValue": -1.197636235913529,
+          "splitColumn": 1,
+          "gain": 0.1799999999999961,
+          "numberSamples": 100,
           "left": {
             "kind": "classifier",
             "gainFunction": "gini",
@@ -256,7 +204,7 @@
             "distribution": [
               [
                 0,
-                0.9999999999999999
+                0.9999999999999984
               ]
             ]
           }
@@ -279,10 +227,553 @@
           "minNumSamples": 3,
           "maxDepth": null,
           "gainThreshold": 0.01,
-          "splitValue": -0.4745409289982948,
+          "splitValue": -1.241074012612422,
+          "splitColumn": 2,
+          "gain": 0.16021978021977648,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                1.0000000000000002
+              ]
+            ]
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.364401799692464,
+            "splitColumn": 0,
+            "gain": 0.021736505252988682,
+            "numberSamples": 91,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  1
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  0,
+                  0.9999999999999984
+                ]
+              ]
+            }
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.1284686796955952,
           "splitColumn": 0,
-          "gain": 0.3749999999999996,
-          "numberSamples": 20,
+          "gain": 0.24080000000000093,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0.9999999999999997
+              ]
+            ]
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                1.000000000000001
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.3093855980919615,
+          "splitColumn": 0,
+          "gain": 0.26243809523809203,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                1
+              ]
+            ]
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.3013875702404305,
+            "splitColumn": 2,
+            "gain": 0.023526077097511058,
+            "numberSamples": 84,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  1
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  0,
+                  1.0000000000000013
+                ]
+              ]
+            }
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.1426457217804769,
+          "splitColumn": 1,
+          "gain": 0.15119999999999664,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.5212838475545674,
+            "splitColumn": 1,
+            "gain": 0.05681818181818199,
+            "numberSamples": 16,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  1
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "splitValue": -1.2267875275080524,
+              "splitColumn": 1,
+              "gain": 0.15112160566705996,
+              "numberSamples": 11,
+              "left": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "splitValue": -1.3109293332356278,
+                "splitColumn": 1,
+                "gain": 0.14693877551020423,
+                "numberSamples": 7,
+                "left": {
+                  "kind": "classifier",
+                  "gainFunction": "gini",
+                  "splitFunction": "mean",
+                  "minNumSamples": 3,
+                  "maxDepth": null,
+                  "gainThreshold": 0.01,
+                  "splitValue": -1.3950711389632033,
+                  "splitColumn": 1,
+                  "gain": 0.2133333333333332,
+                  "numberSamples": 5,
+                  "left": {
+                    "kind": "classifier",
+                    "gainFunction": "gini",
+                    "splitFunction": "mean",
+                    "minNumSamples": 3,
+                    "maxDepth": null,
+                    "gainThreshold": 0.01,
+                    "distribution": [
+                      [
+                        0.3333333333333333,
+                        0.6666666666666666
+                      ]
+                    ]
+                  },
+                  "right": {
+                    "kind": "classifier",
+                    "gainFunction": "gini",
+                    "splitFunction": "mean",
+                    "minNumSamples": 3,
+                    "maxDepth": null,
+                    "gainThreshold": 0.01,
+                    "distribution": [
+                      [
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "right": {
+                  "kind": "classifier",
+                  "gainFunction": "gini",
+                  "splitFunction": "mean",
+                  "minNumSamples": 3,
+                  "maxDepth": null,
+                  "gainThreshold": 0.01,
+                  "distribution": [
+                    [
+                      0,
+                      1
+                    ]
+                  ]
+                }
+              },
+              "right": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "gain": null,
+                "distribution": [
+                  [
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                0.9999999999999986
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.241074012612422,
+          "splitColumn": 1,
+          "gain": 0.22619999999999726,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0.9999999999999998
+              ]
+            ]
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                0.999999999999999
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.0937280477500244,
+          "splitColumn": 3,
+          "gain": 0.335033333333334,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.2784947097171826,
+            "splitColumn": 2,
+            "gain": 0.02430555555555705,
+            "numberSamples": 24,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  1.0000000000000004
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  0.6666666666666666,
+                  0.3333333333333333
+                ]
+              ]
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                1.000000000000001
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.2094998772847654,
+          "splitColumn": 1,
+          "gain": 0.24080000000000093,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0.9999999999999997
+              ]
+            ]
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                1.000000000000001
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.2094998772847654,
+          "splitColumn": 1,
+          "gain": 0.2111999999999979,
+          "numberSamples": 100,
           "left": {
             "kind": "classifier",
             "gainFunction": "gini",
@@ -308,7 +799,7 @@
             "distribution": [
               [
                 0,
-                0.9999999999999999
+                0.9999999999999993
               ]
             ]
           }
@@ -331,10 +822,10 @@
           "minNumSamples": 3,
           "maxDepth": null,
           "gainThreshold": 0.01,
-          "splitValue": -0.3533130882318722,
-          "splitColumn": 0,
-          "gain": 0.49500000000000055,
-          "numberSamples": 20,
+          "splitValue": -1.0832033359741393,
+          "splitColumn": 2,
+          "gain": 0.1958000000000022,
+          "numberSamples": 100,
           "left": {
             "kind": "classifier",
             "gainFunction": "gini",
@@ -360,7 +851,7 @@
             "distribution": [
               [
                 0,
-                1.0000000000000002
+                1.0000000000000018
               ]
             ]
           }
@@ -383,10 +874,10 @@
           "minNumSamples": 3,
           "maxDepth": null,
           "gainThreshold": 0.01,
-          "splitValue": -0.3569060710609404,
-          "splitColumn": 0,
-          "gain": 0.48,
-          "numberSamples": 20,
+          "splitValue": -1.197636235913529,
+          "splitColumn": 3,
+          "gain": 0.2687999999999967,
+          "numberSamples": 100,
           "left": {
             "kind": "classifier",
             "gainFunction": "gini",
@@ -412,7 +903,7 @@
             "distribution": [
               [
                 0,
-                1
+                0.9999999999999986
               ]
             ]
           }
@@ -435,10 +926,635 @@
           "minNumSamples": 3,
           "maxDepth": null,
           "gainThreshold": 0.01,
-          "splitValue": -0.17387731667071463,
+          "splitValue": -1.0937280477500244,
+          "splitColumn": 1,
+          "gain": 0.2762526315789501,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.241074012612422,
+            "splitColumn": 1,
+            "gain": 0.02954755309326018,
+            "numberSamples": 19,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  1
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  0.6666666666666666,
+                  0.3333333333333333
+                ]
+              ]
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                1.0000000000000022
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.2784947097171826,
           "splitColumn": 0,
-          "gain": 0.48,
-          "numberSamples": 20,
+          "gain": 0.13877575757575547,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -0.7771225499095273,
+            "splitColumn": 3,
+            "gain": 0.12626262626262647,
+            "numberSamples": 12,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "splitValue": -1.5011096471177097,
+              "splitColumn": 0,
+              "gain": 0.04407713498622558,
+              "numberSamples": 11,
+              "left": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "gain": null,
+                "distribution": [
+                  [
+                    1
+                  ]
+                ]
+              },
+              "right": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "distribution": [
+                  [
+                    0.6666666666666666,
+                    0.3333333333333333
+                  ]
+                ]
+              }
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.0045070944549952,
+            "splitColumn": 0,
+            "gain": 0.0030319827991693513,
+            "numberSamples": 88,
+            "distribution": [
+              [
+                0.022727272727272728,
+                0.9772727272727266
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.093884901586628,
+          "splitColumn": 0,
+          "gain": 0.2499764705882367,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.244246257809409,
+            "splitColumn": 3,
+            "gain": 0.11072664359861573,
+            "numberSamples": 17,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  1
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                1.0000000000000013
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.0937280477500244,
+          "splitColumn": 2,
+          "gain": 0.2887999999999968,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.244246257809409,
+            "splitColumn": 1,
+            "gain": 0.04499999999999993,
+            "numberSamples": 20,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  1.0000000000000002
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  0.5,
+                  0.5
+                ]
+              ]
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                0.9999999999999984
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.1426457217804769,
+          "splitColumn": 0,
+          "gain": 0.2050000000000003,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.4792129446907794,
+            "splitColumn": 0,
+            "gain": 0.06944444444444389,
+            "numberSamples": 18,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  0.9999999999999999
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "splitValue": -1.2267875275080524,
+              "splitColumn": 0,
+              "gain": 0.16875000000000007,
+              "numberSamples": 8,
+              "left": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "splitValue": -1.3109293332356278,
+                "splitColumn": 0,
+                "gain": 0.2133333333333332,
+                "numberSamples": 5,
+                "left": {
+                  "kind": "classifier",
+                  "gainFunction": "gini",
+                  "splitFunction": "mean",
+                  "minNumSamples": 3,
+                  "maxDepth": null,
+                  "gainThreshold": 0.01,
+                  "distribution": [
+                    [
+                      0.6666666666666666,
+                      0.3333333333333333
+                    ]
+                  ]
+                },
+                "right": {
+                  "kind": "classifier",
+                  "gainFunction": "gini",
+                  "splitFunction": "mean",
+                  "minNumSamples": 3,
+                  "maxDepth": null,
+                  "gainThreshold": 0.01,
+                  "distribution": [
+                    [
+                      0,
+                      1
+                    ]
+                  ]
+                }
+              },
+              "right": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "distribution": [
+                  [
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                1.0000000000000007
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.1111767906411114,
+          "splitColumn": 0,
+          "gain": 0.22213333333333019,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -0.7771225499095273,
+            "splitColumn": 1,
+            "gain": 0.12444444444444396,
+            "numberSamples": 15,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  0.9999999999999997
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                0.9999999999999987
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.4792129446907794,
+          "splitColumn": 0,
+          "gain": 0.29278765432098997,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0.9999999999999996
+              ]
+            ]
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.3013875702404305,
+            "splitColumn": 1,
+            "gain": 0.04816338972716911,
+            "numberSamples": 81,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  1
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  0,
+                  0.9999999999999987
+                ]
+              ]
+            }
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.1284686796955952,
+          "splitColumn": 3,
+          "gain": 0.2687999999999967,
+          "numberSamples": 100,
           "left": {
             "kind": "classifier",
             "gainFunction": "gini",
@@ -464,7 +1580,7 @@
             "distribution": [
               [
                 0,
-                1
+                0.9999999999999986
               ]
             ]
           }
@@ -487,842 +1603,10 @@
           "minNumSamples": 3,
           "maxDepth": null,
           "gainThreshold": 0.01,
-          "splitValue": -0.3569060710609404,
+          "splitValue": -1.2094998772847654,
           "splitColumn": 0,
-          "gain": 0.4549999999999995,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0.9999999999999998
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999998
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.47728259287463437,
-          "splitColumn": 0,
-          "gain": 0.48,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                1
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                1
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.24388771280644836,
-          "splitColumn": 0,
-          "gain": 0.48,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                1
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                1
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.3446190198312109,
-          "splitColumn": 0,
-          "gain": 0.3749999999999996,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                1
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999999
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.26033595974980056,
-          "splitColumn": 0,
-          "gain": 0.4199999999999994,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0.9999999999999999
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999997
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.11286773187397259,
-          "splitColumn": 0,
-          "gain": 0.48,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                1
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                1
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.18797401081702414,
-          "splitColumn": 0,
-          "gain": 0.48,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                1
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                1
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.4745409289982948,
-          "splitColumn": 0,
-          "gain": 0.31999999999999973,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                1
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                1
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.8928765513808645,
-          "splitColumn": 0,
-          "gain": 0.31999999999999973,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                1
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                1
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.23488690146745664,
-          "splitColumn": 0,
-          "gain": 0.4549999999999995,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0.9999999999999998
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999998
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.3446190198312109,
-          "splitColumn": 0,
-          "gain": 0.3749999999999996,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                1
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999999
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.5096022546927882,
-          "splitColumn": 0,
-          "gain": 0.4199999999999994,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0.9999999999999999
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999997
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.5677709739881367,
-          "splitColumn": 0,
-          "gain": 0.31999999999999973,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                1
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                1
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.3569060710609404,
-          "splitColumn": 0,
-          "gain": 0.4999999999999999,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0.9999999999999999
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999999
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.3778085681343085,
-          "splitColumn": 0,
-          "gain": 0.4199999999999994,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0.9999999999999999
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999997
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.23488690146745664,
-          "splitColumn": 0,
-          "gain": 0.4199999999999994,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0.9999999999999999
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999997
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.3346958615135321,
-          "splitColumn": 0,
-          "gain": 0.49500000000000055,
-          "numberSamples": 20,
+          "gain": 0.2952000000000004,
+          "numberSamples": 100,
           "left": {
             "kind": "classifier",
             "gainFunction": "gini",
@@ -1334,6 +1618,58 @@
             "distribution": [
               [
                 1.0000000000000002
+              ]
+            ]
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                1.0000000000000007
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.2094998772847654,
+          "splitColumn": 0,
+          "gain": 0.3541999999999993,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0.9999999999999996
               ]
             ]
           },
@@ -1371,10 +1707,347 @@
           "minNumSamples": 3,
           "maxDepth": null,
           "gainThreshold": 0.01,
-          "splitValue": -0.5096022546927882,
+          "splitValue": -1.0937280477500244,
           "splitColumn": 0,
-          "gain": 0.3749999999999996,
-          "numberSamples": 20,
+          "gain": 0.2499764705882367,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.2094998772847654,
+            "splitColumn": 0,
+            "gain": 0.02249134948096833,
+            "numberSamples": 17,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  0.9999999999999998
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "splitValue": -1.1358268948535668,
+              "splitColumn": 0,
+              "gain": 0.375,
+              "numberSamples": 4,
+              "left": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "distribution": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "right": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "distribution": [
+                  [
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                1.0000000000000013
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.244246257809409,
+          "splitColumn": 2,
+          "gain": 0.18934285714285412,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.1426457217804769,
+            "splitColumn": 0,
+            "gain": 0.1020833333333332,
+            "numberSamples": 16,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "splitValue": -1.5212838475545674,
+              "splitColumn": 0,
+              "gain": 0.0355555555555557,
+              "numberSamples": 15,
+              "left": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "gain": null,
+                "distribution": [
+                  [
+                    1
+                  ]
+                ]
+              },
+              "right": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "distribution": [
+                  [
+                    0.6666666666666666,
+                    0.3333333333333333
+                  ]
+                ]
+              }
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -0.9322912074615377,
+            "splitColumn": 0,
+            "gain": 0.021258503401360714,
+            "numberSamples": 84,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "splitValue": -1.2267875275080524,
+              "splitColumn": 0,
+              "gain": 0.44444444444444425,
+              "numberSamples": 9,
+              "left": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "gain": null,
+                "distribution": [
+                  [
+                    0,
+                    0.9999999999999999
+                  ]
+                ]
+              },
+              "right": {
+                "kind": "classifier",
+                "gainFunction": "gini",
+                "splitFunction": "mean",
+                "minNumSamples": 3,
+                "maxDepth": null,
+                "gainThreshold": 0.01,
+                "distribution": [
+                  [
+                    1
+                  ]
+                ]
+              }
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  0,
+                  0.9999999999999987
+                ]
+              ]
+            }
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.093884901586628,
+          "splitColumn": 0,
+          "gain": 0.26331111111111144,
+          "numberSamples": 100,
+          "left": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "splitValue": -1.2322200140224964,
+            "splitColumn": 0,
+            "gain": 0.049382716049382075,
+            "numberSamples": 18,
+            "left": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "gain": null,
+              "distribution": [
+                [
+                  1
+                ]
+              ]
+            },
+            "right": {
+              "kind": "classifier",
+              "gainFunction": "gini",
+              "splitFunction": "mean",
+              "minNumSamples": 3,
+              "maxDepth": null,
+              "gainThreshold": 0.01,
+              "distribution": [
+                [
+                  0.5,
+                  0.5
+                ]
+              ]
+            }
+          },
+          "right": {
+            "kind": "classifier",
+            "gainFunction": "gini",
+            "splitFunction": "mean",
+            "minNumSamples": 3,
+            "maxDepth": null,
+            "gainThreshold": 0.01,
+            "gain": null,
+            "distribution": [
+              [
+                0,
+                1.0000000000000007
+              ]
+            ]
+          }
+        },
+        "name": "DTClassifier"
+      },
+      {
+        "options": {
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "kind": "classifier"
+        },
+        "root": {
+          "kind": "classifier",
+          "gainFunction": "gini",
+          "splitFunction": "mean",
+          "minNumSamples": 3,
+          "maxDepth": null,
+          "gainThreshold": 0.01,
+          "splitValue": -1.197636235913529,
+          "splitColumn": 3,
+          "gain": 0.2111999999999979,
+          "numberSamples": 100,
           "left": {
             "kind": "classifier",
             "gainFunction": "gini",
@@ -1400,59 +2073,7 @@
             "distribution": [
               [
                 0,
-                0.9999999999999999
-              ]
-            ]
-          }
-        },
-        "name": "DTClassifier"
-      },
-      {
-        "options": {
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "kind": "classifier"
-        },
-        "root": {
-          "kind": "classifier",
-          "gainFunction": "gini",
-          "splitFunction": "mean",
-          "minNumSamples": 3,
-          "maxDepth": null,
-          "gainThreshold": 0.01,
-          "splitValue": -0.5677709739881367,
-          "splitColumn": 0,
-          "gain": 0.4199999999999994,
-          "numberSamples": 20,
-          "left": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0.9999999999999999
-              ]
-            ]
-          },
-          "right": {
-            "kind": "classifier",
-            "gainFunction": "gini",
-            "splitFunction": "mean",
-            "minNumSamples": 3,
-            "maxDepth": null,
-            "gainThreshold": 0.01,
-            "gain": null,
-            "distribution": [
-              [
-                0,
-                0.9999999999999997
+                0.9999999999999993
               ]
             ]
           }

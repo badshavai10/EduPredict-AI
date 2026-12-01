@@ -6,37 +6,48 @@ import type { StandardScaler } from './preprocessing/scaling';
 export function predictStudentPerformance(
   model: IEduPredictModel,
   scaler: StandardScaler,
-  student: Omit<StudentPerformanceFeatures, 'predictedOutcome'>
+  student: Omit<StudentPerformanceFeatures, 'predictedOutcome'>,
+  predictionMode: 'EARLY_MID_SEMESTER' | 'FULL_SEMESTER' = 'FULL_SEMESTER'
 ): StudentAcademicPlan {
-  const quiz = student.quiz ?? ((student.quizAverage ?? 70) * 0.15);
-  const assignment = student.assignment ?? ((student.assignmentScore ?? 75) * 0.05);
-  const midterm = student.midterm ?? ((student.midtermScore ?? 65) * 0.25);
-  const final = student.final ?? 26.0;
-  const attendance = student.attendance ?? ((student.attendanceRate ?? 80) * 0.07);
-  const presentation = student.presentation ?? 5.5;
+  const isEarly = predictionMode === 'EARLY_MID_SEMESTER';
+  const quiz = student.quiz ?? 10;
+  const assignment = student.assignment ?? 4;
+  const midterm = student.midterm ?? 18;
+  const final = isEarly ? 0 : (student.final ?? 28);
+  const attendance = student.attendance ?? 6;
+  const presentation = student.presentation ?? 6;
+
+  // In early mid-semester mode, project final based on pre-final ratio for ML scaling
+  const earnedOutOf60 = quiz + assignment + midterm + attendance + presentation;
+  const projectedFinal = isEarly ? Math.min(40, (earnedOutOf60 / 60) * 40) : final;
 
   const rawFeatures = [
-    [quiz, assignment, midterm, final, attendance, presentation],
+    [quiz, assignment, midterm, projectedFinal, attendance, presentation],
   ];
 
   const scaled = scaler.transform(rawFeatures);
   const prediction = model.predict(scaled)[0];
 
-  const total = computeTotalMark({
-    quiz,
-    assignment,
-    midterm,
-    final,
-    attendance,
-    presentation,
-  });
+  const total = isEarly
+    ? Number(((earnedOutOf60 / 60) * 100).toFixed(2))
+    : computeTotalMark({
+        quiz,
+        assignment,
+        midterm,
+        final,
+        attendance,
+        presentation,
+      });
 
-  // Target labeling according to exact thresholds
-  // Low Risk (Good): Total >= 75, Moderate: 60-74, High: 45-59, Critical: < 45
+  // Strict 100-mark risk categorization thresholds:
+  // Low Risk (Good): Total >= 75
+  // Moderate Risk (Average): Total 60 to 74
+  // High Risk (At-Risk): Total 45 to 59
+  // Critical Risk: Total < 45
   let outcome: 'PASS' | 'FAIL' | 'AT_RISK';
   let confidence: number;
 
-  if (total < 45 || attendance < 3.0 || final < 14) {
+  if (total < 45 || attendance < 3.0 || (!isEarly && final < 14)) {
     outcome = 'FAIL';
     confidence = 0.96;
   } else if (total < 60 || midterm < 11 || attendance < 3.5) {

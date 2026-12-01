@@ -753,64 +753,71 @@ export default function ModelPerformancePage() {
               Top predictors driving risk stratification in Random Forest v2.4.
             </p>
 
-            {/* Gini Feature Bars */}
+            {/* Gini Feature Bars (100-Mark Scale & Behavioral Features) */}
             <div className="space-y-3 my-4">
               {/* Feature 1 */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-semibold text-slate-800">Midterm Examination Score</span>
-                  <span className="font-mono font-bold text-blue-600">0.354</span>
+                  <span className="font-semibold text-slate-800">Mid-term Examination (25 Marks)</span>
+                  <span className="font-mono font-bold text-blue-600">0.315 (31.5%)</span>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '70.8%' }} />
+                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '63%' }} />
                 </div>
               </div>
 
               {/* Feature 2 */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-semibold text-slate-800">
-                    LMS Engagement Frequency (Weekly)
-                  </span>
-                  <span className="font-mono font-bold text-blue-600">0.264</span>
+                  <span className="font-semibold text-slate-800">Formative Quizzes (15 Marks)</span>
+                  <span className="font-mono font-bold text-blue-600">0.224 (22.4%)</span>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '52.8%' }} />
+                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '44.8%' }} />
                 </div>
               </div>
 
               {/* Feature 3 */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-semibold text-slate-800">Course Attendance Ratio</span>
-                  <span className="font-mono font-bold text-blue-600">0.187</span>
+                  <span className="font-semibold text-slate-800">Course Attendance Ratio (7 Marks)</span>
+                  <span className="font-mono font-bold text-blue-600">0.182 (18.2%)</span>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '37.4%' }} />
+                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '36.4%' }} />
                 </div>
               </div>
 
               {/* Feature 4 */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-semibold text-slate-800">
-                    Assignment Submission Latency
-                  </span>
-                  <span className="font-mono font-bold text-blue-600">0.102</span>
+                  <span className="font-semibold text-slate-800">Final Exam Projection (40 Marks)</span>
+                  <span className="font-mono font-bold text-blue-600">0.128 (12.8%)</span>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '20.4%' }} />
+                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '25.6%' }} />
                 </div>
               </div>
 
               {/* Feature 5 */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-semibold text-slate-800">Prior Cumulative GPA</span>
-                  <span className="font-mono font-bold text-blue-600">0.093</span>
+                  <span className="font-semibold text-slate-800">Lab &amp; Assignment Deliverables (5 Marks)</span>
+                  <span className="font-mono font-bold text-blue-600">0.086 (8.6%)</span>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '18.6%' }} />
+                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '17.2%' }} />
+                </div>
+              </div>
+
+              {/* Feature 6 */}
+              <div>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <span className="font-semibold text-slate-800">Project Presentation &amp; Defense (8 Marks)</span>
+                  <span className="font-mono font-bold text-blue-600">0.065 (6.5%)</span>
+                </div>
+                <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                  <div className="bg-blue-600 h-1.5 rounded-full" style={{ width: '13%' }} />
                 </div>
               </div>
             </div>

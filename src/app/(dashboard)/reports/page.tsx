@@ -13,11 +13,16 @@ import {
   FileText,
   Layers,
   Plus,
+  Printer,
   Search,
   ShieldCheck,
   Sparkles,
   X,
 } from 'lucide-react';
+import {
+  CounselingReport,
+  type StudentCounselingProfile,
+} from '@/components/reports/counseling-report';
 
 interface ReportItem {
   id: string;
@@ -168,8 +173,63 @@ export default function ReportsPage() {
     setNewReportTitle('');
   };
 
+  const [showCounselingModal, setShowCounselingModal] = useState(false);
+  const sampleCounselingProfile: StudentCounselingProfile = {
+    studentId: '261-33-435',
+    studentName: 'Marcus Vance',
+    department: 'B.S. Computer Science',
+    semester: 'Sophomore (Semester 3)',
+    section: 'CS-3A',
+    cumulativeGpa: 2.15,
+    advisorName: 'Dr. Aris Thorne',
+    advisorTitle: 'Chief Academic Advisor',
+    riskSeverity: 'Critical',
+    riskScore: 94.2,
+    rootCauseTag: 'Academic Irregularity',
+    telemetrySummary:
+      'Cumulative attendance at 2.8/7 (40%). 3 missed lab homework deliverables and low weekly velocity. Requires urgent formal attendance regularization contract.',
+    componentMarks: {
+      quiz: 6.5,
+      assignment: 1.5,
+      midterm: 12.0,
+      final: 0.0,
+      attendance: 2.8,
+      presentation: 4.5,
+    },
+    recoveryTarget: {
+      currentEarned: 27.3,
+      requiredFinalForSafe: 47.7,
+      requiredFinalForPass: 17.7,
+      feasibility: 'CRITICAL_INTERVENTION_NEEDED',
+      feasibilityMessage:
+        'Pass requires 17.7/40 in Final Exam. Safe Zone (75+) requires 47.7/40, exceeding the 40-mark final exam ceiling — assignment/midterm re-sit is mandatory.',
+    },
+    roadmapItems: {
+      criticalImmediate: [
+        'Attend mandatory intake session with Academic Dean within 48 hours',
+        'Sign biometric attendance contract for all remaining laboratory sessions',
+      ],
+      academicRecovery: [
+        'Score at least 22/40 in Final Exam through targeted chapter revision modules',
+        'Submit 2 backlogged programming lab assignments for partial credit recovery',
+      ],
+      habitRoutine: [
+        'Establish fixed daily 2.5-hour study schedule in the campus library',
+      ],
+    },
+  };
+
   return (
     <div className="space-y-6 pb-14 font-sans">
+      {/* Counseling Report Print Modal */}
+      {showCounselingModal && (
+        <CounselingReport
+          profile={sampleCounselingProfile}
+          onClose={() => setShowCounselingModal(false)}
+          isModal={true}
+        />
+      )}
+
       {/* Toast Alert */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 p-3.5 bg-slate-900 text-white rounded-xl shadow-xl flex items-center gap-2.5 text-xs animate-in slide-in-from-bottom duration-200">
@@ -200,6 +260,15 @@ export default function ReportsPage() {
 
         {/* Header Right Actions */}
         <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+          <button
+            type="button"
+            onClick={() => setShowCounselingModal(true)}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold shadow-2xs transition cursor-pointer"
+          >
+            <Printer className="w-3.5 h-3.5 text-blue-600" />
+            <span>Export Counseling Report (Print / PDF)</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setIsScheduleModalOpen(true)}

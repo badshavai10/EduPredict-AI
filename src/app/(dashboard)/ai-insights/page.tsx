@@ -7,13 +7,16 @@ import {
   AlertTriangle,
   ArrowRight,
   BarChart2,
+  Brain,
   CheckCircle2,
   Download,
   Info,
   Layers,
   LineChart,
+  ShieldCheck,
   Sliders,
   Sparkles,
+  Target,
   TrendingUp,
 } from 'lucide-react';
 
@@ -795,7 +798,197 @@ Generated: ${new Date().toLocaleString()}`;
       </div>
 
       {/* ======================================================== */}
-      {/* 5. Institutional Compliance & Audit Footer               */}
+      {/* 5. Root-Cause Diagnostics & Target Recovery Analytics     */}
+      {/* ======================================================== */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Left: Root-Cause Diagnostics Distribution */}
+        <div className="lg:col-span-7 p-5 rounded-2xl border border-slate-200 bg-white shadow-2xs flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded bg-purple-50 text-purple-600 flex items-center justify-center">
+                  <Brain className="w-3.5 h-3.5" />
+                </div>
+                <h3 className="text-sm font-bold text-slate-900">
+                  Root-Cause Diagnostics Distribution
+                </h3>
+              </div>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 uppercase">
+                Multi-Factor Engine
+              </span>
+            </div>
+            <p className="text-xs text-slate-400 mt-1 leading-normal">
+              Cohort categorization based on component marks (Quiz 15, Assignment 5, Midterm 25, Final 40, Attendance 7, Presentation 8) and behavioral indicators.
+            </p>
+
+            <div className="space-y-4 my-5">
+              {/* Category 1: Academic Irregularity */}
+              <div>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <div className="flex items-center gap-1.5 font-bold text-slate-900">
+                    <span className="w-2 h-2 rounded-full bg-amber-500" />
+                    <span>Academic Irregularity (Attendance &lt; 3.5 / Missed Labs)</span>
+                  </div>
+                  <span className="font-bold text-amber-700">34.2% (148 students)</span>
+                </div>
+                <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div className="bg-amber-500 h-2 rounded-full" style={{ width: '34.2%' }} />
+                </div>
+                <p className="text-[10px] text-slate-400 mt-0.5">
+                  Primary trigger: Attendance &lt; 3.5/7 or missing &gt; 2 lab submissions.
+                </p>
+              </div>
+
+              {/* Category 2: Exam & Conceptual Gap */}
+              <div>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <div className="flex items-center gap-1.5 font-bold text-slate-900">
+                    <span className="w-2 h-2 rounded-full bg-red-500" />
+                    <span>Exam &amp; Conceptual Gap (Midterm &lt; 11 / Quiz &lt; 7)</span>
+                  </div>
+                  <span className="font-bold text-red-600">31.6% (137 students)</span>
+                </div>
+                <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div className="bg-red-500 h-2 rounded-full" style={{ width: '31.6%' }} />
+                </div>
+                <p className="text-[10px] text-slate-400 mt-0.5">
+                  Analytical bottleneck in Midterm (25 marks) and formative Quizzes (15 marks).
+                </p>
+              </div>
+
+              {/* Category 3: High AI Dependency / Low Self-Study */}
+              <div>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <div className="flex items-center gap-1.5 font-bold text-slate-900">
+                    <span className="w-2 h-2 rounded-full bg-orange-500" />
+                    <span>High AI Dependency / Low Self-Study (&lt; 1.5h/day)</span>
+                  </div>
+                  <span className="font-bold text-orange-600">21.8% (94 students)</span>
+                </div>
+                <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div className="bg-orange-500 h-2 rounded-full" style={{ width: '21.8%' }} />
+                </div>
+                <p className="text-[10px] text-slate-400 mt-0.5">
+                  Assignments pass via AI, but independent written test performance collapses.
+                </p>
+              </div>
+
+              {/* Category 4: Presentation & Communication Gap */}
+              <div>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <div className="flex items-center gap-1.5 font-bold text-slate-900">
+                    <span className="w-2 h-2 rounded-full bg-purple-500" />
+                    <span>Presentation &amp; Communication Gap (&lt; 4/8)</span>
+                  </div>
+                  <span className="font-bold text-purple-700">12.4% (54 students)</span>
+                </div>
+                <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div className="bg-purple-500 h-2 rounded-full" style={{ width: '12.4%' }} />
+                </div>
+                <p className="text-[10px] text-slate-400 mt-0.5">
+                  Deficit concentrated in verbal defense and oral technical presentations (8 marks).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] text-slate-500 pt-3 border-t border-slate-100">
+            <span>Root-cause precision: 96.1%</span>
+            <Link
+              href="/recommendations"
+              className="text-purple-700 font-semibold hover:underline flex items-center gap-1"
+            >
+              <span>Explore Root-Cause Action Plans</span>
+              <span>&rarr;</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Right: Target Recovery Score Feasibility Analytics */}
+        <div className="lg:col-span-5 p-5 rounded-2xl border border-slate-200 bg-white shadow-2xs flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <Target className="w-3.5 h-3.5" />
+                </div>
+                <h3 className="text-sm font-bold text-slate-900">
+                  Target Recovery Score Feasibility
+                </h3>
+              </div>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase">
+                Final Exam /40
+              </span>
+            </div>
+            <p className="text-xs text-slate-400 mt-1 leading-normal">
+              Required Final Exam scores out of 40 needed to reach Safe Zone (75+) across currently at-risk students.
+            </p>
+
+            <div className="space-y-4 my-5">
+              {/* Feasibility 1: Achievable */}
+              <div className="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200">
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <div className="flex items-center gap-1.5 font-bold text-emerald-900">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                    <span>Achievable (Requires &le; 34/40 in Final)</span>
+                  </div>
+                  <span className="font-bold text-emerald-700">68.4%</span>
+                </div>
+                <div className="w-full bg-emerald-100 rounded-full h-2 overflow-hidden mt-1">
+                  <div className="bg-emerald-600 h-2 rounded-full" style={{ width: '68.4%' }} />
+                </div>
+                <p className="text-[10px] text-slate-500 mt-1">
+                  296 students can recover to Safe Zone solely with focused final exam preparation.
+                </p>
+              </div>
+
+              {/* Feasibility 2: Challenging */}
+              <div className="p-3 rounded-xl bg-amber-50/50 border border-amber-200">
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <div className="flex items-center gap-1.5 font-bold text-amber-900">
+                    <AlertTriangle className="w-4 h-4 text-amber-600" />
+                    <span>Challenging (Requires 34.1 &ndash; 40.0/40)</span>
+                  </div>
+                  <span className="font-bold text-amber-700">21.2%</span>
+                </div>
+                <div className="w-full bg-amber-100 rounded-full h-2 overflow-hidden mt-1">
+                  <div className="bg-amber-600 h-2 rounded-full" style={{ width: '21.2%' }} />
+                </div>
+                <p className="text-[10px] text-slate-500 mt-1">
+                  92 students require top-decile final exam marks (&ge; 85%) plus tutoring pairing.
+                </p>
+              </div>
+
+              {/* Feasibility 3: Critical Intervention */}
+              <div className="p-3 rounded-xl bg-red-50/50 border border-red-200">
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <div className="flex items-center gap-1.5 font-bold text-red-900">
+                    <AlertOctagon className="w-4 h-4 text-red-600" />
+                    <span>Critical Intervention (&gt; 40/40 Required)</span>
+                  </div>
+                  <span className="font-bold text-red-700">10.4%</span>
+                </div>
+                <div className="w-full bg-red-100 rounded-full h-2 overflow-hidden mt-1">
+                  <div className="bg-red-600 h-2 rounded-full" style={{ width: '10.4%' }} />
+                </div>
+                <p className="text-[10px] text-slate-500 mt-1">
+                  45 students cannot mathematically reach 75+ without assignment/midterm re-sit options.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 flex items-start gap-2">
+            <Info className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+            <p className="text-[11px] leading-relaxed">
+              <span className="font-bold">Remediation Uplift:</span> Deploying root-cause-specific roadmaps yields a <span className="font-extrabold text-indigo-700">+38.6% higher recovery rate</span> compared to standard generic warning letters.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* ======================================================== */}
+      {/* 6. Institutional Compliance & Audit Footer               */}
       {/* ======================================================== */}
       <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-500">
         <p className="text-[11px] leading-relaxed max-w-3xl">

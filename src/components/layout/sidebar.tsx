@@ -1,5 +1,6 @@
 'use client';
 
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -12,13 +13,16 @@ import {
   GraduationCap,
   LayoutDashboard,
   Lightbulb,
+  Repeat,
   Settings,
+  ShieldCheck,
+  Sparkles,
   UploadCloud,
   UserCheck,
   Users,
 } from 'lucide-react';
 
-const navigationItems = [
+const advisorNavigationItems = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Upload Dataset', href: '/upload-dataset', icon: UploadCloud },
   { name: 'Student Management', href: '/students', icon: Users },
@@ -32,8 +36,25 @@ const navigationItems = [
   { name: 'Settings', href: '/settings', icon: Settings },
 ];
 
+const studentNavigationItems = [
+  { name: 'My Academic Progress', href: '/my-progress', icon: LayoutDashboard },
+  { name: 'What-If Score Simulator', href: '/prediction', icon: BrainCircuit },
+  { name: 'My Action Roadmaps', href: '/recommendations', icon: FileText },
+];
+
 export function Sidebar() {
   const pathname = usePathname();
+  const [activeRole, setActiveRole] = useState<'STUDENT' | 'ADVISOR'>('ADVISOR');
+
+  // Automatically switch role view when user is in the student portal
+  useEffect(() => {
+    if (pathname.startsWith('/my-progress')) {
+      setActiveRole('STUDENT');
+    }
+  }, [pathname]);
+
+  const isStudent = activeRole === 'STUDENT';
+  const navItems = isStudent ? studentNavigationItems : advisorNavigationItems;
 
   return (
     <aside className="w-64 bg-[#0d172e] text-slate-300 flex flex-col justify-between shrink-0 min-h-screen border-r border-slate-800/80 select-none">
@@ -49,27 +70,47 @@ export function Sidebar() {
                 EduPredict AI
               </h1>
               <span className="text-[10px] font-semibold text-blue-400 tracking-wider uppercase block">
-                ANALYTICS PLATFORM
+                {isStudent ? 'STUDENT PORTAL' : 'ANALYTICS PLATFORM'}
               </span>
             </div>
           </div>
 
-          {/* Status Badge */}
-          <div className="mt-4 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center gap-2 text-xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span className="text-slate-300 font-medium">Demo Mode</span>
-            <span className="text-slate-600">•</span>
-            <span className="text-slate-400">50 students</span>
+          {/* Role Status Badge & Quick Mode Toggle */}
+          <div className="mt-4 flex items-center justify-between p-2 rounded-lg bg-slate-900/90 border border-slate-800 text-xs">
+            <div className="flex items-center gap-2">
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  isStudent ? 'bg-cyan-400 animate-pulse' : 'bg-emerald-400 animate-pulse'
+                }`}
+              />
+              <span className="text-slate-300 font-semibold text-[11px]">
+                {isStudent ? 'Student Mode' : 'Faculty / Advisor'}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                setActiveRole((prev) => (prev === 'STUDENT' ? 'ADVISOR' : 'STUDENT'))
+              }
+              title="Toggle role view for evaluation"
+              className="text-[10px] font-bold text-blue-400 hover:text-cyan-300 flex items-center gap-1 cursor-pointer bg-slate-800 px-2 py-0.5 rounded border border-slate-700 transition"
+            >
+              <Repeat className="w-3 h-3" />
+              <span>{isStudent ? 'Advisor' : 'Student'}</span>
+            </button>
           </div>
         </div>
 
         {/* Navigation Menu */}
         <nav className="p-3 space-y-1">
-          {navigationItems.map((item) => {
+          {navItems.map((item) => {
             const isActive =
-              item.href === '/dashboard'
-                ? pathname === '/dashboard'
-                : pathname.startsWith(item.href) && item.href !== '/dashboard';
+              item.href === '/dashboard' || item.href === '/my-progress'
+                ? pathname === item.href
+                : pathname.startsWith(item.href) &&
+                  item.href !== '/dashboard' &&
+                  item.href !== '/my-progress';
             const Icon = item.icon;
 
             return (
@@ -82,7 +123,11 @@ export function Sidebar() {
                     : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
                 }`}
               >
-                <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${
+                    isActive ? 'text-white' : 'text-slate-400'
+                  }`}
+                />
                 <span>{item.name}</span>
               </Link>
             );
@@ -92,14 +137,29 @@ export function Sidebar() {
 
       {/* User Profile Footer */}
       <div className="p-3 border-t border-slate-800/80 m-2">
-        <div className="flex items-center justify-between p-2 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:bg-slate-800/60 cursor-pointer transition">
+        <div
+          onClick={() =>
+            setActiveRole((prev) => (prev === 'STUDENT' ? 'ADVISOR' : 'STUDENT'))
+          }
+          className="flex items-center justify-between p-2 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:bg-slate-800/60 cursor-pointer transition"
+        >
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-full bg-blue-600/30 border border-blue-500/40 text-blue-300 font-bold text-xs flex items-center justify-center shrink-0">
-              AT
+            <div
+              className={`w-8 h-8 rounded-full font-bold text-xs flex items-center justify-center shrink-0 border ${
+                isStudent
+                  ? 'bg-cyan-900/40 border-cyan-500/50 text-cyan-300'
+                  : 'bg-blue-600/30 border-blue-500/40 text-blue-300'
+              }`}
+            >
+              {isStudent ? 'MV' : 'AT'}
             </div>
             <div className="truncate">
-              <p className="text-xs font-semibold text-white truncate">Dr. Aris Thorne</p>
-              <p className="text-[10px] text-slate-400 truncate">Chief Academic Advisor</p>
+              <p className="text-xs font-semibold text-white truncate">
+                {isStudent ? 'Marcus Vance' : 'Dr. Aris Thorne'}
+              </p>
+              <p className="text-[10px] text-slate-400 truncate">
+                {isStudent ? 'Student (261-33-435)' : 'Chief Academic Advisor'}
+              </p>
             </div>
           </div>
           <ChevronsUpDown className="w-4 h-4 text-slate-500 shrink-0 ml-1" />

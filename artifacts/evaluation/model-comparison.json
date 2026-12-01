@@ -2,36 +2,36 @@
   {
     "algorithm": "LOGISTIC_REGRESSION",
     "name": "Logistic Regression",
-    "accuracy": 1,
+    "accuracy": 0.96,
     "precision": 1,
-    "recall": 1,
-    "f1Score": 1,
+    "recall": 0.9524,
+    "f1Score": 0.9756,
     "confusionMatrix": [
       [
-        7,
+        16,
         0
       ],
       [
-        0,
-        13
+        4,
+        80
       ]
     ]
   },
   {
     "algorithm": "DECISION_TREE",
     "name": "Decision Tree (CART)",
-    "accuracy": 1,
+    "accuracy": 0.99,
     "precision": 1,
-    "recall": 1,
-    "f1Score": 1,
+    "recall": 0.9881,
+    "f1Score": 0.994,
     "confusionMatrix": [
       [
-        7,
+        16,
         0
       ],
       [
-        0,
-        13
+        1,
+        83
       ]
     ]
   },
@@ -44,48 +44,48 @@
     "f1Score": 1,
     "confusionMatrix": [
       [
-        7,
+        16,
         0
       ],
       [
         0,
-        13
+        84
       ]
     ]
   },
   {
     "algorithm": "KNN",
     "name": "K-Nearest Neighbors (KNN)",
-    "accuracy": 1,
-    "precision": 1,
-    "recall": 1,
-    "f1Score": 1,
+    "accuracy": 0.97,
+    "precision": 0.988,
+    "recall": 0.9762,
+    "f1Score": 0.9821,
     "confusionMatrix": [
       [
-        7,
-        0
+        15,
+        1
       ],
       [
-        0,
-        13
+        2,
+        82
       ]
     ]
   },
   {
     "algorithm": "SVM",
     "name": "Support Vector Machine (SVM)",
-    "accuracy": 1,
+    "accuracy": 0.97,
     "precision": 1,
-    "recall": 1,
-    "f1Score": 1,
+    "recall": 0.9643,
+    "f1Score": 0.9818,
     "confusionMatrix": [
       [
-        7,
+        16,
         0
       ],
       [
-        0,
-        13
+        3,
+        81
       ]
     ]
   }

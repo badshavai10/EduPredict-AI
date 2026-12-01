@@ -1,5 +1,12 @@
 export type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 
+export type RootCauseTag =
+  | 'Academic Irregularity'
+  | 'Exam & Conceptual Gap'
+  | 'Presentation & Communication Gap'
+  | 'High AI Dependency / Low Self-Study'
+  | 'Balanced Standing';
+
 export interface StudentProfile {
   id: string;
   studentCode: string;
@@ -16,6 +23,14 @@ export interface StudentProfile {
   attendanceRate?: number;
   weeklyStudyHours?: number;
   priorFailures?: number;
+
+  // Behavioral & Habit Indicators
+  selfStudyHours?: number;
+  revisionFrequency?: string; // 'DAILY' | 'WEEKLY' | 'BEFORE_EXAMS_ONLY' | 'RARELY'
+  aiDependency?: string;      // 'LOW' | 'MODERATE' | 'HIGH' | 'CANNOT_COMPLETE_WITHOUT_AI'
+  preferredSupport?: string;  // 'PEER_TUTORING' | 'ADVISOR_MEETING' | 'PRACTICE_QUIZZES' | 'STUDY_PLAN'
+  primaryRootCause?: RootCauseTag;
+
   currentRiskLevel: RiskLevel;
   createdAt: Date | string;
   updatedAt: Date | string;

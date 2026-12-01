@@ -14,10 +14,10 @@
     "minNumSamples": 3,
     "maxDepth": 10,
     "gainThreshold": 0.01,
-    "splitValue": -0.3446190198312109,
-    "splitColumn": 0,
-    "gain": 0.4549999999999995,
-    "numberSamples": 20,
+    "splitValue": -1.1284686796955952,
+    "splitColumn": 2,
+    "gain": 0.2499764705882367,
+    "numberSamples": 100,
     "left": {
       "kind": "classifier",
       "gainFunction": "gini",
@@ -25,12 +25,38 @@
       "minNumSamples": 3,
       "maxDepth": 10,
       "gainThreshold": 0.01,
-      "gain": null,
-      "distribution": [
-        [
-          0.9999999999999998
+      "splitValue": -1.197636235913529,
+      "splitColumn": 2,
+      "gain": 0.05190311418685083,
+      "numberSamples": 17,
+      "left": {
+        "kind": "classifier",
+        "gainFunction": "gini",
+        "splitFunction": "mean",
+        "minNumSamples": 3,
+        "maxDepth": 10,
+        "gainThreshold": 0.01,
+        "gain": null,
+        "distribution": [
+          [
+            0.9999999999999999
+          ]
         ]
-      ]
+      },
+      "right": {
+        "kind": "classifier",
+        "gainFunction": "gini",
+        "splitFunction": "mean",
+        "minNumSamples": 3,
+        "maxDepth": 10,
+        "gainThreshold": 0.01,
+        "distribution": [
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      }
     },
     "right": {
       "kind": "classifier",
@@ -43,7 +69,7 @@
       "distribution": [
         [
           0,
-          0.9999999999999998
+          1.0000000000000013
         ]
       ]
     }

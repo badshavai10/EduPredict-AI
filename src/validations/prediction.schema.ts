@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 export const PredictionInputSchema = z.object({
   studentCode: z.string().min(2, 'Student code required'),
+  predictionMode: z.enum(['EARLY_MID_SEMESTER', 'FULL_SEMESTER']).optional().default('FULL_SEMESTER'),
   quiz: z.coerce.number().min(0, 'Quiz mark must be >= 0').max(15, 'Quiz maximum is 15 marks').default(10),
   assignment: z.coerce.number().min(0, 'Assignment mark must be >= 0').max(5, 'Assignment maximum is 5 marks').default(4),
   midterm: z.coerce.number().min(0, 'Mid-term mark must be >= 0').max(25, 'Mid-term maximum is 25 marks').default(18),
@@ -15,6 +16,11 @@ export const PredictionInputSchema = z.object({
     'KNN',
     'SVM',
   ]).default('RANDOM_FOREST'),
+  // Behavioral & habit indicators
+  selfStudyHours: z.coerce.number().optional(),
+  revisionFrequency: z.string().optional(),
+  aiDependency: z.string().optional(),
+  preferredSupport: z.string().optional(),
   // Optional legacy fields for backward compatibility
   attendanceRate: z.coerce.number().optional(),
   weeklyStudyHours: z.coerce.number().optional(),
@@ -24,7 +30,29 @@ export const PredictionInputSchema = z.object({
   priorFailures: z.coerce.number().int().min(0).optional(),
 });
 
-export type PredictionInput = z.infer<typeof PredictionInputSchema>;
+export interface PredictionInput {
+  studentCode: string;
+  predictionMode?: 'EARLY_MID_SEMESTER' | 'FULL_SEMESTER';
+  quiz?: number;
+  assignment?: number;
+  midterm?: number;
+  final?: number;
+  attendance?: number;
+  presentation?: number;
+  algorithm?: 'LOGISTIC_REGRESSION' | 'DECISION_TREE' | 'RANDOM_FOREST' | 'KNN' | 'SVM';
+  selfStudyHours?: number;
+  revisionFrequency?: string;
+  aiDependency?: string;
+  preferredSupport?: string;
+  attendanceRate?: number;
+  weeklyStudyHours?: number;
+  quizAverage?: number;
+  midtermScore?: number;
+  assignmentScore?: number;
+  priorFailures?: number;
+}
+
+export type ParsedPredictionInput = z.infer<typeof PredictionInputSchema>;
 
 export function computePredictionTotalScore(input: {
   quiz: number;

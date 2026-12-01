@@ -1,5 +1,5 @@
 // EduPredict AI — Prisma Schema
-// Database: PostgreSQL
+// Database: PostgreSQL (Prisma v7 with Driver Adapter)
 
 generator client {
   provider = "prisma-client-js"
@@ -10,10 +10,13 @@ datasource db {
 }
 
 enum Role {
+  CHAIRMAN
+  ADVISOR
+  FACULTY
   STUDENT
+  ADMIN
   INSTRUCTOR
   ACADEMIC_ADVISOR
-  ADMIN
 }
 
 enum RiskLevel {
@@ -39,6 +42,9 @@ enum RecommendationStatus {
 }
 
 enum RecommendationType {
+  CRITICAL_IMMEDIATE
+  ACADEMIC_RECOVERY
+  HABIT_STUDY_ROUTINE
   STUDY_HABIT_ADJUSTMENT
   TUTORING_REFERRAL
   ATTENDANCE_INTERVENTION
@@ -47,174 +53,192 @@ enum RecommendationType {
   RESOURCE_RECOMMENDATION
 }
 
-// Authentication Models (Better Auth Compatible)
+enum RootCauseTag {
+  ACADEMIC_IRREGULARITY
+  EXAM_CONCEPTUAL_GAP
+  PRESENTATION_COMMUNICATION_GAP
+  HIGH_AI_LOW_STUDY
+  BALANCED_STANDING
+}
+
+// ==========================================
+// User Authentication Models
+// ==========================================
 model User {
   id            String    @id @default(cuid())
-  name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
   image         String?
-  role          Role      @default(STUDENT)
+  role          Role      @default(ADVISOR)
+  studentId     String?   @unique
+  student       Student?  @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  accounts      Account[]
+  sessions      Session[]
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
-  sessions      Session[]
-  accounts      Account[]
-  studentProfile Student?
 
   @@map("users")
 }
 
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
 model Session {
-  id        String   @id @default(cuid())
-  userId    String
-  token     String   @unique
-  expiresAt DateTime
-  ipAddress String?
-  userAgent String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("sessions")
 }
 
-model Account {
-  id                    String    @id @default(cuid())
-  userId                String
-  accountId             String
-  providerId            String
-  accessToken           String?
-  refreshToken          String?
-  accessTokenExpiresAt  DateTime?
-  refreshTokenExpiresAt DateTime?
-  scope                 String?
-  password              String?
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
-  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([providerId, accountId])
-  @@map("accounts")
-}
-
-model Verification {
-  id         String   @id @default(cuid())
+model VerificationToken {
   identifier String
-  value      String
-  expiresAt  DateTime
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  token      String   @unique
+  expires    DateTime
 
-  @@map("verifications")
+  @@unique([identifier, token])
+  @@map("verification_tokens")
 }
 
-// EduPredict Core Domain Models
+// ==========================================
+// Student Profile & Academic Telemetry
+// ==========================================
 model Student {
-  id               String           @id @default(cuid())
-  studentCode      String           @unique
-  userId           String?          @unique
-  user             User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
-  department       String
-  currentSemester  Int
-  cumulativeGpa    Float            @default(0.0)
-  quiz             Float            @default(0.0)   // 0–15 marks
-  assignment       Float            @default(0.0)   // 0–5 marks
-  midterm          Float            @default(0.0)   // 0–25 marks
-  final            Float            @default(0.0)   // 0–40 marks
-  attendance       Float            @default(0.0)   // 0–7 marks
-  presentation     Float            @default(0.0)   // 0–8 marks
-  totalScore       Float            @default(0.0)   // 0–100 marks
-  attendanceRate   Float            @default(100.0)
-  weeklyStudyHours Float            @default(0.0)
-  priorFailures    Int              @default(0)
-  currentRiskLevel RiskLevel        @default(LOW)
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
+  id              String    @id @default(cuid())
+  studentCode     String    @unique
+  department      String
+  currentSemester Int       @default(4)
+  cumulativeGpa   Float     @default(3.00)
+
+  // Exact 100-Mark Components
+  quiz            Float     @default(0.0) // 0–15 marks
+  assignment      Float     @default(0.0) // 0–5 marks
+  midterm         Float     @default(0.0) // 0–25 marks
+  final           Float     @default(0.0) // 0–40 marks
+  attendance      Float     @default(0.0) // 0–7 marks
+  presentation    Float     @default(0.0) // 0–8 marks
+  totalScore      Float     @default(0.0) // 0–100 marks
+
+  // Attendance & Engagement Indicators
+  attendanceRate   Float?   @default(80.0) // 0–100 percentage
+  weeklyStudyHours Float?   @default(15.0)
+  priorFailures    Int?     @default(0)
+
+  // Behavioral / Habit Indicators
+  selfStudyHours    Float?        @default(2.5) // Daily study hours (e.g., 0.75, 1.5, 2.5, 3.5, 4.5)
+  revisionFrequency String?       @default("WEEKLY") // "DAILY", "WEEKLY", "BEFORE_EXAMS_ONLY", "RARELY"
+  aiDependency      String?       @default("MODERATE") // "LOW", "MODERATE", "HIGH", "CANNOT_COMPLETE_WITHOUT_AI"
+  preferredSupport  String?       @default("PEER_TUTORING") // "PEER_TUTORING", "ADVISOR_MEETING", "PRACTICE_QUIZZES", "STUDY_PLAN"
+  primaryRootCause  RootCauseTag? @default(BALANCED_STANDING)
+
+  currentRiskLevel RiskLevel @default(LOW)
 
   academicRecords  AcademicRecord[]
   predictions      Prediction[]
   recommendations  Recommendation[]
+  user             User?
 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([department])
+  @@index([currentRiskLevel])
   @@map("students")
 }
 
 model AcademicRecord {
   id              String   @id @default(cuid())
   studentId       String
-  student         Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
   courseCode      String
   courseName      String
   semester        Int
-  creditHours     Float
-  quiz            Float    @default(0.0)   // 0–15 marks
-  assignment      Float    @default(0.0)   // 0–5 marks
-  midterm         Float    @default(0.0)   // 0–25 marks
-  final           Float?   @default(0.0)   // 0–40 marks
-  attendance      Float    @default(0.0)   // 0–7 marks
-  presentation    Float    @default(0.0)   // 0–8 marks
-  totalScore      Float    @default(0.0)   // 0–100 marks
-  attendanceRate  Float    @default(100.0)
-  quizAverage     Float?
-  midtermScore    Float?
-  assignmentScore Float?
-  finalExamScore  Float?
+  creditHours     Int      @default(3)
+
+  quiz            Float    @default(0.0) // 0–15 marks
+  assignment      Float    @default(0.0) // 0–5 marks
+  midterm         Float    @default(0.0) // 0–25 marks
+  final           Float?   @default(0.0) // 0–40 marks
+  attendance      Float    @default(0.0) // 0–7 marks
+  presentation    Float    @default(0.0) // 0–8 marks
+  totalScore      Float    @default(0.0) // 0–100 marks
+
   gradePoint      Float?
   letterGrade     String?
+
+  student         Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
+  @@index([studentId, semester])
   @@map("academic_records")
 }
 
-model ModelRegistry {
-  id               String         @id @default(cuid())
-  algorithm        ModelAlgorithm
-  version          String
-  hyperparameters  Json
-  metrics          Json
-  featureColumns   String[]
-  modelArtifactUri String?
-  isActive         Boolean        @default(false)
-  trainedAt        DateTime       @default(now())
-  predictions      Prediction[]
-
-  @@map("model_registry")
-}
-
 model Prediction {
-  id                  String         @id @default(cuid())
-  studentId           String
-  student             Student        @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  modelId             String?
-  model               ModelRegistry? @relation(fields: [modelId], references: [id], onDelete: SetNull)
-  predictedOutcome    String
-  riskLevel           RiskLevel
-  confidenceScore     Float
-  classProbabilities  Json
-  featureAttributions Json?
-  createdAt           DateTime       @default(now())
+  id                String         @id @default(cuid())
+  studentId         String
+  algorithm         ModelAlgorithm @default(RANDOM_FOREST)
+  predictedRisk     RiskLevel
+  riskProbability   Float
+  confidenceScore   Float
+  riskFactors       Json?          // Array of SHAP factor attribution objects
+  shapAttributions  Json?
+  confusionMatrix   Json?
+  modelVersion      String         @default("v2.4-100mark")
 
-  recommendations     Recommendation[]
+  // Target Recovery Score Telemetry
+  recoveryTarget    Json?          // Stores requiredFinalForSafe, requiredFinalForPass, feasibility, etc.
 
+  student           Student        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  recommendations   Recommendation[]
+
+  createdAt         DateTime       @default(now())
+
+  @@index([studentId])
+  @@index([predictedRisk])
   @@map("predictions")
 }
 
 model Recommendation {
   id              String               @id @default(cuid())
   studentId       String
-  student         Student              @relation(fields: [studentId], references: [id], onDelete: Cascade)
   predictionId    String?
-  prediction      Prediction?          @relation(fields: [predictionId], references: [id], onDelete: SetNull)
-  type            RecommendationType
   title           String
-  description     String
-  priority        RiskLevel            @default(MEDIUM)
+  description     String               @db.Text
+  category        RecommendationType   @default(ACADEMIC_RECOVERY)
+  priority        String               @default("HIGH") // CRITICAL, HIGH, MEDIUM, LOW
   status          RecommendationStatus @default(PENDING)
-  actionableSteps String[]
-  facultyNotes    String?
-  completedAt     DateTime?
+  actionSteps     Json?                // Array of actionable task strings
+  expectedImpact  String?
+  advisorNotes    String?              @db.Text
+
+  student         Student              @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  prediction      Prediction?          @relation(fields: [predictionId], references: [id], onDelete: SetNull)
+
   createdAt       DateTime             @default(now())
   updatedAt       DateTime             @updatedAt
 
+  @@index([studentId])
+  @@index([status])
   @@map("recommendations")
 }

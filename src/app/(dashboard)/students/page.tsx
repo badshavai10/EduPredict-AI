@@ -17,283 +17,15 @@ import {
   X,
 } from 'lucide-react';
 
-interface StudentDossier {
-  id: string;
-  code: string;
-  name: string;
-  initials: string;
-  email: string;
-  avatarColor: 'red' | 'blue' | 'green' | 'teal';
-  department: string;
-  major: string;
-  cohort: string;
-  cohortDetail: string;
-  gpa: number;
-  gpaTrend: 'up' | 'down' | 'flat';
-  attendanceRate: number;
-  attendanceAttended: number;
-  attendanceTotal: number;
-  attendanceTrend: 'up' | 'down' | 'flat';
-  lmsWeeklyHours: number;
-  lmsTrendPct: number;
-  riskStatus: 'High' | 'Medium' | 'Safe';
-  riskScore: number;
-  riskClassPill: string;
-  advisor: string;
-  unexcusedAbsences: number;
-  midtermAverage: number;
-  criticalCourse: string;
-  dangerFlagText: string;
-  trajectoryPoints: number[];
-}
+import { REAL_STUDENT_COHORT, type RealStudentCohortRecord } from '@/data/real-cohort-data';
 
-const studentsRoster: StudentDossier[] = [
-  {
-    id: 'stu-01',
-    code: 'STU-2024-041',
-    name: 'Marcus Vance',
-    initials: 'MV',
-    email: 'm.vance@campus.edu',
-    avatarColor: 'red',
-    department: 'Computer Science',
-    major: 'Software Systems',
-    cohort: '4th Sem',
-    cohortDetail: '4th Semester (Sophomore)',
-    gpa: 1.92,
-    gpaTrend: 'down',
-    attendanceRate: 58,
-    attendanceAttended: 16,
-    attendanceTotal: 28,
-    attendanceTrend: 'down',
-    lmsWeeklyHours: 2.2,
-    lmsTrendPct: -42,
-    riskStatus: 'High',
-    riskScore: 92,
-    riskClassPill: 'Tier 3 Critical Risk (92% Dropout Risk)',
-    advisor: 'Dr. Aris Thorne',
-    unexcusedAbsences: 3,
-    midtermAverage: 48.5,
-    criticalCourse: 'CS201 Data Struct.',
-    dangerFlagText:
-      'Marcus Vance logged 0 LMS hours across 6 days, missing CS201 Quiz 3 and two lab sessions. The model projects an 88% chance of course failure without immediate contact.',
-    trajectoryPoints: [88, 82, 75, 68, 59, 52, 45, 38],
-  },
-  {
-    id: 'stu-02',
-    code: 'STU-2024-114',
-    name: 'Elena Rostova',
-    initials: 'ER',
-    email: 'e.rostova@campus.edu',
-    avatarColor: 'blue',
-    department: 'Computer Science',
-    major: 'Artificial Intelligence',
-    cohort: '6th Sem',
-    cohortDetail: '6th Semester (Junior)',
-    gpa: 3.84,
-    gpaTrend: 'up',
-    attendanceRate: 96,
-    attendanceAttended: 27,
-    attendanceTotal: 28,
-    attendanceTrend: 'up',
-    lmsWeeklyHours: 18.9,
-    lmsTrendPct: 18,
-    riskStatus: 'Safe',
-    riskScore: 4,
-    riskClassPill: 'Tier 1 Low Risk (4% Dropout Risk)',
-    advisor: 'Prof. Jenkins',
-    unexcusedAbsences: 0,
-    midtermAverage: 92.4,
-    criticalCourse: 'CS340 Neural Networks',
-    dangerFlagText:
-      'Excellent longitudinal mastery observed. Student active in peer mentoring circle with 98% timely assignment turn-in rate.',
-    trajectoryPoints: [94, 95, 96, 95, 97, 98, 97, 98],
-  },
-  {
-    id: 'stu-03',
-    code: 'STU-2024-071',
-    name: 'Devonte Washington',
-    initials: 'DW',
-    email: 'd.washington@campus.edu',
-    avatarColor: 'blue',
-    department: 'Electrical Eng.',
-    major: 'Embedded Systems',
-    cohort: '4th Sem',
-    cohortDetail: '4th Semester (Sophomore)',
-    gpa: 2.45,
-    gpaTrend: 'flat',
-    attendanceRate: 78,
-    attendanceAttended: 17,
-    attendanceTotal: 22,
-    attendanceTrend: 'flat',
-    lmsWeeklyHours: 6.4,
-    lmsTrendPct: -8,
-    riskStatus: 'Medium',
-    riskScore: 54,
-    riskClassPill: 'Tier 2 Medium Risk (54% Dropout Risk)',
-    advisor: 'Dr. Aris Thorne',
-    unexcusedAbsences: 1,
-    midtermAverage: 67.0,
-    criticalCourse: 'EE210 Circuits Analysis',
-    dangerFlagText:
-      'Electromagnetics lab performance shows mild volatility. TA office hours check-in recommended prior to practical exam.',
-    trajectoryPoints: [82, 80, 78, 79, 74, 76, 75, 74],
-  },
-  {
-    id: 'stu-04',
-    code: 'STU-2024-098',
-    name: 'Sophia Chen',
-    initials: 'SC',
-    email: 's.chen@campus.edu',
-    avatarColor: 'green',
-    department: 'Business Admin',
-    major: 'Quantitative Finance',
-    cohort: '2nd Sem',
-    cohortDetail: '2nd Semester (Freshman)',
-    gpa: 3.96,
-    gpaTrend: 'up',
-    attendanceRate: 98,
-    attendanceAttended: 28,
-    attendanceTotal: 28,
-    attendanceTrend: 'up',
-    lmsWeeklyHours: 19.2,
-    lmsTrendPct: 22,
-    riskStatus: 'Safe',
-    riskScore: 2,
-    riskClassPill: 'Tier 1 Low Risk (2% Dropout Risk)',
-    advisor: 'Dr. Emily Lin',
-    unexcusedAbsences: 0,
-    midtermAverage: 98.0,
-    criticalCourse: 'FIN201 Capital Markets',
-    dangerFlagText:
-      'Top decile student in quantitative finance. Recommended for departmental teaching assistant pathway.',
-    trajectoryPoints: [96, 97, 98, 98, 99, 99, 100, 100],
-  },
-  {
-    id: 'stu-05',
-    code: 'STU-2024-032',
-    name: 'Liam Gallagher',
-    initials: 'LG',
-    email: 'l.gallagher@campus.edu',
-    avatarColor: 'red',
-    department: 'Computer Science',
-    major: 'Cybersecurity',
-    cohort: '4th Sem',
-    cohortDetail: '4th Semester (Sophomore)',
-    gpa: 2.08,
-    gpaTrend: 'down',
-    attendanceRate: 61,
-    attendanceAttended: 14,
-    attendanceTotal: 23,
-    attendanceTrend: 'down',
-    lmsWeeklyHours: 4.1,
-    lmsTrendPct: -34,
-    riskStatus: 'High',
-    riskScore: 86,
-    riskClassPill: 'Tier 3 Critical Risk (86% Dropout Risk)',
-    advisor: 'Prof. Jenkins',
-    unexcusedAbsences: 2,
-    midtermAverage: 52.0,
-    criticalCourse: 'CS280 Network Protocols',
-    dangerFlagText:
-      'Consecutive late submissions logged across 3 weeks. Academic counseling session required to resolve study scheduling conflicts.',
-    trajectoryPoints: [78, 72, 69, 64, 58, 54, 49, 44],
-  },
-  {
-    id: 'stu-06',
-    code: 'STU-2024-012',
-    name: 'Ananya Patel',
-    initials: 'AP',
-    email: 'a.patel@campus.edu',
-    avatarColor: 'teal',
-    department: 'Health Science',
-    major: 'Biomedical Informatics',
-    cohort: '6th Sem',
-    cohortDetail: '6th Semester (Junior)',
-    gpa: 3.69,
-    gpaTrend: 'up',
-    attendanceRate: 91,
-    attendanceAttended: 21,
-    attendanceTotal: 23,
-    attendanceTrend: 'up',
-    lmsWeeklyHours: 11.5,
-    lmsTrendPct: 4,
-    riskStatus: 'Safe',
-    riskScore: 7,
-    riskClassPill: 'Tier 1 Low Risk (7% Dropout Risk)',
-    advisor: 'Dr. Emily Lin',
-    unexcusedAbsences: 0,
-    midtermAverage: 88.5,
-    criticalCourse: 'BIO310 Genomics Data',
-    dangerFlagText:
-      'Consistent progression across all lab milestones with proactive clinic participation.',
-    trajectoryPoints: [89, 90, 91, 91, 92, 93, 93, 94],
-  },
-  {
-    id: 'stu-07',
-    code: 'STU-2024-055',
-    name: 'Carlos Mendoza',
-    initials: 'CM',
-    email: 'c.mendoza@campus.edu',
-    avatarColor: 'blue',
-    department: 'Electrical Eng.',
-    major: 'Signal Processing',
-    cohort: '6th Sem',
-    cohortDetail: '6th Semester (Junior)',
-    gpa: 2.82,
-    gpaTrend: 'flat',
-    attendanceRate: 82,
-    attendanceAttended: 18,
-    attendanceTotal: 22,
-    attendanceTrend: 'flat',
-    lmsWeeklyHours: 8.1,
-    lmsTrendPct: 1,
-    riskStatus: 'Medium',
-    riskScore: 28,
-    riskClassPill: 'Tier 2 Medium Risk (28% Dropout Risk)',
-    advisor: 'Prof. Ramirez',
-    unexcusedAbsences: 1,
-    midtermAverage: 74.0,
-    criticalCourse: 'EE320 Discrete Signals',
-    dangerFlagText:
-      'Remediated calculus prerequisite. Regular participation in Saturday Math Clinic logged.',
-    trajectoryPoints: [68, 70, 72, 75, 78, 80, 81, 83],
-  },
-  {
-    id: 'stu-08',
-    code: 'STU-2024-105',
-    name: 'Harper Robinson',
-    initials: 'HR',
-    email: 'h.robinson@campus.edu',
-    avatarColor: 'blue',
-    department: 'Computer Science',
-    major: 'Data Analytics',
-    cohort: '2nd Sem',
-    cohortDetail: '2nd Semester (Freshman)',
-    gpa: 3.52,
-    gpaTrend: 'up',
-    attendanceRate: 88,
-    attendanceAttended: 22,
-    attendanceTotal: 25,
-    attendanceTrend: 'up',
-    lmsWeeklyHours: 12.2,
-    lmsTrendPct: 9,
-    riskStatus: 'Safe',
-    riskScore: 9,
-    riskClassPill: 'Tier 1 Low Risk (9% Dropout Risk)',
-    advisor: 'Prof. Ramirez',
-    unexcusedAbsences: 0,
-    midtermAverage: 86.0,
-    criticalCourse: 'DS101 Statistical Computing',
-    dangerFlagText:
-      'Strong analytical competencies demonstrated. Active participation in open laboratory projects.',
-    trajectoryPoints: [84, 85, 87, 86, 88, 89, 90, 91],
-  },
-];
+type StudentDossier = RealStudentCohortRecord;
+const studentsRoster: StudentDossier[] = REAL_STUDENT_COHORT;
 
 export default function StudentsManagementPage() {
   // State
-  const [selectedStudentId, setSelectedStudentId] = useState<string>('stu-01');
-  const [checkedStudentIds, setCheckedStudentIds] = useState<string[]>(['stu-01']);
+  const [selectedStudentId, setSelectedStudentId] = useState<string>('stu-1');
+  const [checkedStudentIds, setCheckedStudentIds] = useState<string[]>(['stu-1']);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProgram, setSelectedProgram] = useState('All Programs');
   const [selectedCohort, setSelectedCohort] = useState('All Cohorts');
@@ -498,10 +230,10 @@ export default function StudentsManagementPage() {
               &uarr; 3.4%
             </span>
           </div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">1,250</div>
+          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">{studentsRoster.length}</div>
           <div className="flex items-center justify-between text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-100">
-            <span>Active Cohort Sync</span>
-            <span>98.2% Registered</span>
+            <span>Active Survey Cohort</span>
+            <span>100% Calibrated</span>
           </div>
         </div>
 
@@ -513,18 +245,20 @@ export default function StudentsManagementPage() {
                 <CheckCircle2 className="w-3.5 h-3.5" />
               </div>
               <span className="text-[10px] font-bold tracking-wider text-slate-500 uppercase">
-                Active Enrolled
+                Good Standing (Low Risk)
               </span>
             </div>
             <span className="bg-emerald-50 text-emerald-700 border border-emerald-100 text-[10px] font-bold px-2 py-0.5 rounded-full">
-              94.4% Rate
+              {Math.round((studentsRoster.filter((s) => s.riskStatus === 'Safe').length / studentsRoster.length) * 100)}% Rate
             </span>
           </div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">1,180</div>
+          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">
+            {studentsRoster.filter((s) => s.riskStatus === 'Safe').length}
+          </div>
           <div className="flex items-center justify-between text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-100">
-            <span>Retention Health Index</span>
+            <span>Total Score &ge; 75/100</span>
             <div className="w-16 bg-slate-200 rounded-full h-1.5 overflow-hidden">
-              <div className="bg-emerald-500 h-1.5 rounded-full" style={{ width: '94.4%' }} />
+              <div className="bg-emerald-500 h-1.5 rounded-full" style={{ width: '85%' }} />
             </div>
           </div>
         </div>
@@ -537,17 +271,19 @@ export default function StudentsManagementPage() {
                 <AlertTriangle className="w-3.5 h-3.5" />
               </div>
               <span className="text-[10px] font-bold tracking-wider text-slate-500 uppercase">
-                Flagged for Review
+                High &amp; Critical Risk
               </span>
             </div>
             <span className="bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
-              High Priority
+              At-Risk
             </span>
           </div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">48</div>
+          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">
+            {studentsRoster.filter((s) => s.riskStatus === 'High').length}
+          </div>
           <div className="flex items-center justify-between text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-100">
-            <span>Requires Immediate Nudge</span>
-            <span className="text-red-600 font-bold">12 Unassigned</span>
+            <span>Total Score &lt; 60/100</span>
+            <span className="text-red-600 font-bold">Requires Counseling</span>
           </div>
         </div>
 
@@ -555,21 +291,23 @@ export default function StudentsManagementPage() {
         <div className="p-4 rounded-xl border border-slate-200 bg-white shadow-2xs">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
                 <FileText className="w-3.5 h-3.5" />
               </div>
               <span className="text-[10px] font-bold tracking-wider text-slate-500 uppercase">
-                Active Interventions
+                Moderate Risk (Average)
               </span>
             </div>
-            <span className="bg-blue-50 text-blue-700 border border-blue-100 text-[10px] font-bold px-2 py-0.5 rounded-full">
-              18 Resolved Today
+            <span className="bg-amber-50 text-amber-700 border border-amber-100 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              60–74 Marks
             </span>
           </div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">142</div>
+          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">
+            {studentsRoster.filter((s) => s.riskStatus === 'Medium').length}
+          </div>
           <div className="flex items-center justify-between text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-100">
-            <span>Advisor Capacity</span>
-            <span>84% Staffed</span>
+            <span>Mid-Tier Buffer</span>
+            <span>Peer Tutoring</span>
           </div>
         </div>
       </div>
@@ -599,10 +337,11 @@ export default function StudentsManagementPage() {
             className="py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none shadow-2xs font-medium"
           >
             <option>All Programs</option>
-            <option>Computer Science</option>
-            <option>Electrical Eng.</option>
-            <option>Business Admin</option>
-            <option>Health Science</option>
+            <option>CSE</option>
+            <option>Software Engineering</option>
+            <option>BBA</option>
+            <option>EEE</option>
+            <option>English</option>
           </select>
 
           {/* Cohort Select */}
@@ -612,9 +351,10 @@ export default function StudentsManagementPage() {
             className="py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none shadow-2xs font-medium"
           >
             <option>All Cohorts</option>
-            <option>4th Semester (Sophomore)</option>
-            <option>6th Semester (Junior)</option>
-            <option>2nd Semester (Freshman)</option>
+            <option>2nd Sem</option>
+            <option>4th Sem</option>
+            <option>6th Sem</option>
+            <option>8th Sem</option>
           </select>
 
           {/* Risk Level Select */}

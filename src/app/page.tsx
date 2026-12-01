@@ -71,7 +71,7 @@ export default function HomePage() {
             <div className="p-2.5 bg-purple-100 text-purple-600 rounded-lg w-fit">
               <Database className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-lg text-slate-900">PostgreSQL &amp; Prisma</h3>
+            <h3 className="font-bold text-lg text-slate-900">PostgreSQL &amp; Supabase</h3>
             <p className="text-sm text-slate-600">
               Enterprise database architecture maintaining historical student records, serialized model artifacts, and
               audit logs.
