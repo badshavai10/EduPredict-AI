@@ -43,6 +43,8 @@ export class StudentService {
     return REAL_STUDENT_COHORT.map((s) => ({
       id: s.id,
       studentCode: s.code,
+      name: s.name,
+      initials: s.initials,
       department: s.department,
       currentSemester: parseInt(s.cohort, 10) || 4,
       cumulativeGpa: s.gpa,
@@ -101,6 +103,8 @@ export class StudentService {
       return {
         id: local.id,
         studentCode: local.code,
+        name: local.name,
+        initials: local.initials,
         department: local.department,
         currentSemester: parseInt(local.cohort, 10) || 4,
         cumulativeGpa: local.gpa,

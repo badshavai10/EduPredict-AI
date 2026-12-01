@@ -81,7 +81,7 @@ export function StudentForm() {
                 value={formData.studentCode}
                 onChange={(e) => setFormData({ ...formData, studentCode: e.target.value })}
                 className="w-full px-3 py-2 border rounded-md text-sm dark:bg-slate-800 dark:border-slate-700"
-                placeholder="e.g. STU1045"
+                placeholder="e.g. 241-15-204"
               />
             </div>
             <div>

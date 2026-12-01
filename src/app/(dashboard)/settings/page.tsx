@@ -80,7 +80,7 @@ export default function SettingsPage() {
 Format: CSV (RFC 4180)
 Encoding: UTF-8
 Required Columns:
-- student_id: string (Regex: STU-[0-9]{4}-[0-9]{3})
+- student_id: string (Regex: [0-9]{3}-[0-9]{2}-[0-9]{3})
 - attendance_pct: float (Range: 0.0 - 100.0)
 - cumulative_gpa: float (Range: 0.00 - 4.00)
 - weekly_study_hours: float (Min: 0.0)

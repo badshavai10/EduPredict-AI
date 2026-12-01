@@ -161,7 +161,7 @@ export default function MyProgressPage() {
 
   const counselingProfile: StudentCounselingProfile = {
     studentId: '261-33-435',
-    studentName: 'Marcus Vance',
+    studentName: 'Tanvir Ahmed',
     department: 'B.S. Computer Science',
     semester: 'Sophomore (Semester 3)',
     section: 'CS-3A',
@@ -218,12 +218,12 @@ export default function MyProgressPage() {
       <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md border border-blue-800/60">
         <div className="flex items-start md:items-center gap-3.5">
           <div className="w-12 h-12 rounded-xl bg-blue-600/50 border border-blue-400/40 flex items-center justify-center shrink-0 text-white font-bold text-lg">
-            MV
+            TA
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="font-extrabold text-base tracking-tight text-white">
-                Marcus Vance
+                Tanvir Ahmed
               </span>
               <span className="bg-blue-800/80 text-cyan-300 font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full border border-blue-600/50">
                 261-33-435

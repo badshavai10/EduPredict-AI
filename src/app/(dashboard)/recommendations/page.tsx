@@ -78,8 +78,8 @@ const initialBlueprints: InterventionBlueprint[] = [
   {
     id: 'int-01',
     studentId: '261-33-435',
-    studentName: 'Student 261-33-435',
-    initials: 'MV',
+    studentName: 'Tanvir Ahmed',
+    initials: 'TA',
     avatarColor: 'red',
     major: 'B.S. Computer Science',
     classYear: 'Sophomore (Semester 3)',
@@ -155,8 +155,8 @@ const initialBlueprints: InterventionBlueprint[] = [
   {
     id: 'int-02',
     studentId: '241-35-557',
-    studentName: 'Student 241-35-557',
-    initials: 'LG',
+    studentName: 'Nusrat Jahan',
+    initials: 'NJ',
     avatarColor: 'amber',
     major: 'B.A. Digital Media & CS',
     classYear: 'Freshman (Semester 1)',
@@ -232,8 +232,8 @@ const initialBlueprints: InterventionBlueprint[] = [
   {
     id: 'int-03',
     studentId: '242-33-536',
-    studentName: 'Student 242-33-536',
-    initials: 'DW',
+    studentName: 'Samiul Islam',
+    initials: 'SI',
     avatarColor: 'blue',
     major: 'B.S. Electrical Engineering',
     classYear: 'Junior (Semester 5)',
@@ -309,8 +309,8 @@ const initialBlueprints: InterventionBlueprint[] = [
   {
     id: 'int-04',
     studentId: '243-34-601',
-    studentName: 'Student 243-34-601',
-    initials: 'TK',
+    studentName: 'Mehedi Hasan',
+    initials: 'MH',
     avatarColor: 'blue',
     major: 'B.S. Software Engineering',
     classYear: 'Junior (Semester 6)',
@@ -380,9 +380,9 @@ const initialBlueprints: InterventionBlueprint[] = [
   },
   {
     id: 'int-05',
-    studentId: 'STU-99432',
-    studentName: 'Carlos Mendoza',
-    initials: 'CM',
+    studentId: '233-11-309',
+    studentName: 'Tahmid Chowdhury',
+    initials: 'TC',
     avatarColor: 'green',
     major: 'B.S. Civil Engineering',
     classYear: 'Sophomore (Semester 3)',
@@ -1596,7 +1596,7 @@ export default function RecommendationsPage() {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. STU-98214 or Marcus Lawson"
+                  placeholder="e.g. 241-33-118 or Fardin Rahman"
                   value={customPlanStudent}
                   onChange={(e) => setCustomPlanStudent(e.target.value)}
                   className="w-full p-2 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"

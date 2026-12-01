@@ -399,7 +399,7 @@ async function main() {
 
     // Seed Demo Users for Role-Based Portals (CHAIRMAN, ADVISOR, FACULTY, STUDENT)
     console.log('\n--- Seeding Role-Based Demo User Accounts ---');
-    const studentMarcus = await prisma.student.findUnique({
+    const studentTanvir = await prisma.student.findUnique({
       where: { studentCode: '261-33-435' },
     });
 
@@ -424,9 +424,9 @@ async function main() {
       },
       {
         email: 'student@edupredict.ai',
-        name: 'Marcus Vance',
+        name: 'Tanvir Ahmed',
         role: 'STUDENT' as Role,
-        studentId: studentMarcus ? studentMarcus.id : null,
+        studentId: studentTanvir ? studentTanvir.id : null,
       },
     ];
 

@@ -16,14 +16,14 @@ interface AuditEvent {
 const initialAuditEvents: AuditEvent[] = [
   {
     id: 1,
-    title: 'Student 261-33-435 flagged as High Risk',
+    title: 'Tanvir Ahmed (261-33-435) flagged as High Risk',
     detail: 'Root Cause: Academic Irregularity (Attendance < 3.5/7, Formative Quiz < 7/15)',
     timestamp: '10:22 AM • ML Rule Engine v2.4',
     dotColor: 'bg-red-500',
   },
   {
     id: 2,
-    title: 'Intervention Logged for Student 241-35-557',
+    title: 'Intervention Logged for Nusrat Jahan (241-35-557)',
     detail: 'Attendance Contract assigned by Dr. Aris Thorne. Target Final Exam Score: 28/40',
     timestamp: '09:15 AM • Academic Advisory Team',
     dotColor: 'bg-emerald-500',
@@ -95,7 +95,7 @@ export function AuditInterventionLog() {
               type="text"
               value={noteTitle}
               onChange={(e) => setNoteTitle(e.target.value)}
-              placeholder="e.g. 1-on-1 Conference with Student 242-33-536"
+              placeholder="e.g. 1-on-1 Conference with Samiul Islam (242-33-536)"
               className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-slate-900 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium"
               required
             />

@@ -176,7 +176,7 @@ export default function ReportsPage() {
   const [showCounselingModal, setShowCounselingModal] = useState(false);
   const sampleCounselingProfile: StudentCounselingProfile = {
     studentId: '261-33-435',
-    studentName: 'Marcus Vance',
+    studentName: 'Tanvir Ahmed',
     department: 'B.S. Computer Science',
     semester: 'Sophomore (Semester 3)',
     section: 'CS-3A',

@@ -175,11 +175,11 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
                   : 'bg-blue-600/30 border-blue-500/40 text-blue-300'
               }`}
             >
-              {isStudent ? 'MV' : 'AT'}
+              {isStudent ? 'TA' : 'AT'}
             </div>
             <div className="truncate">
               <p className="text-xs font-semibold text-white truncate">
-                {isStudent ? 'Marcus Vance' : 'Dr. Aris Thorne'}
+                {isStudent ? 'Tanvir Ahmed' : 'Dr. Aris Thorne'}
               </p>
               <p className="text-[10px] text-slate-400 truncate">
                 {isStudent ? 'Student (261-33-435)' : 'Chief Academic Advisor'}

@@ -23,7 +23,7 @@ export default function LoginPage() {
       setEmail('student@edupredict.ai');
       setPassword('••••••••••••');
       setPortalContext('Student Portal');
-      setNotification('Populated demo credentials for Student (Marcus Vance • 261-33-435)');
+      setNotification('Populated demo credentials for Student (Tanvir Ahmed • 261-33-435)');
     } else if (role === 'thorne') {
       setEmail('advisor@edupredict.ai');
       setPassword('••••••••••••');
@@ -410,7 +410,7 @@ export default function LoginPage() {
                 onClick={() => fillCredentials('student')}
                 className="py-1.5 px-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition shadow-2xs text-center cursor-pointer"
               >
-                Student (Marcus Vance)
+                Student (Tanvir Ahmed)
               </button>
               <button
                 type="button"

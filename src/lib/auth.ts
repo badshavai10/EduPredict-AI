@@ -42,7 +42,7 @@ export const authOptions: NextAuthOptions = {
         if (credentials.email === 'student@edupredict.ai') {
           return {
             id: 'usr-student-261',
-            name: 'Marcus Vance',
+            name: 'Tanvir Ahmed',
             email: 'student@edupredict.ai',
             role: 'STUDENT',
             studentId: '261-33-435',

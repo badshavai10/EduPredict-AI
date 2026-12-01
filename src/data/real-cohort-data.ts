@@ -43,10 +43,10 @@ export interface RealStudentCohortRecord {
 export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-1",
-    "code": "STU2001",
-    "name": "Student STU2001",
-    "initials": "ST",
-    "email": "stu2001@campus.edu",
+    "code": "251-15-204",
+    "name": "Sadia Afrin",
+    "initials": "SA",
+    "email": "25115204@campus.edu",
     "avatarColor": "blue",
     "department": "CSE",
     "major": "CSE",
@@ -75,7 +75,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 74,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student STU2001 demonstrates satisfactory progress with 72.8/100 total score.",
+    "dangerFlagText": "Sadia Afrin (251-15-204) demonstrates satisfactory progress with 72.8/100 total score.",
     "trajectoryPoints": [
       67,
       69,
@@ -90,8 +90,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-2",
     "code": "232-15-072",
-    "name": "Student 232-15-072",
-    "initials": "23",
+    "name": "Rafiul Karim",
+    "initials": "RK",
     "email": "23215072@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -121,7 +121,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 76,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student 232-15-072 demonstrates satisfactory progress with 74.5/100 total score.",
+    "dangerFlagText": "Rafiul Karim (232-15-072) demonstrates satisfactory progress with 74.5/100 total score.",
     "trajectoryPoints": [
       69,
       71,
@@ -136,8 +136,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-3",
     "code": "242-33-536",
-    "name": "Student 242-33-536",
-    "initials": "24",
+    "name": "Samiul Islam",
+    "initials": "SI",
     "email": "24233536@campus.edu",
     "avatarColor": "red",
     "department": "Software Engineering",
@@ -167,7 +167,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 62,
     "criticalCourse": "SOF610 Core",
-    "dangerFlagText": "Student 242-33-536 exhibits academic deficit with 59.8/100 total score (Midterm: 15.5/25, Quiz: 7.5/15). Timely advisor counseling required.",
+    "dangerFlagText": "Samiul Islam (242-33-536) exhibits academic deficit with 59.8/100 total score (Midterm: 15.5/25, Quiz: 7.5/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       54,
       56,
@@ -182,8 +182,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-4",
     "code": "231-33-750",
-    "name": "Student 231-33-750",
-    "initials": "23",
+    "name": "Tasnim Sultana",
+    "initials": "TS",
     "email": "23133750@campus.edu",
     "avatarColor": "blue",
     "department": "BBA",
@@ -213,7 +213,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 78.4,
     "criticalCourse": "BBA810 Core",
-    "dangerFlagText": "Student 231-33-750 demonstrates satisfactory progress with 76.2/100 total score.",
+    "dangerFlagText": "Tasnim Sultana (231-33-750) demonstrates satisfactory progress with 76.2/100 total score.",
     "trajectoryPoints": [
       70,
       72,
@@ -228,8 +228,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-5",
     "code": "261-33-435",
-    "name": "Student 261-33-435",
-    "initials": "26",
+    "name": "Tanvir Ahmed",
+    "initials": "TA",
     "email": "26133435@campus.edu",
     "avatarColor": "red",
     "department": "CSE",
@@ -259,7 +259,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 60.4,
     "criticalCourse": "CSE210 Core",
-    "dangerFlagText": "Student 261-33-435 exhibits academic deficit with 54.4/100 total score (Midterm: 15.1/25, Quiz: 5.5/15). Timely advisor counseling required.",
+    "dangerFlagText": "Tanvir Ahmed (261-33-435) exhibits academic deficit with 54.4/100 total score (Midterm: 15.1/25, Quiz: 5.5/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       48,
       50,
@@ -274,8 +274,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-6",
     "code": "253-15-869",
-    "name": "Student 253-15-869",
-    "initials": "25",
+    "name": "Nayeem Hossain",
+    "initials": "NH",
     "email": "25315869@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -305,7 +305,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 78.4,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 253-15-869 demonstrates satisfactory progress with 75.2/100 total score.",
+    "dangerFlagText": "Nayeem Hossain (253-15-869) demonstrates satisfactory progress with 75.2/100 total score.",
     "trajectoryPoints": [
       69,
       71,
@@ -320,8 +320,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-7",
     "code": "262-15-706",
-    "name": "Student 262-15-706",
-    "initials": "26",
+    "name": "Farhana Akter",
+    "initials": "FA",
     "email": "26215706@campus.edu",
     "avatarColor": "blue",
     "department": "EEE",
@@ -351,7 +351,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 94,
     "criticalCourse": "EEE210 Core",
-    "dangerFlagText": "Student 262-15-706 demonstrates satisfactory progress with 93.4/100 total score.",
+    "dangerFlagText": "Farhana Akter (262-15-706) demonstrates satisfactory progress with 93.4/100 total score.",
     "trajectoryPoints": [
       87,
       89,
@@ -366,8 +366,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-8",
     "code": "243-15-324",
-    "name": "Student 243-15-324",
-    "initials": "24",
+    "name": "Lamia Islam",
+    "initials": "LI",
     "email": "24315324@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -397,7 +397,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 96.4,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 243-15-324 demonstrates satisfactory progress with 96/100 total score.",
+    "dangerFlagText": "Lamia Islam (243-15-324) demonstrates satisfactory progress with 96/100 total score.",
     "trajectoryPoints": [
       90,
       92,
@@ -412,8 +412,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-9",
     "code": "241-35-557",
-    "name": "Student 241-35-557",
-    "initials": "24",
+    "name": "Nusrat Jahan",
+    "initials": "NJ",
     "email": "24135557@campus.edu",
     "avatarColor": "red",
     "department": "CSE",
@@ -443,7 +443,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 58.4,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 241-35-557 exhibits academic deficit with 54.3/100 total score (Midterm: 14.6/25, Quiz: 5.7/15). Timely advisor counseling required.",
+    "dangerFlagText": "Nusrat Jahan (241-35-557) exhibits academic deficit with 54.3/100 total score (Midterm: 14.6/25, Quiz: 5.7/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       48,
       50,
@@ -458,8 +458,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-10",
     "code": "232-33-639",
-    "name": "Student 232-33-639",
-    "initials": "23",
+    "name": "Ashikur Rahman",
+    "initials": "AR",
     "email": "23233639@campus.edu",
     "avatarColor": "blue",
     "department": "BBA",
@@ -489,7 +489,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 87.2,
     "criticalCourse": "BBA810 Core",
-    "dangerFlagText": "Student 232-33-639 demonstrates satisfactory progress with 87.3/100 total score.",
+    "dangerFlagText": "Ashikur Rahman (232-33-639) demonstrates satisfactory progress with 87.3/100 total score.",
     "trajectoryPoints": [
       81,
       83,
@@ -504,8 +504,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-11",
     "code": "232-11-865",
-    "name": "Student 232-11-865",
-    "initials": "23",
+    "name": "Samira Khanom",
+    "initials": "SK",
     "email": "23211865@campus.edu",
     "avatarColor": "teal",
     "department": "EEE",
@@ -535,7 +535,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 96.4,
     "criticalCourse": "EEE810 Core",
-    "dangerFlagText": "Student 232-11-865 demonstrates satisfactory progress with 96.2/100 total score.",
+    "dangerFlagText": "Samira Khanom (232-11-865) demonstrates satisfactory progress with 96.2/100 total score.",
     "trajectoryPoints": [
       90,
       92,
@@ -550,8 +550,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-12",
     "code": "252-11-673",
-    "name": "Student 252-11-673",
-    "initials": "25",
+    "name": "Yasin Arafat",
+    "initials": "YA",
     "email": "25211673@campus.edu",
     "avatarColor": "green",
     "department": "BBA",
@@ -581,7 +581,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 89.6,
     "criticalCourse": "BBA410 Core",
-    "dangerFlagText": "Student 252-11-673 demonstrates satisfactory progress with 90.2/100 total score.",
+    "dangerFlagText": "Yasin Arafat (252-11-673) demonstrates satisfactory progress with 90.2/100 total score.",
     "trajectoryPoints": [
       84,
       86,
@@ -596,8 +596,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-13",
     "code": "241-33-330",
-    "name": "Student 241-33-330",
-    "initials": "24",
+    "name": "Nusrat Jahan",
+    "initials": "NJ",
     "email": "24133330@campus.edu",
     "avatarColor": "blue",
     "department": "Software Engineering",
@@ -627,7 +627,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 80.4,
     "criticalCourse": "SOF610 Core",
-    "dangerFlagText": "Student 241-33-330 demonstrates satisfactory progress with 75.9/100 total score.",
+    "dangerFlagText": "Nusrat Jahan (241-33-330) demonstrates satisfactory progress with 75.9/100 total score.",
     "trajectoryPoints": [
       70,
       72,
@@ -642,8 +642,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-14",
     "code": "262-15-444",
-    "name": "Student 262-15-444",
-    "initials": "26",
+    "name": "Fabiha Noshin",
+    "initials": "FN",
     "email": "26215444@campus.edu",
     "avatarColor": "teal",
     "department": "BBA",
@@ -673,7 +673,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 85.6,
     "criticalCourse": "BBA210 Core",
-    "dangerFlagText": "Student 262-15-444 demonstrates satisfactory progress with 85.9/100 total score.",
+    "dangerFlagText": "Fabiha Noshin (262-15-444) demonstrates satisfactory progress with 85.9/100 total score.",
     "trajectoryPoints": [
       80,
       82,
@@ -688,8 +688,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-15",
     "code": "262-15-500",
-    "name": "Student 262-15-500",
-    "initials": "26",
+    "name": "Fahim Faisal",
+    "initials": "FF",
     "email": "26215500@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -719,7 +719,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 88,
     "criticalCourse": "CSE210 Core",
-    "dangerFlagText": "Student 262-15-500 demonstrates satisfactory progress with 88/100 total score.",
+    "dangerFlagText": "Fahim Faisal (262-15-500) demonstrates satisfactory progress with 88/100 total score.",
     "trajectoryPoints": [
       82,
       84,
@@ -734,8 +734,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-16",
     "code": "252-15-794",
-    "name": "Student 252-15-794",
-    "initials": "25",
+    "name": "Tahmid Chowdhury",
+    "initials": "TC",
     "email": "25215794@campus.edu",
     "avatarColor": "blue",
     "department": "EEE",
@@ -765,7 +765,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 74,
     "criticalCourse": "EEE410 Core",
-    "dangerFlagText": "Student 252-15-794 demonstrates satisfactory progress with 71.7/100 total score.",
+    "dangerFlagText": "Tahmid Chowdhury (252-15-794) demonstrates satisfactory progress with 71.7/100 total score.",
     "trajectoryPoints": [
       66,
       68,
@@ -780,8 +780,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-17",
     "code": "252-33-345",
-    "name": "Student 252-33-345",
-    "initials": "25",
+    "name": "Hasibul Islam",
+    "initials": "HI",
     "email": "25233345@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -811,7 +811,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 88.8,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 252-33-345 demonstrates satisfactory progress with 87.7/100 total score.",
+    "dangerFlagText": "Hasibul Islam (252-33-345) demonstrates satisfactory progress with 87.7/100 total score.",
     "trajectoryPoints": [
       82,
       84,
@@ -826,8 +826,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-18",
     "code": "243-35-964",
-    "name": "Student 243-35-964",
-    "initials": "24",
+    "name": "Mim Akter",
+    "initials": "MA",
     "email": "24335964@campus.edu",
     "avatarColor": "green",
     "department": "BBA",
@@ -857,7 +857,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 92,
     "criticalCourse": "BBA610 Core",
-    "dangerFlagText": "Student 243-35-964 demonstrates satisfactory progress with 90.6/100 total score.",
+    "dangerFlagText": "Mim Akter (243-35-964) demonstrates satisfactory progress with 90.6/100 total score.",
     "trajectoryPoints": [
       85,
       87,
@@ -872,8 +872,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-19",
     "code": "243-15-423",
-    "name": "Student 243-15-423",
-    "initials": "24",
+    "name": "Maliha Tabassum",
+    "initials": "MT",
     "email": "24315423@campus.edu",
     "avatarColor": "blue",
     "department": "EEE",
@@ -903,7 +903,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 71.2,
     "criticalCourse": "EEE610 Core",
-    "dangerFlagText": "Student 243-15-423 demonstrates satisfactory progress with 68.4/100 total score.",
+    "dangerFlagText": "Maliha Tabassum (243-15-423) demonstrates satisfactory progress with 68.4/100 total score.",
     "trajectoryPoints": [
       62,
       64,
@@ -918,8 +918,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-20",
     "code": "251-15-513",
-    "name": "Student 251-15-513",
-    "initials": "25",
+    "name": "Ashfaqur Rahman",
+    "initials": "AR",
     "email": "25115513@campus.edu",
     "avatarColor": "teal",
     "department": "BBA",
@@ -949,7 +949,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 77.2,
     "criticalCourse": "BBA410 Core",
-    "dangerFlagText": "Student 251-15-513 demonstrates satisfactory progress with 76.6/100 total score.",
+    "dangerFlagText": "Ashfaqur Rahman (251-15-513) demonstrates satisfactory progress with 76.6/100 total score.",
     "trajectoryPoints": [
       71,
       73,
@@ -964,8 +964,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-21",
     "code": "242-33-227",
-    "name": "Student 242-33-227",
-    "initials": "24",
+    "name": "Rashedul Karim",
+    "initials": "RK",
     "email": "24233227@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -995,7 +995,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 66.4,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 242-33-227 demonstrates satisfactory progress with 61.5/100 total score.",
+    "dangerFlagText": "Rashedul Karim (242-33-227) demonstrates satisfactory progress with 61.5/100 total score.",
     "trajectoryPoints": [
       56,
       58,
@@ -1010,8 +1010,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-22",
     "code": "241-15-571",
-    "name": "Student 241-15-571",
-    "initials": "24",
+    "name": "Maliha Tabassum",
+    "initials": "MT",
     "email": "24115571@campus.edu",
     "avatarColor": "red",
     "department": "CSE",
@@ -1041,7 +1041,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 63.6,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 241-15-571 exhibits academic deficit with 57.3/100 total score (Midterm: 15.9/25, Quiz: 5.8/15). Timely advisor counseling required.",
+    "dangerFlagText": "Maliha Tabassum (241-15-571) exhibits academic deficit with 57.3/100 total score (Midterm: 15.9/25, Quiz: 5.8/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       51,
       53,
@@ -1056,8 +1056,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-23",
     "code": "241-15-779",
-    "name": "Student 241-15-779",
-    "initials": "24",
+    "name": "Nafisa Anjum",
+    "initials": "NA",
     "email": "24115779@campus.edu",
     "avatarColor": "teal",
     "department": "BBA",
@@ -1087,7 +1087,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 74.8,
     "criticalCourse": "BBA610 Core",
-    "dangerFlagText": "Student 241-15-779 demonstrates satisfactory progress with 73.7/100 total score.",
+    "dangerFlagText": "Nafisa Anjum (241-15-779) demonstrates satisfactory progress with 73.7/100 total score.",
     "trajectoryPoints": [
       68,
       70,
@@ -1102,8 +1102,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-24",
     "code": "262-15-419",
-    "name": "Student 262-15-419",
-    "initials": "26",
+    "name": "Sabiha Yasmin",
+    "initials": "SY",
     "email": "26215419@campus.edu",
     "avatarColor": "green",
     "department": "English",
@@ -1133,7 +1133,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 71.2,
     "criticalCourse": "ENG210 Core",
-    "dangerFlagText": "Student 262-15-419 demonstrates satisfactory progress with 69.3/100 total score.",
+    "dangerFlagText": "Sabiha Yasmin (262-15-419) demonstrates satisfactory progress with 69.3/100 total score.",
     "trajectoryPoints": [
       63,
       65,
@@ -1148,8 +1148,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-25",
     "code": "231-15-156",
-    "name": "Student 231-15-156",
-    "initials": "23",
+    "name": "Tasnim Sultana",
+    "initials": "TS",
     "email": "23115156@campus.edu",
     "avatarColor": "red",
     "department": "Software Engineering",
@@ -1179,7 +1179,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 64.4,
     "criticalCourse": "SOF810 Core",
-    "dangerFlagText": "Student 231-15-156 exhibits academic deficit with 59.6/100 total score (Midterm: 16.1/25, Quiz: 6.8/15). Timely advisor counseling required.",
+    "dangerFlagText": "Tasnim Sultana (231-15-156) exhibits academic deficit with 59.6/100 total score (Midterm: 16.1/25, Quiz: 6.8/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       54,
       56,
@@ -1194,8 +1194,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-26",
     "code": "233-11-768",
-    "name": "Student 233-11-768",
-    "initials": "23",
+    "name": "Shafiqul Alam",
+    "initials": "SA",
     "email": "23311768@campus.edu",
     "avatarColor": "teal",
     "department": "Software Engineering",
@@ -1225,7 +1225,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 92.8,
     "criticalCourse": "SOF810 Core",
-    "dangerFlagText": "Student 233-11-768 demonstrates satisfactory progress with 93/100 total score.",
+    "dangerFlagText": "Shafiqul Alam (233-11-768) demonstrates satisfactory progress with 93/100 total score.",
     "trajectoryPoints": [
       87,
       89,
@@ -1240,8 +1240,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-27",
     "code": "233-15-592",
-    "name": "Student 233-15-592",
-    "initials": "23",
+    "name": "Zarin Tasnim",
+    "initials": "ZT",
     "email": "23315592@campus.edu",
     "avatarColor": "green",
     "department": "Software Engineering",
@@ -1271,7 +1271,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 92.4,
     "criticalCourse": "SOF810 Core",
-    "dangerFlagText": "Student 233-15-592 demonstrates satisfactory progress with 91.9/100 total score.",
+    "dangerFlagText": "Zarin Tasnim (233-15-592) demonstrates satisfactory progress with 91.9/100 total score.",
     "trajectoryPoints": [
       86,
       88,
@@ -1286,8 +1286,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-28",
     "code": "233-15-232",
-    "name": "Student 233-15-232",
-    "initials": "23",
+    "name": "Redwanul Haque",
+    "initials": "RH",
     "email": "23315232@campus.edu",
     "avatarColor": "red",
     "department": "English",
@@ -1317,7 +1317,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 57.6,
     "criticalCourse": "ENG810 Core",
-    "dangerFlagText": "Student 233-15-232 exhibits academic deficit with 52/100 total score (Midterm: 14.4/25, Quiz: 4.8/15). Timely advisor counseling required.",
+    "dangerFlagText": "Redwanul Haque (233-15-232) exhibits academic deficit with 52/100 total score (Midterm: 14.4/25, Quiz: 4.8/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       46,
       48,
@@ -1332,8 +1332,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-29",
     "code": "242-15-728",
-    "name": "Student 242-15-728",
-    "initials": "24",
+    "name": "Niaz Morshed",
+    "initials": "NM",
     "email": "24215728@campus.edu",
     "avatarColor": "teal",
     "department": "BBA",
@@ -1363,7 +1363,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 77.2,
     "criticalCourse": "BBA610 Core",
-    "dangerFlagText": "Student 242-15-728 demonstrates satisfactory progress with 73.5/100 total score.",
+    "dangerFlagText": "Niaz Morshed (242-15-728) demonstrates satisfactory progress with 73.5/100 total score.",
     "trajectoryPoints": [
       68,
       70,
@@ -1378,8 +1378,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-30",
     "code": "252-11-911",
-    "name": "Student 252-11-911",
-    "initials": "25",
+    "name": "Sanjida Islam",
+    "initials": "SI",
     "email": "25211911@campus.edu",
     "avatarColor": "green",
     "department": "EEE",
@@ -1409,7 +1409,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 66,
     "criticalCourse": "EEE410 Core",
-    "dangerFlagText": "Student 252-11-911 demonstrates satisfactory progress with 61.9/100 total score.",
+    "dangerFlagText": "Sanjida Islam (252-11-911) demonstrates satisfactory progress with 61.9/100 total score.",
     "trajectoryPoints": [
       56,
       58,
@@ -1424,8 +1424,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-31",
     "code": "241-35-435",
-    "name": "Student 241-35-435",
-    "initials": "24",
+    "name": "Nayeem Hossain",
+    "initials": "NH",
     "email": "24135435@campus.edu",
     "avatarColor": "red",
     "department": "BBA",
@@ -1455,7 +1455,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 62,
     "criticalCourse": "BBA610 Core",
-    "dangerFlagText": "Student 241-35-435 exhibits academic deficit with 57.6/100 total score (Midterm: 15.5/25, Quiz: 6.1/15). Timely advisor counseling required.",
+    "dangerFlagText": "Nayeem Hossain (241-35-435) exhibits academic deficit with 57.6/100 total score (Midterm: 15.5/25, Quiz: 6.1/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       52,
       54,
@@ -1470,8 +1470,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-32",
     "code": "262-15-117",
-    "name": "Student 262-15-117",
-    "initials": "26",
+    "name": "Nayeem Hossain",
+    "initials": "NH",
     "email": "26215117@campus.edu",
     "avatarColor": "teal",
     "department": "English",
@@ -1501,7 +1501,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 75.6,
     "criticalCourse": "ENG210 Core",
-    "dangerFlagText": "Student 262-15-117 demonstrates satisfactory progress with 74.8/100 total score.",
+    "dangerFlagText": "Nayeem Hossain (262-15-117) demonstrates satisfactory progress with 74.8/100 total score.",
     "trajectoryPoints": [
       69,
       71,
@@ -1516,8 +1516,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-33",
     "code": "252-35-410",
-    "name": "Student 252-35-410",
-    "initials": "25",
+    "name": "Sanjida Islam",
+    "initials": "SI",
     "email": "25235410@campus.edu",
     "avatarColor": "green",
     "department": "EEE",
@@ -1547,7 +1547,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 95.6,
     "criticalCourse": "EEE410 Core",
-    "dangerFlagText": "Student 252-35-410 demonstrates satisfactory progress with 96.1/100 total score.",
+    "dangerFlagText": "Sanjida Islam (252-35-410) demonstrates satisfactory progress with 96.1/100 total score.",
     "trajectoryPoints": [
       90,
       92,
@@ -1562,8 +1562,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-34",
     "code": "262-33-326",
-    "name": "Student 262-33-326",
-    "initials": "26",
+    "name": "Shouvik Das",
+    "initials": "SD",
     "email": "26233326@campus.edu",
     "avatarColor": "blue",
     "department": "CSE",
@@ -1593,7 +1593,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 81.2,
     "criticalCourse": "CSE210 Core",
-    "dangerFlagText": "Student 262-33-326 demonstrates satisfactory progress with 79.4/100 total score.",
+    "dangerFlagText": "Shouvik Das (262-33-326) demonstrates satisfactory progress with 79.4/100 total score.",
     "trajectoryPoints": [
       73,
       75,
@@ -1608,8 +1608,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-35",
     "code": "241-15-841",
-    "name": "Student 241-15-841",
-    "initials": "24",
+    "name": "Sinthia Rahman",
+    "initials": "SR",
     "email": "24115841@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -1639,7 +1639,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 74.4,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 241-15-841 demonstrates satisfactory progress with 72.4/100 total score.",
+    "dangerFlagText": "Sinthia Rahman (241-15-841) demonstrates satisfactory progress with 72.4/100 total score.",
     "trajectoryPoints": [
       66,
       68,
@@ -1654,8 +1654,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-36",
     "code": "262-11-249",
-    "name": "Student 262-11-249",
-    "initials": "26",
+    "name": "Shouvik Das",
+    "initials": "SD",
     "email": "26211249@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -1685,7 +1685,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 76.4,
     "criticalCourse": "CSE210 Core",
-    "dangerFlagText": "Student 262-11-249 demonstrates satisfactory progress with 72.3/100 total score.",
+    "dangerFlagText": "Shouvik Das (262-11-249) demonstrates satisfactory progress with 72.3/100 total score.",
     "trajectoryPoints": [
       66,
       68,
@@ -1700,8 +1700,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-37",
     "code": "243-15-381",
-    "name": "Student 243-15-381",
-    "initials": "24",
+    "name": "Fardin Rahman",
+    "initials": "FR",
     "email": "24315381@campus.edu",
     "avatarColor": "blue",
     "department": "CSE",
@@ -1731,7 +1731,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 72.8,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 243-15-381 demonstrates satisfactory progress with 72.3/100 total score.",
+    "dangerFlagText": "Fardin Rahman (243-15-381) demonstrates satisfactory progress with 72.3/100 total score.",
     "trajectoryPoints": [
       66,
       68,
@@ -1746,8 +1746,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-38",
     "code": "242-15-278",
-    "name": "Student 242-15-278",
-    "initials": "24",
+    "name": "Tahmid Chowdhury",
+    "initials": "TC",
     "email": "24215278@campus.edu",
     "avatarColor": "red",
     "department": "CSE",
@@ -1777,7 +1777,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 59.2,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 242-15-278 exhibits academic deficit with 56.6/100 total score (Midterm: 14.8/25, Quiz: 6.6/15). Timely advisor counseling required.",
+    "dangerFlagText": "Tahmid Chowdhury (242-15-278) exhibits academic deficit with 56.6/100 total score (Midterm: 14.8/25, Quiz: 6.6/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       51,
       53,
@@ -1792,8 +1792,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-39",
     "code": "232-35-770",
-    "name": "Student 232-35-770",
-    "initials": "23",
+    "name": "Mahfuzur Rahman",
+    "initials": "MR",
     "email": "23235770@campus.edu",
     "avatarColor": "green",
     "department": "EEE",
@@ -1823,7 +1823,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 72,
     "criticalCourse": "EEE810 Core",
-    "dangerFlagText": "Student 232-35-770 demonstrates satisfactory progress with 71.6/100 total score.",
+    "dangerFlagText": "Mahfuzur Rahman (232-35-770) demonstrates satisfactory progress with 71.6/100 total score.",
     "trajectoryPoints": [
       66,
       68,
@@ -1838,8 +1838,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-40",
     "code": "262-15-384",
-    "name": "Student 262-15-384",
-    "initials": "26",
+    "name": "Mushfiqur Rahman",
+    "initials": "MR",
     "email": "26215384@campus.edu",
     "avatarColor": "blue",
     "department": "EEE",
@@ -1869,7 +1869,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 68,
     "criticalCourse": "EEE210 Core",
-    "dangerFlagText": "Student 262-15-384 demonstrates satisfactory progress with 61/100 total score.",
+    "dangerFlagText": "Mushfiqur Rahman (262-15-384) demonstrates satisfactory progress with 61/100 total score.",
     "trajectoryPoints": [
       55,
       57,
@@ -1884,8 +1884,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-41",
     "code": "252-33-346",
-    "name": "Student 252-33-346",
-    "initials": "25",
+    "name": "Anika Tabassum",
+    "initials": "AT",
     "email": "25233346@campus.edu",
     "avatarColor": "teal",
     "department": "Software Engineering",
@@ -1915,7 +1915,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 88,
     "criticalCourse": "SOF410 Core",
-    "dangerFlagText": "Student 252-33-346 demonstrates satisfactory progress with 89/100 total score.",
+    "dangerFlagText": "Anika Tabassum (252-33-346) demonstrates satisfactory progress with 89/100 total score.",
     "trajectoryPoints": [
       83,
       85,
@@ -1930,8 +1930,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-42",
     "code": "242-35-209",
-    "name": "Student 242-35-209",
-    "initials": "24",
+    "name": "Kazi Nafis",
+    "initials": "KN",
     "email": "24235209@campus.edu",
     "avatarColor": "green",
     "department": "EEE",
@@ -1961,7 +1961,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 70,
     "criticalCourse": "EEE610 Core",
-    "dangerFlagText": "Student 242-35-209 demonstrates satisfactory progress with 69.9/100 total score.",
+    "dangerFlagText": "Kazi Nafis (242-35-209) demonstrates satisfactory progress with 69.9/100 total score.",
     "trajectoryPoints": [
       64,
       66,
@@ -1976,8 +1976,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-43",
     "code": "242-15-570",
-    "name": "Student 242-15-570",
-    "initials": "24",
+    "name": "Samiul Islam",
+    "initials": "SI",
     "email": "24215570@campus.edu",
     "avatarColor": "blue",
     "department": "CSE",
@@ -2007,7 +2007,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 78.4,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 242-15-570 demonstrates satisfactory progress with 76.3/100 total score.",
+    "dangerFlagText": "Samiul Islam (242-15-570) demonstrates satisfactory progress with 76.3/100 total score.",
     "trajectoryPoints": [
       70,
       72,
@@ -2022,8 +2022,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-44",
     "code": "231-15-884",
-    "name": "Student 231-15-884",
-    "initials": "23",
+    "name": "Zarin Tasnim",
+    "initials": "ZT",
     "email": "23115884@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -2053,7 +2053,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 71.6,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student 231-15-884 demonstrates satisfactory progress with 68.6/100 total score.",
+    "dangerFlagText": "Zarin Tasnim (231-15-884) demonstrates satisfactory progress with 68.6/100 total score.",
     "trajectoryPoints": [
       63,
       65,
@@ -2068,8 +2068,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-45",
     "code": "251-11-664",
-    "name": "Student 251-11-664",
-    "initials": "25",
+    "name": "Orpa Rahman",
+    "initials": "OR",
     "email": "25111664@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -2099,7 +2099,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 80,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 251-11-664 demonstrates satisfactory progress with 78.3/100 total score.",
+    "dangerFlagText": "Orpa Rahman (251-11-664) demonstrates satisfactory progress with 78.3/100 total score.",
     "trajectoryPoints": [
       72,
       74,
@@ -2114,8 +2114,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-46",
     "code": "241-15-588",
-    "name": "Student 241-15-588",
-    "initials": "24",
+    "name": "Raisa Hossain",
+    "initials": "RH",
     "email": "24115588@campus.edu",
     "avatarColor": "blue",
     "department": "BBA",
@@ -2145,7 +2145,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 80,
     "criticalCourse": "BBA610 Core",
-    "dangerFlagText": "Student 241-15-588 demonstrates satisfactory progress with 76.7/100 total score.",
+    "dangerFlagText": "Raisa Hossain (241-15-588) demonstrates satisfactory progress with 76.7/100 total score.",
     "trajectoryPoints": [
       71,
       73,
@@ -2160,8 +2160,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-47",
     "code": "231-15-334",
-    "name": "Student 231-15-334",
-    "initials": "23",
+    "name": "Maliha Tabassum",
+    "initials": "MT",
     "email": "23115334@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -2191,7 +2191,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 93.6,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student 231-15-334 demonstrates satisfactory progress with 94.2/100 total score.",
+    "dangerFlagText": "Maliha Tabassum (231-15-334) demonstrates satisfactory progress with 94.2/100 total score.",
     "trajectoryPoints": [
       88,
       90,
@@ -2206,8 +2206,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-48",
     "code": "241-15-838",
-    "name": "Student 241-15-838",
-    "initials": "24",
+    "name": "Sabiha Yasmin",
+    "initials": "SY",
     "email": "24115838@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -2237,7 +2237,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 92,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 241-15-838 demonstrates satisfactory progress with 89.3/100 total score.",
+    "dangerFlagText": "Sabiha Yasmin (241-15-838) demonstrates satisfactory progress with 89.3/100 total score.",
     "trajectoryPoints": [
       83,
       85,
@@ -2252,8 +2252,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-49",
     "code": "262-35-979",
-    "name": "Student 262-35-979",
-    "initials": "26",
+    "name": "Sabbir Ahmed",
+    "initials": "SA",
     "email": "26235979@campus.edu",
     "avatarColor": "red",
     "department": "CSE",
@@ -2283,7 +2283,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 62,
     "criticalCourse": "CSE210 Core",
-    "dangerFlagText": "Student 262-35-979 exhibits academic deficit with 59.3/100 total score (Midterm: 15.5/25, Quiz: 7.6/15). Timely advisor counseling required.",
+    "dangerFlagText": "Sabbir Ahmed (262-35-979) exhibits academic deficit with 59.3/100 total score (Midterm: 15.5/25, Quiz: 7.6/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       53,
       55,
@@ -2298,8 +2298,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-50",
     "code": "232-11-443",
-    "name": "Student 232-11-443",
-    "initials": "23",
+    "name": "Sabiha Yasmin",
+    "initials": "SY",
     "email": "23211443@campus.edu",
     "avatarColor": "teal",
     "department": "Software Engineering",
@@ -2329,7 +2329,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 93.2,
     "criticalCourse": "SOF810 Core",
-    "dangerFlagText": "Student 232-11-443 demonstrates satisfactory progress with 92.6/100 total score.",
+    "dangerFlagText": "Sabiha Yasmin (232-11-443) demonstrates satisfactory progress with 92.6/100 total score.",
     "trajectoryPoints": [
       87,
       89,
@@ -2344,8 +2344,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-51",
     "code": "253-15-521",
-    "name": "Student 253-15-521",
-    "initials": "25",
+    "name": "Mim Akter",
+    "initials": "MA",
     "email": "25315521@campus.edu",
     "avatarColor": "green",
     "department": "BBA",
@@ -2375,7 +2375,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 78.8,
     "criticalCourse": "BBA410 Core",
-    "dangerFlagText": "Student 253-15-521 demonstrates satisfactory progress with 77.8/100 total score.",
+    "dangerFlagText": "Mim Akter (253-15-521) demonstrates satisfactory progress with 77.8/100 total score.",
     "trajectoryPoints": [
       72,
       74,
@@ -2390,8 +2390,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-52",
     "code": "243-15-362",
-    "name": "Student 243-15-362",
-    "initials": "24",
+    "name": "Tasnim Sultana",
+    "initials": "TS",
     "email": "24315362@campus.edu",
     "avatarColor": "red",
     "department": "CSE",
@@ -2421,7 +2421,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 57.2,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 243-15-362 exhibits academic deficit with 53.4/100 total score (Midterm: 14.3/25, Quiz: 6.1/15). Timely advisor counseling required.",
+    "dangerFlagText": "Tasnim Sultana (243-15-362) exhibits academic deficit with 53.4/100 total score (Midterm: 14.3/25, Quiz: 6.1/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       47,
       49,
@@ -2436,8 +2436,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-53",
     "code": "261-15-532",
-    "name": "Student 261-15-532",
-    "initials": "26",
+    "name": "Mahmudul Hasan",
+    "initials": "MH",
     "email": "26115532@campus.edu",
     "avatarColor": "teal",
     "department": "EEE",
@@ -2467,7 +2467,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 91.6,
     "criticalCourse": "EEE210 Core",
-    "dangerFlagText": "Student 261-15-532 demonstrates satisfactory progress with 92.5/100 total score.",
+    "dangerFlagText": "Mahmudul Hasan (261-15-532) demonstrates satisfactory progress with 92.5/100 total score.",
     "trajectoryPoints": [
       87,
       89,
@@ -2482,8 +2482,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-54",
     "code": "233-35-248",
-    "name": "Student 233-35-248",
-    "initials": "23",
+    "name": "Nafisa Anjum",
+    "initials": "NA",
     "email": "23335248@campus.edu",
     "avatarColor": "green",
     "department": "EEE",
@@ -2513,7 +2513,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 65.6,
     "criticalCourse": "EEE810 Core",
-    "dangerFlagText": "Student 233-35-248 demonstrates satisfactory progress with 61.5/100 total score.",
+    "dangerFlagText": "Nafisa Anjum (233-35-248) demonstrates satisfactory progress with 61.5/100 total score.",
     "trajectoryPoints": [
       56,
       58,
@@ -2528,8 +2528,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-55",
     "code": "233-35-745",
-    "name": "Student 233-35-745",
-    "initials": "23",
+    "name": "Mim Akter",
+    "initials": "MA",
     "email": "23335745@campus.edu",
     "avatarColor": "blue",
     "department": "English",
@@ -2559,7 +2559,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 78,
     "criticalCourse": "ENG810 Core",
-    "dangerFlagText": "Student 233-35-745 demonstrates satisfactory progress with 75.6/100 total score.",
+    "dangerFlagText": "Mim Akter (233-35-745) demonstrates satisfactory progress with 75.6/100 total score.",
     "trajectoryPoints": [
       70,
       72,
@@ -2574,8 +2574,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-56",
     "code": "243-15-622",
-    "name": "Student 243-15-622",
-    "initials": "24",
+    "name": "Nayeem Hossain",
+    "initials": "NH",
     "email": "24315622@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -2605,7 +2605,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 91.2,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 243-15-622 demonstrates satisfactory progress with 92.1/100 total score.",
+    "dangerFlagText": "Nayeem Hossain (243-15-622) demonstrates satisfactory progress with 92.1/100 total score.",
     "trajectoryPoints": [
       86,
       88,
@@ -2620,8 +2620,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-57",
     "code": "262-35-524",
-    "name": "Student 262-35-524",
-    "initials": "26",
+    "name": "Tarek Aziz",
+    "initials": "TA",
     "email": "26235524@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -2651,7 +2651,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 88.8,
     "criticalCourse": "CSE210 Core",
-    "dangerFlagText": "Student 262-35-524 demonstrates satisfactory progress with 86.8/100 total score.",
+    "dangerFlagText": "Tarek Aziz (262-35-524) demonstrates satisfactory progress with 86.8/100 total score.",
     "trajectoryPoints": [
       81,
       83,
@@ -2666,8 +2666,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-58",
     "code": "243-33-976",
-    "name": "Student 243-33-976",
-    "initials": "24",
+    "name": "Tareq Mahmud",
+    "initials": "TM",
     "email": "24333976@campus.edu",
     "avatarColor": "blue",
     "department": "EEE",
@@ -2697,7 +2697,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 80.8,
     "criticalCourse": "EEE610 Core",
-    "dangerFlagText": "Student 243-33-976 demonstrates satisfactory progress with 77/100 total score.",
+    "dangerFlagText": "Tareq Mahmud (243-33-976) demonstrates satisfactory progress with 77/100 total score.",
     "trajectoryPoints": [
       71,
       73,
@@ -2712,8 +2712,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-59",
     "code": "242-15-450",
-    "name": "Student 242-15-450",
-    "initials": "24",
+    "name": "Yasin Arafat",
+    "initials": "YA",
     "email": "24215450@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -2743,7 +2743,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 77.6,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 242-15-450 demonstrates satisfactory progress with 74.2/100 total score.",
+    "dangerFlagText": "Yasin Arafat (242-15-450) demonstrates satisfactory progress with 74.2/100 total score.",
     "trajectoryPoints": [
       68,
       70,
@@ -2758,8 +2758,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-60",
     "code": "232-35-311",
-    "name": "Student 232-35-311",
-    "initials": "23",
+    "name": "Nusrat Sharmin",
+    "initials": "NS",
     "email": "23235311@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -2789,7 +2789,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 88.8,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student 232-35-311 demonstrates satisfactory progress with 87.4/100 total score.",
+    "dangerFlagText": "Nusrat Sharmin (232-35-311) demonstrates satisfactory progress with 87.4/100 total score.",
     "trajectoryPoints": [
       81,
       83,
@@ -2804,8 +2804,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-61",
     "code": "251-15-820",
-    "name": "Student 251-15-820",
-    "initials": "25",
+    "name": "Zarin Tasnim",
+    "initials": "ZT",
     "email": "25115820@campus.edu",
     "avatarColor": "red",
     "department": "CSE",
@@ -2835,7 +2835,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 61.2,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 251-15-820 exhibits academic deficit with 55/100 total score (Midterm: 15.3/25, Quiz: 5.1/15). Timely advisor counseling required.",
+    "dangerFlagText": "Zarin Tasnim (251-15-820) exhibits academic deficit with 55/100 total score (Midterm: 15.3/25, Quiz: 5.1/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       49,
       51,
@@ -2850,8 +2850,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-62",
     "code": "251-33-712",
-    "name": "Student 251-33-712",
-    "initials": "25",
+    "name": "Nafisa Anjum",
+    "initials": "NA",
     "email": "25133712@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -2881,7 +2881,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 76.4,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 251-33-712 demonstrates satisfactory progress with 75.6/100 total score.",
+    "dangerFlagText": "Nafisa Anjum (251-33-712) demonstrates satisfactory progress with 75.6/100 total score.",
     "trajectoryPoints": [
       70,
       72,
@@ -2896,8 +2896,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-63",
     "code": "232-35-371",
-    "name": "Student 232-35-371",
-    "initials": "23",
+    "name": "Orpa Rahman",
+    "initials": "OR",
     "email": "23235371@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -2927,7 +2927,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 77.6,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student 232-35-371 demonstrates satisfactory progress with 74.4/100 total score.",
+    "dangerFlagText": "Orpa Rahman (232-35-371) demonstrates satisfactory progress with 74.4/100 total score.",
     "trajectoryPoints": [
       68,
       70,
@@ -2942,8 +2942,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-64",
     "code": "243-15-223",
-    "name": "Student 243-15-223",
-    "initials": "24",
+    "name": "Sadia Afrin",
+    "initials": "SA",
     "email": "24315223@campus.edu",
     "avatarColor": "red",
     "department": "CSE",
@@ -2973,7 +2973,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 60,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 243-15-223 exhibits academic deficit with 53.9/100 total score (Midterm: 15/25, Quiz: 5.4/15). Timely advisor counseling required.",
+    "dangerFlagText": "Sadia Afrin (243-15-223) exhibits academic deficit with 53.9/100 total score (Midterm: 15/25, Quiz: 5.4/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       48,
       50,
@@ -2988,8 +2988,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-65",
     "code": "241-15-849",
-    "name": "Student 241-15-849",
-    "initials": "24",
+    "name": "Raisa Hossain",
+    "initials": "RH",
     "email": "24115849@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -3019,7 +3019,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 89.2,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 241-15-849 demonstrates satisfactory progress with 88.3/100 total score.",
+    "dangerFlagText": "Raisa Hossain (241-15-849) demonstrates satisfactory progress with 88.3/100 total score.",
     "trajectoryPoints": [
       82,
       84,
@@ -3034,8 +3034,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-66",
     "code": "231-15-385",
-    "name": "Student 231-15-385",
-    "initials": "23",
+    "name": "Nusrat Sharmin",
+    "initials": "NS",
     "email": "23115385@campus.edu",
     "avatarColor": "red",
     "department": "EEE",
@@ -3065,7 +3065,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 59.2,
     "criticalCourse": "EEE810 Core",
-    "dangerFlagText": "Student 231-15-385 exhibits academic deficit with 55.8/100 total score (Midterm: 14.8/25, Quiz: 6.3/15). Timely advisor counseling required.",
+    "dangerFlagText": "Nusrat Sharmin (231-15-385) exhibits academic deficit with 55.8/100 total score (Midterm: 14.8/25, Quiz: 6.3/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       50,
       52,
@@ -3080,8 +3080,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-67",
     "code": "243-33-721",
-    "name": "Student 243-33-721",
-    "initials": "24",
+    "name": "Nayeem Hossain",
+    "initials": "NH",
     "email": "24333721@campus.edu",
     "avatarColor": "blue",
     "department": "BBA",
@@ -3111,7 +3111,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 79.2,
     "criticalCourse": "BBA610 Core",
-    "dangerFlagText": "Student 243-33-721 demonstrates satisfactory progress with 76.4/100 total score.",
+    "dangerFlagText": "Nayeem Hossain (243-33-721) demonstrates satisfactory progress with 76.4/100 total score.",
     "trajectoryPoints": [
       70,
       72,
@@ -3126,8 +3126,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-68",
     "code": "252-15-721",
-    "name": "Student 252-15-721",
-    "initials": "25",
+    "name": "Sabbir Ahmed",
+    "initials": "SA",
     "email": "25215721@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -3157,7 +3157,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 78.4,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 252-15-721 demonstrates satisfactory progress with 76.7/100 total score.",
+    "dangerFlagText": "Sabbir Ahmed (252-15-721) demonstrates satisfactory progress with 76.7/100 total score.",
     "trajectoryPoints": [
       71,
       73,
@@ -3172,8 +3172,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-69",
     "code": "262-15-322",
-    "name": "Student 262-15-322",
-    "initials": "26",
+    "name": "Niaz Morshed",
+    "initials": "NM",
     "email": "26215322@campus.edu",
     "avatarColor": "green",
     "department": "EEE",
@@ -3203,7 +3203,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 71.2,
     "criticalCourse": "EEE210 Core",
-    "dangerFlagText": "Student 262-15-322 demonstrates satisfactory progress with 69.2/100 total score.",
+    "dangerFlagText": "Niaz Morshed (262-15-322) demonstrates satisfactory progress with 69.2/100 total score.",
     "trajectoryPoints": [
       63,
       65,
@@ -3218,8 +3218,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-70",
     "code": "233-15-683",
-    "name": "Student 233-15-683",
-    "initials": "23",
+    "name": "Shafiqul Alam",
+    "initials": "SA",
     "email": "23315683@campus.edu",
     "avatarColor": "blue",
     "department": "EEE",
@@ -3249,7 +3249,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 66.8,
     "criticalCourse": "EEE810 Core",
-    "dangerFlagText": "Student 233-15-683 demonstrates satisfactory progress with 64/100 total score.",
+    "dangerFlagText": "Shafiqul Alam (233-15-683) demonstrates satisfactory progress with 64/100 total score.",
     "trajectoryPoints": [
       58,
       60,
@@ -3264,8 +3264,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-71",
     "code": "231-15-589",
-    "name": "Student 231-15-589",
-    "initials": "23",
+    "name": "Orpa Rahman",
+    "initials": "OR",
     "email": "23115589@campus.edu",
     "avatarColor": "red",
     "department": "CSE",
@@ -3295,7 +3295,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 61.6,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student 231-15-589 exhibits academic deficit with 55.4/100 total score (Midterm: 15.4/25, Quiz: 5.6/15). Timely advisor counseling required.",
+    "dangerFlagText": "Orpa Rahman (231-15-589) exhibits academic deficit with 55.4/100 total score (Midterm: 15.4/25, Quiz: 5.6/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       49,
       51,
@@ -3310,8 +3310,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-72",
     "code": "233-11-348",
-    "name": "Student 233-11-348",
-    "initials": "23",
+    "name": "Rakibul Hasan",
+    "initials": "RH",
     "email": "23311348@campus.edu",
     "avatarColor": "green",
     "department": "EEE",
@@ -3341,7 +3341,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 88,
     "criticalCourse": "EEE810 Core",
-    "dangerFlagText": "Student 233-11-348 demonstrates satisfactory progress with 88.1/100 total score.",
+    "dangerFlagText": "Rakibul Hasan (233-11-348) demonstrates satisfactory progress with 88.1/100 total score.",
     "trajectoryPoints": [
       82,
       84,
@@ -3356,8 +3356,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-73",
     "code": "253-35-418",
-    "name": "Student 253-35-418",
-    "initials": "25",
+    "name": "Rezaul Karim",
+    "initials": "RK",
     "email": "25335418@campus.edu",
     "avatarColor": "blue",
     "department": "EEE",
@@ -3387,7 +3387,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 73.6,
     "criticalCourse": "EEE410 Core",
-    "dangerFlagText": "Student 253-35-418 demonstrates satisfactory progress with 72.4/100 total score.",
+    "dangerFlagText": "Rezaul Karim (253-35-418) demonstrates satisfactory progress with 72.4/100 total score.",
     "trajectoryPoints": [
       66,
       68,
@@ -3402,8 +3402,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-74",
     "code": "253-15-375",
-    "name": "Student 253-15-375",
-    "initials": "25",
+    "name": "Rezaul Karim",
+    "initials": "RK",
     "email": "25315375@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -3433,7 +3433,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 81.2,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 253-15-375 demonstrates satisfactory progress with 77.2/100 total score.",
+    "dangerFlagText": "Rezaul Karim (253-15-375) demonstrates satisfactory progress with 77.2/100 total score.",
     "trajectoryPoints": [
       71,
       73,
@@ -3448,8 +3448,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-75",
     "code": "262-15-818",
-    "name": "Student 262-15-818",
-    "initials": "26",
+    "name": "Ashfaqur Rahman",
+    "initials": "AR",
     "email": "26215818@campus.edu",
     "avatarColor": "red",
     "department": "EEE",
@@ -3479,7 +3479,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 61.6,
     "criticalCourse": "EEE210 Core",
-    "dangerFlagText": "Student 262-15-818 exhibits academic deficit with 57.2/100 total score (Midterm: 15.4/25, Quiz: 6/15). Timely advisor counseling required.",
+    "dangerFlagText": "Ashfaqur Rahman (262-15-818) exhibits academic deficit with 57.2/100 total score (Midterm: 15.4/25, Quiz: 6/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       51,
       53,
@@ -3494,8 +3494,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-76",
     "code": "251-11-218",
-    "name": "Student 251-11-218",
-    "initials": "25",
+    "name": "Mahmudul Hasan",
+    "initials": "MH",
     "email": "25111218@campus.edu",
     "avatarColor": "blue",
     "department": "CSE",
@@ -3525,7 +3525,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 90,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 251-11-218 demonstrates satisfactory progress with 90.4/100 total score.",
+    "dangerFlagText": "Mahmudul Hasan (251-11-218) demonstrates satisfactory progress with 90.4/100 total score.",
     "trajectoryPoints": [
       84,
       86,
@@ -3540,8 +3540,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-77",
     "code": "251-15-875",
-    "name": "Student 251-15-875",
-    "initials": "25",
+    "name": "Nabila Chowdhury",
+    "initials": "NC",
     "email": "25115875@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -3571,7 +3571,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 98.4,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 251-15-875 demonstrates satisfactory progress with 97.8/100 total score.",
+    "dangerFlagText": "Nabila Chowdhury (251-15-875) demonstrates satisfactory progress with 97.8/100 total score.",
     "trajectoryPoints": [
       92,
       94,
@@ -3586,8 +3586,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-78",
     "code": "253-11-469",
-    "name": "Student 253-11-469",
-    "initials": "25",
+    "name": "Sabbir Ahmed",
+    "initials": "SA",
     "email": "25311469@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -3617,7 +3617,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 73.2,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 253-11-469 demonstrates satisfactory progress with 71.2/100 total score.",
+    "dangerFlagText": "Sabbir Ahmed (253-11-469) demonstrates satisfactory progress with 71.2/100 total score.",
     "trajectoryPoints": [
       65,
       67,
@@ -3632,8 +3632,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-79",
     "code": "241-33-567",
-    "name": "Student 241-33-567",
-    "initials": "24",
+    "name": "Tarek Aziz",
+    "initials": "TA",
     "email": "24133567@campus.edu",
     "avatarColor": "blue",
     "department": "CSE",
@@ -3663,7 +3663,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 78,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 241-33-567 demonstrates satisfactory progress with 74.5/100 total score.",
+    "dangerFlagText": "Tarek Aziz (241-33-567) demonstrates satisfactory progress with 74.5/100 total score.",
     "trajectoryPoints": [
       69,
       71,
@@ -3678,8 +3678,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-80",
     "code": "241-15-566",
-    "name": "Student 241-15-566",
-    "initials": "24",
+    "name": "Fabiha Noshin",
+    "initials": "FN",
     "email": "24115566@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -3709,7 +3709,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 92.8,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 241-15-566 demonstrates satisfactory progress with 92.8/100 total score.",
+    "dangerFlagText": "Fabiha Noshin (241-15-566) demonstrates satisfactory progress with 92.8/100 total score.",
     "trajectoryPoints": [
       87,
       89,
@@ -3724,8 +3724,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-81",
     "code": "231-33-303",
-    "name": "Student 231-33-303",
-    "initials": "23",
+    "name": "Humayra Kabir",
+    "initials": "HK",
     "email": "23133303@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -3755,7 +3755,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 98.8,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student 231-33-303 demonstrates satisfactory progress with 98.8/100 total score.",
+    "dangerFlagText": "Humayra Kabir (231-33-303) demonstrates satisfactory progress with 98.8/100 total score.",
     "trajectoryPoints": [
       93,
       95,
@@ -3770,8 +3770,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-82",
     "code": "242-15-495",
-    "name": "Student 242-15-495",
-    "initials": "24",
+    "name": "Maliha Tabassum",
+    "initials": "MT",
     "email": "24215495@campus.edu",
     "avatarColor": "blue",
     "department": "CSE",
@@ -3801,7 +3801,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 97.6,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 242-15-495 demonstrates satisfactory progress with 95.6/100 total score.",
+    "dangerFlagText": "Maliha Tabassum (242-15-495) demonstrates satisfactory progress with 95.6/100 total score.",
     "trajectoryPoints": [
       90,
       92,
@@ -3816,8 +3816,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-83",
     "code": "262-15-204",
-    "name": "Student 262-15-204",
-    "initials": "26",
+    "name": "Moushumi Akter",
+    "initials": "MA",
     "email": "26215204@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -3847,7 +3847,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 79.2,
     "criticalCourse": "CSE210 Core",
-    "dangerFlagText": "Student 262-15-204 demonstrates satisfactory progress with 76.5/100 total score.",
+    "dangerFlagText": "Moushumi Akter (262-15-204) demonstrates satisfactory progress with 76.5/100 total score.",
     "trajectoryPoints": [
       71,
       73,
@@ -3862,8 +3862,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-84",
     "code": "262-15-532",
-    "name": "Student 262-15-532",
-    "initials": "26",
+    "name": "Tasnim Sultana",
+    "initials": "TS",
     "email": "26215532@campus.edu",
     "avatarColor": "green",
     "department": "English",
@@ -3893,7 +3893,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 92.8,
     "criticalCourse": "ENG210 Core",
-    "dangerFlagText": "Student 262-15-532 demonstrates satisfactory progress with 92.2/100 total score.",
+    "dangerFlagText": "Tasnim Sultana (262-15-532) demonstrates satisfactory progress with 92.2/100 total score.",
     "trajectoryPoints": [
       86,
       88,
@@ -3908,8 +3908,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-85",
     "code": "241-35-838",
-    "name": "Student 241-35-838",
-    "initials": "24",
+    "name": "Jannatul Ferdous",
+    "initials": "JF",
     "email": "24135838@campus.edu",
     "avatarColor": "blue",
     "department": "EEE",
@@ -3939,7 +3939,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 77.6,
     "criticalCourse": "EEE610 Core",
-    "dangerFlagText": "Student 241-35-838 demonstrates satisfactory progress with 75.6/100 total score.",
+    "dangerFlagText": "Jannatul Ferdous (241-35-838) demonstrates satisfactory progress with 75.6/100 total score.",
     "trajectoryPoints": [
       70,
       72,
@@ -3954,8 +3954,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-86",
     "code": "242-15-254",
-    "name": "Student 242-15-254",
-    "initials": "24",
+    "name": "Nusrat Jahan",
+    "initials": "NJ",
     "email": "24215254@campus.edu",
     "avatarColor": "red",
     "department": "EEE",
@@ -3985,7 +3985,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 65.6,
     "criticalCourse": "EEE610 Core",
-    "dangerFlagText": "Student 242-15-254 exhibits academic deficit with 59.1/100 total score (Midterm: 16.4/25, Quiz: 5.6/15). Timely advisor counseling required.",
+    "dangerFlagText": "Nusrat Jahan (242-15-254) exhibits academic deficit with 59.1/100 total score (Midterm: 16.4/25, Quiz: 5.6/15). Timely advisor counseling required.",
     "trajectoryPoints": [
       53,
       55,
@@ -4000,8 +4000,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-87",
     "code": "253-11-194",
-    "name": "Student 253-11-194",
-    "initials": "25",
+    "name": "Mehjabin Chowdhury",
+    "initials": "MC",
     "email": "25311194@campus.edu",
     "avatarColor": "green",
     "department": "EEE",
@@ -4031,7 +4031,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 99.2,
     "criticalCourse": "EEE410 Core",
-    "dangerFlagText": "Student 253-11-194 demonstrates satisfactory progress with 98.6/100 total score.",
+    "dangerFlagText": "Mehjabin Chowdhury (253-11-194) demonstrates satisfactory progress with 98.6/100 total score.",
     "trajectoryPoints": [
       93,
       95,
@@ -4046,8 +4046,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-88",
     "code": "262-11-441",
-    "name": "Student 262-11-441",
-    "initials": "26",
+    "name": "Fahim Faisal",
+    "initials": "FF",
     "email": "26211441@campus.edu",
     "avatarColor": "blue",
     "department": "BBA",
@@ -4077,7 +4077,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 89.6,
     "criticalCourse": "BBA210 Core",
-    "dangerFlagText": "Student 262-11-441 demonstrates satisfactory progress with 90.2/100 total score.",
+    "dangerFlagText": "Fahim Faisal (262-11-441) demonstrates satisfactory progress with 90.2/100 total score.",
     "trajectoryPoints": [
       84,
       86,
@@ -4092,8 +4092,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-89",
     "code": "253-15-939",
-    "name": "Student 253-15-939",
-    "initials": "25",
+    "name": "Farhana Akter",
+    "initials": "FA",
     "email": "25315939@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -4123,7 +4123,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 76.4,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 253-15-939 demonstrates satisfactory progress with 73.3/100 total score.",
+    "dangerFlagText": "Farhana Akter (253-15-939) demonstrates satisfactory progress with 73.3/100 total score.",
     "trajectoryPoints": [
       67,
       69,
@@ -4138,8 +4138,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-90",
     "code": "251-15-757",
-    "name": "Student 251-15-757",
-    "initials": "25",
+    "name": "Sabbir Ahmed",
+    "initials": "SA",
     "email": "25115757@campus.edu",
     "avatarColor": "green",
     "department": "CSE",
@@ -4169,7 +4169,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 75.6,
     "criticalCourse": "CSE410 Core",
-    "dangerFlagText": "Student 251-15-757 demonstrates satisfactory progress with 71.6/100 total score.",
+    "dangerFlagText": "Sabbir Ahmed (251-15-757) demonstrates satisfactory progress with 71.6/100 total score.",
     "trajectoryPoints": [
       66,
       68,
@@ -4184,8 +4184,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-91",
     "code": "251-15-529",
-    "name": "Student 251-15-529",
-    "initials": "25",
+    "name": "Sanjida Islam",
+    "initials": "SI",
     "email": "25115529@campus.edu",
     "avatarColor": "blue",
     "department": "BBA",
@@ -4215,7 +4215,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 77.2,
     "criticalCourse": "BBA410 Core",
-    "dangerFlagText": "Student 251-15-529 demonstrates satisfactory progress with 73.3/100 total score.",
+    "dangerFlagText": "Sanjida Islam (251-15-529) demonstrates satisfactory progress with 73.3/100 total score.",
     "trajectoryPoints": [
       67,
       69,
@@ -4230,8 +4230,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-92",
     "code": "233-15-177",
-    "name": "Student 233-15-177",
-    "initials": "23",
+    "name": "Ahsan Habib",
+    "initials": "AH",
     "email": "23315177@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -4261,7 +4261,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 79.2,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student 233-15-177 demonstrates satisfactory progress with 75.6/100 total score.",
+    "dangerFlagText": "Ahsan Habib (233-15-177) demonstrates satisfactory progress with 75.6/100 total score.",
     "trajectoryPoints": [
       70,
       72,
@@ -4276,8 +4276,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-93",
     "code": "232-15-230",
-    "name": "Student 232-15-230",
-    "initials": "23",
+    "name": "Fabiha Noshin",
+    "initials": "FN",
     "email": "23215230@campus.edu",
     "avatarColor": "green",
     "department": "EEE",
@@ -4307,7 +4307,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 76.8,
     "criticalCourse": "EEE810 Core",
-    "dangerFlagText": "Student 232-15-230 demonstrates satisfactory progress with 73.4/100 total score.",
+    "dangerFlagText": "Fabiha Noshin (232-15-230) demonstrates satisfactory progress with 73.4/100 total score.",
     "trajectoryPoints": [
       67,
       69,
@@ -4322,8 +4322,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-94",
     "code": "231-15-787",
-    "name": "Student 231-15-787",
-    "initials": "23",
+    "name": "Orpa Rahman",
+    "initials": "OR",
     "email": "23115787@campus.edu",
     "avatarColor": "blue",
     "department": "CSE",
@@ -4353,7 +4353,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 90.4,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student 231-15-787 demonstrates satisfactory progress with 90.3/100 total score.",
+    "dangerFlagText": "Orpa Rahman (231-15-787) demonstrates satisfactory progress with 90.3/100 total score.",
     "trajectoryPoints": [
       84,
       86,
@@ -4368,8 +4368,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-95",
     "code": "241-15-169",
-    "name": "Student 241-15-169",
-    "initials": "24",
+    "name": "Shouvik Das",
+    "initials": "SD",
     "email": "24115169@campus.edu",
     "avatarColor": "teal",
     "department": "CSE",
@@ -4399,7 +4399,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 93.6,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 241-15-169 demonstrates satisfactory progress with 94/100 total score.",
+    "dangerFlagText": "Shouvik Das (241-15-169) demonstrates satisfactory progress with 94/100 total score.",
     "trajectoryPoints": [
       88,
       90,
@@ -4414,8 +4414,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-96",
     "code": "251-35-138",
-    "name": "Student 251-35-138",
-    "initials": "25",
+    "name": "Samira Khanom",
+    "initials": "SK",
     "email": "25135138@campus.edu",
     "avatarColor": "green",
     "department": "Software Engineering",
@@ -4445,7 +4445,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 1,
     "midtermAverage": 72.4,
     "criticalCourse": "SOF410 Core",
-    "dangerFlagText": "Student 251-35-138 demonstrates satisfactory progress with 69.2/100 total score.",
+    "dangerFlagText": "Samira Khanom (251-35-138) demonstrates satisfactory progress with 69.2/100 total score.",
     "trajectoryPoints": [
       63,
       65,
@@ -4460,8 +4460,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-97",
     "code": "231-15-169",
-    "name": "Student 231-15-169",
-    "initials": "23",
+    "name": "Nusrat Sharmin",
+    "initials": "NS",
     "email": "23115169@campus.edu",
     "avatarColor": "blue",
     "department": "CSE",
@@ -4491,7 +4491,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 4,
     "midtermAverage": 69.6,
     "criticalCourse": "CSE810 Core",
-    "dangerFlagText": "Student 231-15-169 demonstrates satisfactory progress with 65.8/100 total score.",
+    "dangerFlagText": "Nusrat Sharmin (231-15-169) demonstrates satisfactory progress with 65.8/100 total score.",
     "trajectoryPoints": [
       60,
       62,
@@ -4506,8 +4506,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-98",
     "code": "241-33-107",
-    "name": "Student 241-33-107",
-    "initials": "24",
+    "name": "Kazi Nafis",
+    "initials": "KN",
     "email": "24133107@campus.edu",
     "avatarColor": "teal",
     "department": "Software Engineering",
@@ -4537,7 +4537,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 92,
     "criticalCourse": "SOF610 Core",
-    "dangerFlagText": "Student 241-33-107 demonstrates satisfactory progress with 91/100 total score.",
+    "dangerFlagText": "Kazi Nafis (241-33-107) demonstrates satisfactory progress with 91/100 total score.",
     "trajectoryPoints": [
       85,
       87,
@@ -4552,8 +4552,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-99",
     "code": "232-33-218",
-    "name": "Student 232-33-218",
-    "initials": "23",
+    "name": "Zarin Tasnim",
+    "initials": "ZT",
     "email": "23233218@campus.edu",
     "avatarColor": "green",
     "department": "Software Engineering",
@@ -4583,7 +4583,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 95.2,
     "criticalCourse": "SOF810 Core",
-    "dangerFlagText": "Student 232-33-218 demonstrates satisfactory progress with 95.7/100 total score.",
+    "dangerFlagText": "Zarin Tasnim (232-33-218) demonstrates satisfactory progress with 95.7/100 total score.",
     "trajectoryPoints": [
       90,
       92,
@@ -4598,8 +4598,8 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
   {
     "id": "stu-100",
     "code": "243-35-669",
-    "name": "Student 243-35-669",
-    "initials": "24",
+    "name": "Samira Khanom",
+    "initials": "SK",
     "email": "24335669@campus.edu",
     "avatarColor": "blue",
     "department": "CSE",
@@ -4629,7 +4629,7 @@ export const REAL_STUDENT_COHORT: RealStudentCohortRecord[] = [
     "unexcusedAbsences": 0,
     "midtermAverage": 89.6,
     "criticalCourse": "CSE610 Core",
-    "dangerFlagText": "Student 243-35-669 demonstrates satisfactory progress with 88.1/100 total score.",
+    "dangerFlagText": "Samira Khanom (243-35-669) demonstrates satisfactory progress with 88.1/100 total score.",
     "trajectoryPoints": [
       82,
       84,

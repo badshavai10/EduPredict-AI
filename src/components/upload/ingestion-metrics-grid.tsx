@@ -7,7 +7,17 @@ import {
   Users,
 } from 'lucide-react';
 
-export function IngestionMetricsGrid() {
+interface IngestionMetricsGridProps {
+  fileName?: string;
+  fileSize?: string;
+  recordCount?: number;
+}
+
+export function IngestionMetricsGrid({
+  fileName = 'fall_semester_students_v2.csv',
+  fileSize = '2.41 MB',
+  recordCount = 100,
+}: IngestionMetricsGridProps) {
   return (
     <div className="space-y-4">
       {/* 4 Ingestion Stat Cards */}
@@ -18,10 +28,10 @@ export function IngestionMetricsGrid() {
             <span className="text-[10px] font-bold tracking-wider uppercase">File Staged</span>
             <FileSpreadsheet className="w-4 h-4 text-blue-600" />
           </div>
-          <div className="text-sm font-bold text-slate-900 truncate" title="fall_semester_students_v2.csv">
-            fall_semester_students_v2.csv
+          <div className="text-sm font-bold text-slate-900 truncate" title={fileName}>
+            {fileName}
           </div>
-          <p className="text-[11px] text-slate-500 mt-1 font-medium">14,604 bytes (2.41 MB)</p>
+          <p className="text-[11px] text-slate-500 mt-1 font-medium">{fileSize}</p>
         </div>
 
         {/* 2. Parsed Cohort */}
@@ -30,7 +40,7 @@ export function IngestionMetricsGrid() {
             <span className="text-[10px] font-bold tracking-wider uppercase">Parsed Cohort</span>
             <Users className="w-4 h-4 text-blue-600" />
           </div>
-          <div className="text-2xl font-black text-slate-900">1,250</div>
+          <div className="text-2xl font-black text-slate-900">{recordCount}</div>
           <p className="text-[11px] text-emerald-600 font-semibold mt-0.5 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" /> 100% Student Records parsed
           </p>
@@ -75,7 +85,7 @@ export function IngestionMetricsGrid() {
           <div>
             <h4 className="font-bold text-slate-900">Pre-flight Validation Summary</h4>
             <p className="text-[11px] text-slate-500 mt-0.5">
-              System conducted schema integrity, and audit checks across 1,250 student tuples.
+              System conducted schema integrity, and audit checks across {recordCount} student tuples.
             </p>
           </div>
         </div>

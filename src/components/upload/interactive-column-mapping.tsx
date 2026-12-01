@@ -28,8 +28,8 @@ const initialMappings: MappingItem[] = [
     sourceType: 'hash',
     direction: 'one-way',
     targetFeature: 'Student Code / ID',
-    targetDetail: 'Unique Identifier [Alphanumeric String]',
-    sampleValue: "'STU1001'",
+    targetDetail: 'University Format [Batch-DeptCode-Roll: XXX-XX-XXX]',
+    sampleValue: "'232-15-072'",
     status: 'Matched',
   },
   {
@@ -106,8 +106,24 @@ const initialMappings: MappingItem[] = [
   },
 ];
 
-export function InteractiveColumnMapping() {
-  const [mappings] = useState<MappingItem[]>(initialMappings);
+interface InteractiveColumnMappingProps {
+  sampleStudentId?: string;
+  sampleTotal?: string;
+}
+
+export function InteractiveColumnMapping({
+  sampleStudentId,
+  sampleTotal,
+}: InteractiveColumnMappingProps) {
+  const mappings = initialMappings.map((item) => {
+    if (item.sourceCol === 'studentCode' && sampleStudentId) {
+      return { ...item, sampleValue: `'${sampleStudentId}'` };
+    }
+    if (item.sourceCol === 'totalScore' && sampleTotal) {
+      return { ...item, sampleValue: `'${sampleTotal}'` };
+    }
+    return item;
+  });
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">

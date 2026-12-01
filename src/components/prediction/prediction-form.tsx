@@ -23,7 +23,7 @@ export function PredictionForm({ onPredict, loading }: PredictionFormProps) {
   >('FULL_SEMESTER');
 
   const [formData, setFormData] = useState({
-    studentCode: 'STU1088',
+    studentCode: '261-33-435',
     quiz: 11.5,
     assignment: 4.2,
     midterm: 18.0,

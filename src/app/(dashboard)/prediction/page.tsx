@@ -40,7 +40,7 @@ interface StudentPreset {
 const studentPresets: Record<string, StudentPreset> = {
   '261-33-435': {
     id: '261-33-435',
-    name: 'Student 261-33-435',
+    name: 'Tanvir Ahmed',
     major: 'CSE',
     cohort: '2nd Sem',
     credits: 16.0,
@@ -58,7 +58,7 @@ const studentPresets: Record<string, StudentPreset> = {
   },
   '241-35-557': {
     id: '241-35-557',
-    name: 'Student 241-35-557',
+    name: 'Nusrat Jahan',
     major: 'CSE',
     cohort: '6th Sem',
     credits: 18.0,
@@ -76,7 +76,7 @@ const studentPresets: Record<string, StudentPreset> = {
   },
   '242-33-536': {
     id: '242-33-536',
-    name: 'Student 242-33-536',
+    name: 'Samiul Islam',
     major: 'Software Engineering',
     cohort: '6th Sem',
     credits: 18.0,
@@ -94,7 +94,7 @@ const studentPresets: Record<string, StudentPreset> = {
   },
   '262-15-706': {
     id: '262-15-706',
-    name: 'Student 262-15-706',
+    name: 'Farhana Akter',
     major: 'EEE',
     cohort: '2nd Sem',
     credits: 17.0,
@@ -118,7 +118,7 @@ export default function AIPredictionPage() {
   const [selectedAlgorithm, setSelectedAlgorithm] = useState<'rf' | 'gbdt' | 'svm' | 'lr' | 'knn' | 'ensemble'>('rf');
 
   // Active student parameters (100-mark breakdown)
-  const currentPreset = studentPresets[selectedStudentCode] || studentPresets['STU-2024-041'];
+  const currentPreset = studentPresets[selectedStudentCode] || studentPresets['261-33-435'];
   const [quiz, setQuiz] = useState(currentPreset.quiz);
   const [assignment, setAssignment] = useState(currentPreset.assignment);
   const [midterm, setMidterm] = useState(currentPreset.midterm);
@@ -136,7 +136,7 @@ export default function AIPredictionPage() {
   }, [totalMarks]);
 
   const [notes, setNotes] = useState(
-    'Student 261-33-435 cited commuting difficulty and study habit gaps. Recommended for peer tutoring and structured quiz revision sessions.'
+    'Tanvir Ahmed (261-33-435) cited commuting difficulty and study habit gaps. Recommended for peer tutoring and structured quiz revision sessions.'
   );
 
   const [isInferenceRunning, setIsInferenceRunning] = useState(false);
@@ -333,16 +333,16 @@ export default function AIPredictionPage() {
                 className="w-full p-2.5 border border-slate-200 rounded-xl text-xs bg-white text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               >
                 <option value="261-33-435">
-                  261-33-435 • Student 261-33-435 — CSE (2nd Sem)
+                  261-33-435 • Tanvir Ahmed — CSE (2nd Sem)
                 </option>
                 <option value="241-35-557">
-                  241-35-557 • Student 241-35-557 — CSE (6th Sem)
+                  241-35-557 • Nusrat Jahan — CSE (6th Sem)
                 </option>
                 <option value="242-33-536">
-                  242-33-536 • Student 242-33-536 — Software Engineering (6th Sem)
+                  242-33-536 • Samiul Islam — Software Engineering (6th Sem)
                 </option>
                 <option value="262-15-706">
-                  262-15-706 • Student 262-15-706 — EEE (2nd Sem)
+                  262-15-706 • Farhana Akter — EEE (2nd Sem)
                 </option>
               </select>
             </div>

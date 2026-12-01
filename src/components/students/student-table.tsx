@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 import { PaginationControls, paginateItems } from '@/components/ui/pagination-controls';
+import { getBangladeshiStudentName, getNameInitials } from '@/lib/student-names';
 
 interface StudentItem {
   id: string;
   studentCode: string;
+  name?: string;
   department: string;
   currentSemester: number;
   cumulativeGpa: number;
@@ -43,10 +45,11 @@ export function StudentTable({
   return (
     <div className="space-y-3">
       <div className="w-full overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
-        <table className="w-full min-w-[760px] text-left text-sm">
+        <table className="w-full min-w-[820px] text-left text-sm">
           <thead className="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500">
             <tr>
-              <th className="px-3 py-3">Code</th>
+              <th className="px-3 py-3">Student ID</th>
+              <th className="px-3 py-3">Student</th>
               <th className="px-3 py-3">Department</th>
               <th className="px-2 py-3">Sem</th>
               <th className="px-2 py-3 text-center">Quiz (15)</th>
@@ -63,12 +66,14 @@ export function StudentTable({
           <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
             {paginatedItems.length === 0 ? (
               <tr>
-                <td colSpan={12} className="px-3 py-8 text-center text-slate-400">
+                <td colSpan={13} className="px-3 py-8 text-center text-slate-400">
                   No student records found.
                 </td>
               </tr>
             ) : (
               paginatedItems.map((s) => {
+            const displayName = getBangladeshiStudentName(s.studentCode, s.name);
+            const initials = getNameInitials(displayName);
             const total =
               s.totalScore ??
               (s.quiz !== undefined &&
@@ -91,7 +96,15 @@ export function StudentTable({
 
             return (
               <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30">
-                <td className="px-3 py-3 font-semibold">{s.studentCode}</td>
+                <td className="px-3 py-3 font-mono font-semibold text-slate-600 whitespace-nowrap">{s.studentCode}</td>
+                <td className="px-3 py-3 whitespace-nowrap">
+                  <div className="flex items-center gap-2">
+                    <div className="w-7 h-7 rounded-full bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center font-bold text-[10px] shrink-0">
+                      {initials}
+                    </div>
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">{displayName}</span>
+                  </div>
+                </td>
                 <td className="px-3 py-3">{s.department}</td>
                 <td className="px-2 py-3">{s.currentSemester}</td>
                 <td className="px-2 py-3 text-center">{s.quiz !== undefined ? s.quiz : '—'}</td>

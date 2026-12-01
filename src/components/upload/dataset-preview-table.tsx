@@ -1,8 +1,28 @@
-import { Maximize2 } from 'lucide-react';
+'use client';
 
-const previewRows = [
+import { Maximize2 } from 'lucide-react';
+import { getBangladeshiStudentName } from '@/lib/student-names';
+
+export interface PreviewRow {
+  id: string;
+  name: string;
+  quiz: string;
+  assign: string;
+  midterm: string;
+  final: string;
+  att: string;
+  pres: string;
+  total: string;
+  gradeLabel: string;
+  gradeType: 'high-pass' | 'critical' | 'warning' | 'standard';
+  tierLabel: string;
+  tierType: 'low' | 'moderate' | 'critical';
+}
+
+export const DEFAULT_PREVIEW_ROWS: PreviewRow[] = [
   {
-    id: 'STU1001',
+    id: '232-15-072',
+    name: getBangladeshiStudentName('232-15-072'),
     quiz: '13.5',
     assign: '4.8',
     midterm: '22.5',
@@ -16,7 +36,8 @@ const previewRows = [
     tierType: 'low',
   },
   {
-    id: 'STU1002',
+    id: '241-33-118',
+    name: getBangladeshiStudentName('241-33-118'),
     quiz: '5.5',
     assign: '2.0',
     midterm: '9.0',
@@ -30,7 +51,8 @@ const previewRows = [
     tierType: 'critical',
   },
   {
-    id: 'STU1003',
+    id: '251-15-204',
+    name: getBangladeshiStudentName('251-15-204'),
     quiz: '10.5',
     assign: '3.5',
     midterm: '16.5',
@@ -44,7 +66,8 @@ const previewRows = [
     tierType: 'moderate',
   },
   {
-    id: 'STU1004',
+    id: '233-11-309',
+    name: getBangladeshiStudentName('233-11-309'),
     quiz: '14.5',
     assign: '5.0',
     midterm: '24.0',
@@ -58,7 +81,8 @@ const previewRows = [
     tierType: 'low',
   },
   {
-    id: 'STU1005',
+    id: '262-35-145',
+    name: getBangladeshiStudentName('262-35-145'),
     quiz: '8.0',
     assign: '2.5',
     midterm: '12.0',
@@ -73,25 +97,37 @@ const previewRows = [
   },
 ];
 
-export function DatasetPreviewTable() {
+interface DatasetPreviewTableProps {
+  rows?: PreviewRow[];
+  totalCount?: number;
+}
+
+export function DatasetPreviewTable({
+  rows = DEFAULT_PREVIEW_ROWS,
+  totalCount = 100,
+}: DatasetPreviewTableProps) {
+  const displayRows = rows.slice(0, 8);
+
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <span className="text-[10px] font-bold text-blue-600 tracking-wider uppercase block">
             SANITY CHECK (100-MARK SYSTEM)
           </span>
           <h3 className="text-sm font-bold text-slate-900 tracking-tight mt-0.5">
-            Dataset Preview & Mark Distribution
+            Dataset Preview &amp; Mark Distribution
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Rendering first 5 rows with 6 assessment components (Quiz: 15, Assign: 5, Mid: 25, Final: 40, Att: 7, Pres: 8).
+            Rendering first {displayRows.length} rows with 6 assessment components (Quiz: 15, Assign: 5, Mid: 25, Final: 40, Att: 7, Pres: 8).
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-500">
-          <span className="text-[11px] font-medium">Showing 1 - 5 of 1,250</span>
+        <div className="flex items-center gap-2 text-xs text-slate-500 shrink-0">
+          <span className="text-[11px] font-medium">
+            Showing {displayRows.length > 0 ? 1 : 0} - {displayRows.length} of {totalCount}
+          </span>
           <button
             type="button"
             className="p-1 rounded text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
@@ -103,10 +139,11 @@ export function DatasetPreviewTable() {
 
       {/* Table with Dark Navy Header */}
       <div className="w-full overflow-x-auto rounded-lg border border-slate-800/10">
-        <table className="w-full min-w-[720px] text-left text-xs">
+        <table className="w-full min-w-[820px] text-left text-xs">
           <thead className="bg-[#0f172a] text-slate-200 text-[10px] uppercase font-bold tracking-wider">
             <tr>
-              <th className="px-3 py-3">STUD_ID</th>
+              <th className="px-3 py-3">STUDENT ID</th>
+              <th className="px-3 py-3">STUDENT</th>
               <th className="px-2 py-3 text-center">QUIZ (15)</th>
               <th className="px-2 py-3 text-center">ASSIGN (5)</th>
               <th className="px-2 py-3 text-center">MIDTERM (25)</th>
@@ -119,9 +156,10 @@ export function DatasetPreviewTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
-            {previewRows.map((row) => (
+            {displayRows.map((row) => (
               <tr key={row.id} className="hover:bg-slate-50/70 transition">
-                <td className="px-3 py-3 font-semibold text-blue-600">{row.id}</td>
+                <td className="px-3 py-3 font-semibold text-blue-600 whitespace-nowrap">{row.id}</td>
+                <td className="px-3 py-3 font-sans font-semibold text-slate-900 whitespace-nowrap">{row.name}</td>
                 <td className="px-2 py-3 text-center text-slate-700">{row.quiz}</td>
                 <td className="px-2 py-3 text-center text-slate-700">{row.assign}</td>
                 <td className={`px-2 py-3 text-center ${Number(row.midterm) < 11 ? 'text-red-600 font-bold' : 'text-slate-700'}`}>

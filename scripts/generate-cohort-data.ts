@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Papa from 'papaparse';
+import {
+  formatUniversityStudentId,
+  getBangladeshiStudentName,
+  getNameInitials,
+} from '../src/lib/student-names';
 
 interface SampleStudentRow {
   studentCode: string;
@@ -29,7 +34,8 @@ const parsed = Papa.parse<SampleStudentRow>(rawContent, {
 console.log(`Processing ${parsed.data.length} real students for cohort data...`);
 
 const cohortRecords = parsed.data.map((row, idx) => {
-  const code = row.studentCode || `STU-2024-${100 + idx}`;
+  const code = formatUniversityStudentId(row.studentCode, idx);
+  const fullName = getBangladeshiStudentName(code);
   const dept = row.department || 'Computer Science';
   const semester = parseInt(row.currentSemester, 10) || 4;
   const gpa = parseFloat(row.cumulativeGpa) || 3.0;
@@ -66,7 +72,7 @@ const cohortRecords = parsed.data.map((row, idx) => {
   }
 
   const cleanId = code.replace(/[^a-zA-Z0-9]/g, '');
-  const initials = code.substring(0, 2).toUpperCase();
+  const initials = getNameInitials(fullName);
   const avatarColors: Array<'red' | 'blue' | 'green' | 'teal'> = ['blue', 'teal', 'green', 'red'];
   const avatarColor = riskStatus === 'High' ? 'red' : avatarColors[idx % 3];
 
@@ -76,7 +82,7 @@ const cohortRecords = parsed.data.map((row, idx) => {
   return {
     id: `stu-${idx + 1}`,
     code,
-    name: `Student ${code}`,
+    name: fullName,
     initials,
     email: `${cleanId.toLowerCase()}@campus.edu`,
     avatarColor,
@@ -109,8 +115,8 @@ const cohortRecords = parsed.data.map((row, idx) => {
     criticalCourse: `${dept.substring(0, 3).toUpperCase()}${semester * 100 + 10} Core`,
     dangerFlagText:
       riskStatus === 'High'
-        ? `Student ${code} exhibits academic deficit with ${totalScore}/100 total score (Midterm: ${midterm}/25, Quiz: ${quiz}/15). Timely advisor counseling required.`
-        : `Student ${code} demonstrates satisfactory progress with ${totalScore}/100 total score.`,
+        ? `${fullName} (${code}) exhibits academic deficit with ${totalScore}/100 total score (Midterm: ${midterm}/25, Quiz: ${quiz}/15). Timely advisor counseling required.`
+        : `${fullName} (${code}) demonstrates satisfactory progress with ${totalScore}/100 total score.`,
     trajectoryPoints: [
       Math.round(totalScore - 6),
       Math.round(totalScore - 4),

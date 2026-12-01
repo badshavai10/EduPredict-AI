@@ -23,6 +23,8 @@ import {
   CounselingReport,
   type StudentCounselingProfile,
 } from '@/components/reports/counseling-report';
+import { REAL_STUDENT_COHORT } from '@/data/real-cohort-data';
+import { getBangladeshiStudentName } from '@/lib/student-names';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -35,10 +37,13 @@ export default function StudentDetailPage({ params }: PageProps) {
 
   // Calibrated student profile lookup with realistic root causes
   const getProfile = (id: string): StudentCounselingProfile => {
-    if (id === '261-33-435') {
+    const cohortMatch = REAL_STUDENT_COHORT.find((s) => s.id === id || s.code === id);
+    const resolvedId = cohortMatch?.code ?? id;
+
+    if (resolvedId === '261-33-435') {
       return {
         studentId: '261-33-435',
-        studentName: 'Marcus Vance',
+        studentName: 'Tanvir Ahmed',
         department: 'B.S. Computer Science',
         semester: 'Sophomore (Semester 3)',
         section: 'CS-3A',
@@ -82,10 +87,10 @@ export default function StudentDetailPage({ params }: PageProps) {
       };
     }
 
-    if (id === '241-35-557') {
+    if (resolvedId === '241-35-557') {
       return {
         studentId: '241-35-557',
-        studentName: 'Liam Gallagher',
+        studentName: 'Nusrat Jahan',
         department: 'B.A. Digital Media & CS',
         semester: 'Freshman (Semester 1)',
         section: 'DM-1B',
@@ -129,10 +134,10 @@ export default function StudentDetailPage({ params }: PageProps) {
       };
     }
 
-    if (id === '242-33-536') {
+    if (resolvedId === '242-33-536') {
       return {
         studentId: '242-33-536',
-        studentName: 'David Williams',
+        studentName: 'Samiul Islam',
         department: 'B.S. Electrical Engineering',
         semester: 'Junior (Semester 5)',
         section: 'EE-5A',
@@ -176,36 +181,62 @@ export default function StudentDetailPage({ params }: PageProps) {
       };
     }
 
+    const preFinalEarned = cohortMatch
+      ? Number(
+          (
+            cohortMatch.quiz +
+            cohortMatch.assignment +
+            cohortMatch.midterm +
+            cohortMatch.attendance +
+            cohortMatch.presentation
+          ).toFixed(1)
+        )
+      : 40.1;
+    const neededForSafe = Number(Math.max(0, 75 - preFinalEarned).toFixed(1));
+    const neededForPass = Number(Math.max(0, 45 - preFinalEarned).toFixed(1));
+
     // Default calibrated student profile
     return {
-      studentId: id,
-      studentName: `Student ${id}`,
-      department: 'B.S. Computer Science & Engineering',
-      semester: 'Junior (Semester 5)',
+      studentId: resolvedId,
+      studentName: cohortMatch?.name ?? getBangladeshiStudentName(resolvedId),
+      department: cohortMatch?.department ?? 'B.S. Computer Science & Engineering',
+      semester: cohortMatch?.cohortDetail ?? 'Junior (Semester 5)',
       section: 'CS-5B',
-      cumulativeGpa: 2.85,
-      advisorName: 'Dr. Aris Thorne',
+      cumulativeGpa: cohortMatch?.gpa ?? 2.85,
+      advisorName: cohortMatch?.advisor ?? 'Dr. Aris Thorne',
       advisorTitle: 'Chief Academic Advisor',
-      riskSeverity: 'Moderate',
-      riskScore: 54.0,
+      riskSeverity: cohortMatch?.riskStatus === 'High' ? 'High' : cohortMatch?.riskStatus === 'Medium' ? 'Moderate' : 'Low',
+      riskScore: cohortMatch?.riskScore ?? 54.0,
       rootCauseTag: 'Exam & Conceptual Gap',
       telemetrySummary:
+        cohortMatch?.dangerFlagText ??
         'Continuous assessment tracking active across Quiz, Midterm, Attendance, and Presentation modules.',
-      componentMarks: {
-        quiz: 9.5,
-        assignment: 3.8,
-        midterm: 15.0,
-        final: 24.0,
-        attendance: 5.8,
-        presentation: 6.0,
-      },
+      componentMarks: cohortMatch
+        ? {
+            quiz: cohortMatch.quiz,
+            assignment: cohortMatch.assignment,
+            midterm: cohortMatch.midterm,
+            final: cohortMatch.final,
+            attendance: cohortMatch.attendance,
+            presentation: cohortMatch.presentation,
+          }
+        : {
+            quiz: 9.5,
+            assignment: 3.8,
+            midterm: 15.0,
+            final: 24.0,
+            attendance: 5.8,
+            presentation: 6.0,
+          },
       recoveryTarget: {
-        currentEarned: 40.1,
-        requiredFinalForSafe: 34.9,
-        requiredFinalForPass: 4.9,
-        feasibility: 'CHALLENGING',
+        currentEarned: preFinalEarned,
+        requiredFinalForSafe: neededForSafe,
+        requiredFinalForPass: neededForPass,
+        feasibility: neededForSafe > 40 ? 'CRITICAL_INTERVENTION_NEEDED' : neededForSafe >= 30 ? 'CHALLENGING' : 'ACHIEVABLE',
         feasibilityMessage:
-          'Student is in viable standing. Scoring >= 35/40 on the comprehensive Final Exam will elevate cumulative score into the Safe Zone (75+).',
+          neededForSafe > 40
+            ? `Needs ${neededForPass}/40 in Final to Pass. Safe Zone (75+) requires ${neededForSafe}/40 which exceeds the 40-mark exam ceiling.`
+            : `Student is in viable standing. Scoring >= ${neededForSafe}/40 on the Final Exam will place cumulative score in the Safe Zone (75+).`,
       },
       roadmapItems: {
         criticalImmediate: [
