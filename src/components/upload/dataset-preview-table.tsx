@@ -102,8 +102,8 @@ export function DatasetPreviewTable() {
       </div>
 
       {/* Table with Dark Navy Header */}
-      <div className="overflow-x-auto rounded-lg border border-slate-800/10">
-        <table className="w-full text-left text-xs">
+      <div className="w-full overflow-x-auto rounded-lg border border-slate-800/10">
+        <table className="w-full min-w-[720px] text-left text-xs">
           <thead className="bg-[#0f172a] text-slate-200 text-[10px] uppercase font-bold tracking-wider">
             <tr>
               <th className="px-3 py-3">STUD_ID</th>

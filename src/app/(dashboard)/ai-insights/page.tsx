@@ -127,11 +127,11 @@ Generated: ${new Date().toLocaleString()}`;
         </div>
 
         {/* Filters and Actions */}
-        <div className="flex items-center gap-2.5 flex-wrap shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-wrap w-full lg:w-auto">
           <select
             value={selectedDept}
             onChange={(e) => setSelectedDept(e.target.value)}
-            className="py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white font-medium focus:outline-none shadow-2xs"
+            className="w-full sm:w-auto py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white font-medium focus:outline-none shadow-2xs"
           >
             <option>All Departments</option>
             <option>Computer Science</option>
@@ -143,7 +143,7 @@ Generated: ${new Date().toLocaleString()}`;
           <select
             value={selectedTerm}
             onChange={(e) => setSelectedTerm(e.target.value)}
-            className="py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white font-medium focus:outline-none shadow-2xs"
+            className="w-full sm:w-auto py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white font-medium focus:outline-none shadow-2xs"
           >
             <option>Fall 2024 (Current)</option>
             <option>Spring 2024</option>
@@ -153,7 +153,7 @@ Generated: ${new Date().toLocaleString()}`;
           <select
             value={selectedWeeks}
             onChange={(e) => setSelectedWeeks(e.target.value)}
-            className="py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white font-medium focus:outline-none shadow-2xs"
+            className="w-full sm:w-auto py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white font-medium focus:outline-none shadow-2xs"
           >
             <option>Weeks 1-12 (Mid-Term to Date)</option>
             <option>Weeks 1-6 (Early Warning Window)</option>
@@ -163,7 +163,7 @@ Generated: ${new Date().toLocaleString()}`;
           <button
             type="button"
             onClick={handleExportBrief}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition cursor-pointer"
+            className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-slate-600" />
             <span>Export Brief</span>

@@ -271,7 +271,7 @@ FERPA Compliance: Student PII strictly pseudonymized on ingestion.`;
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                 <span className="text-[10px] text-slate-400 block">Last Synced</span>
                 <span className="font-bold text-slate-900 text-xs mt-0.5 block">18 mins ago</span>
@@ -284,7 +284,7 @@ FERPA Compliance: Student PII strictly pseudonymized on ingestion.`;
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() =>

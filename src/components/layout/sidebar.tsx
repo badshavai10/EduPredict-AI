@@ -20,6 +20,7 @@ import {
   UploadCloud,
   UserCheck,
   Users,
+  X,
 } from 'lucide-react';
 
 const advisorNavigationItems = [
@@ -42,7 +43,12 @@ const studentNavigationItems = [
   { name: 'My Action Roadmaps', href: '/recommendations', icon: FileText },
 ];
 
-export function Sidebar() {
+interface SidebarProps {
+  isOpen?: boolean;
+  onClose?: () => void;
+}
+
+export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   const pathname = usePathname();
   const [activeRole, setActiveRole] = useState<'STUDENT' | 'ADVISOR'>('ADVISOR');
 
@@ -56,23 +62,36 @@ export function Sidebar() {
   const isStudent = activeRole === 'STUDENT';
   const navItems = isStudent ? studentNavigationItems : advisorNavigationItems;
 
-  return (
-    <aside className="w-64 bg-[#0d172e] text-slate-300 flex flex-col justify-between shrink-0 min-h-screen border-r border-slate-800/80 select-none">
+  const renderSidebarBody = (isMobileDrawer: boolean) => (
+    <>
       <div>
         {/* Brand Header */}
         <div className="p-5 border-b border-slate-800/60">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-blue-500 flex items-center justify-center text-white shadow-md shadow-blue-900/40">
-              <GraduationCap className="w-5 h-5" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-blue-500 flex items-center justify-center text-white shadow-md shadow-blue-900/40 shrink-0">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h1 className="font-bold text-white text-base tracking-tight leading-tight truncate">
+                  EduPredict AI
+                </h1>
+                <span className="text-[10px] font-semibold text-blue-400 tracking-wider uppercase block truncate">
+                  {isStudent ? 'STUDENT PORTAL' : 'ANALYTICS PLATFORM'}
+                </span>
+              </div>
             </div>
-            <div>
-              <h1 className="font-bold text-white text-base tracking-tight leading-tight">
-                EduPredict AI
-              </h1>
-              <span className="text-[10px] font-semibold text-blue-400 tracking-wider uppercase block">
-                {isStudent ? 'STUDENT PORTAL' : 'ANALYTICS PLATFORM'}
-              </span>
-            </div>
+
+            {isMobileDrawer && (
+              <button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={onClose}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition cursor-pointer md:hidden"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
           {/* Role Status Badge & Quick Mode Toggle */}
@@ -117,6 +136,11 @@ export function Sidebar() {
               <Link
                 key={item.name}
                 href={item.href}
+                onClick={() => {
+                  if (isMobileDrawer) {
+                    onClose?.();
+                  }
+                }}
                 className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
                   isActive
                     ? 'bg-[#2563eb] text-white shadow-sm font-semibold'
@@ -165,6 +189,35 @@ export function Sidebar() {
           <ChevronsUpDown className="w-4 h-4 text-slate-500 shrink-0 ml-1" />
         </div>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop Permanent Sidebar */}
+      <aside className="hidden md:flex w-64 bg-[#0d172e] text-slate-300 flex-col justify-between shrink-0 min-h-screen border-r border-slate-800/80 select-none">
+        {renderSidebarBody(false)}
+      </aside>
+
+      {/* Mobile Slide-Over Drawer & Backdrop */}
+      <div
+        className={`fixed inset-0 z-50 md:hidden transition-opacity duration-200 ${
+          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        aria-hidden={!isOpen}
+      >
+        <div
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+          onClick={onClose}
+        />
+        <aside
+          className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-[#0d172e] text-slate-300 flex flex-col justify-between h-full overflow-y-auto border-r border-slate-800/80 shadow-2xl select-none transform transition-transform duration-200 ease-out ${
+            isOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          {renderSidebarBody(true)}
+        </aside>
+      </div>
+    </>
   );
 }

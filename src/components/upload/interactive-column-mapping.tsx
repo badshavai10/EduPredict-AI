@@ -145,8 +145,8 @@ export function InteractiveColumnMapping() {
       </div>
 
       {/* Mapping Table */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs">
+      <div className="w-full overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-xs">
           <thead>
             <tr className="border-b border-slate-200 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               <th className="pb-3 font-semibold">Source Column (Uploaded CSV)</th>

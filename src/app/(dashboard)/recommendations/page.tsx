@@ -1098,7 +1098,7 @@ export default function RecommendationsPage() {
                   </div>
 
                   {/* 100-Mark Components Score Pill Breakdown */}
-                  <div className="mt-3 grid grid-cols-6 gap-1 text-center bg-slate-100/70 p-2 rounded-xl border border-slate-200 text-[10px]">
+                  <div className="mt-3 grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center bg-slate-100/70 p-2 rounded-xl border border-slate-200 text-[10px]">
                     <div className="p-1 bg-white rounded border border-slate-200">
                       <span className="block text-slate-400 font-semibold">Quiz</span>
                       <span className="font-bold text-slate-800">{plan.componentMarks.quiz}/15</span>
@@ -1127,13 +1127,13 @@ export default function RecommendationsPage() {
 
                   {/* Target Recovery Score Box */}
                   <div className="mt-3.5 p-3.5 rounded-xl border border-indigo-200 bg-gradient-to-r from-blue-50/60 to-indigo-50/70 text-xs">
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                       <span className="text-[10px] font-bold text-indigo-900 uppercase flex items-center gap-1.5 tracking-wider">
-                        <Target className="w-3.5 h-3.5 text-indigo-700" />
+                        <Target className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
                         <span>Target Recovery Score (Final Exam /40)</span>
                       </span>
                       <span
-                        className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+                        className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border self-start sm:self-auto ${
                           plan.recoveryTarget.feasibility === 'ACHIEVABLE'
                             ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
                             : plan.recoveryTarget.feasibility === 'CHALLENGING'
@@ -1145,7 +1145,7 @@ export default function RecommendationsPage() {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 bg-white/80 p-2.5 rounded-lg border border-indigo-100 mb-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/80 p-2.5 rounded-lg border border-indigo-100 mb-2">
                       <div>
                         <span className="text-[10px] text-slate-500 block font-medium">Safe Zone Target (75+)</span>
                         <div className="text-sm font-extrabold text-slate-900 mt-0.5">

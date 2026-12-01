@@ -33,8 +33,8 @@ export default function DashboardPage() {
         </div>
 
         {/* Grade Filters & View All Link */}
-        <div className="flex items-center gap-4 flex-wrap">
-          <div className="inline-flex p-1 rounded-xl bg-slate-200/60 border border-slate-200 text-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <div className="inline-flex flex-wrap p-1 rounded-xl bg-slate-200/60 border border-slate-200 text-xs">
             {gradeTabs.map((grade) => (
               <button
                 key={grade}

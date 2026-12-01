@@ -876,7 +876,7 @@ export default function AIPredictionPage() {
             </div>
 
             {/* Model Metrics Split */}
-            <div className="grid grid-cols-2 gap-3 pt-1 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
               <div className="p-3 rounded-xl border border-slate-200 bg-slate-50/50">
                 <span className="text-[10px] text-slate-400 font-semibold uppercase block">
                   Model Confidence Band

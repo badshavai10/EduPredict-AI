@@ -110,51 +110,53 @@ export function PriorityPredictionsTable() {
         </div>
 
         {/* Filter controls */}
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
           {showSearch && (
-            <div className="relative">
+            <div className="relative w-full sm:w-44">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search ID, name, dept..."
-                className="pl-7 pr-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-[11px] text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 w-44"
+                className="pl-7 pr-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-[11px] text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 w-full"
               />
             </div>
           )}
-          <div className="relative">
-            <select
-              aria-label="Filter students by risk tier"
-              value={filter}
-              onChange={(e) => handleFilterChange(e.target.value)}
-              className="appearance-none flex items-center gap-1.5 pl-3 pr-7 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-medium text-slate-700 hover:bg-slate-100 transition shadow-2xs cursor-pointer focus:outline-none"
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1 sm:flex-initial">
+              <select
+                aria-label="Filter students by risk tier"
+                value={filter}
+                onChange={(e) => handleFilterChange(e.target.value)}
+                className="w-full appearance-none flex items-center gap-1.5 pl-3 pr-7 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-medium text-slate-700 hover:bg-slate-100 transition shadow-2xs cursor-pointer focus:outline-none"
+              >
+                <option value="All">Filter by Risk: All</option>
+                <option value="Tier 3">Filter by Risk: Tier 3</option>
+                <option value="Tier 2">Filter by Risk: Tier 2</option>
+                <option value="Tier 1">Filter by Risk: Tier 1</option>
+              </select>
+              <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-2.5 pointer-events-none" />
+            </div>
+            <button
+              type="button"
+              aria-label="Toggle quick search filter"
+              onClick={() => setShowSearch((prev) => !prev)}
+              className={`p-1.5 rounded-lg border transition cursor-pointer shrink-0 ${
+                showSearch || searchQuery
+                  ? 'border-blue-200 bg-blue-50 text-blue-600'
+                  : 'border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50'
+              }`}
             >
-              <option value="All">Filter by Risk: All</option>
-              <option value="Tier 3">Filter by Risk: Tier 3</option>
-              <option value="Tier 2">Filter by Risk: Tier 2</option>
-              <option value="Tier 1">Filter by Risk: Tier 1</option>
-            </select>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-2.5 pointer-events-none" />
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+            </button>
           </div>
-          <button
-            type="button"
-            aria-label="Toggle quick search filter"
-            onClick={() => setShowSearch((prev) => !prev)}
-            className={`p-1.5 rounded-lg border transition cursor-pointer ${
-              showSearch || searchQuery
-                ? 'border-blue-200 bg-blue-50 text-blue-600'
-                : 'border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50'
-            }`}
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-          </button>
         </div>
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs">
+      <div className="w-full overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-xs">
           <thead>
             <tr className="border-b border-slate-200 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               <th className="pb-3 font-semibold">Student ID</th>

@@ -72,7 +72,7 @@ export function StudentForm() {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold mb-1">Student Code</label>
               <input
@@ -98,7 +98,7 @@ export function StudentForm() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold mb-1">Department</label>
               <input
@@ -127,7 +127,7 @@ export function StudentForm() {
             <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2.5">
               Course Mark Components (100 Marks Breakdown)
             </h4>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-medium mb-1">Quiz (Max 15)</label>
                 <input
@@ -169,7 +169,7 @@ export function StudentForm() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 mt-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
               <div>
                 <label className="block text-xs font-medium mb-1">Final Exam (Max 40)</label>
                 <input

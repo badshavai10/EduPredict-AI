@@ -128,29 +128,29 @@ export function PredictionForm({ onPredict, loading }: PredictionFormProps) {
         </div>
 
         {/* Mode Toggle Pills */}
-        <div className="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs gap-1 sm:gap-0 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setPredictionMode('EARLY_MID_SEMESTER')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
               isEarlyMode
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            <Clock className="w-3.5 h-3.5" />
+            <Clock className="w-3.5 h-3.5 shrink-0" />
             <span>Mid-Semester Early Mode [Out of 60]</span>
           </button>
           <button
             type="button"
             onClick={() => setPredictionMode('FULL_SEMESTER')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
               !isEarlyMode
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Layers className="w-3.5 h-3.5 shrink-0" />
             <span>Full Semester Mode [Out of 100]</span>
           </button>
         </div>
@@ -191,18 +191,18 @@ export function PredictionForm({ onPredict, loading }: PredictionFormProps) {
         {/* Early Mode Real-time Target Recovery Box */}
         {isEarlyMode && (
           <div className="mt-3 p-3 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 text-xs text-slate-700">
-            <div className="flex items-center justify-between mb-1.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-1.5">
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-900 flex items-center gap-1">
-                <Target className="w-3.5 h-3.5 text-blue-600" />
+                <Target className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                 <span>Early Recovery Forecast: Final Exam Targets (/40)</span>
               </span>
-              <span className="text-[10px] font-semibold text-blue-700 bg-white px-2 py-0.5 rounded-full border border-blue-200">
+              <span className="text-[10px] font-semibold text-blue-700 bg-white px-2 py-0.5 rounded-full border border-blue-200 self-start sm:self-auto">
                 Continuous Earned: {earnedOutOf60} / 60 (
                 {Math.round((earnedOutOf60 / 60) * 100)}%)
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 bg-white/90 p-2.5 rounded-lg border border-blue-100">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/90 p-2.5 rounded-lg border border-blue-100">
               <div>
                 <span className="text-[10px] text-slate-500 block font-medium">
                   Pass Threshold Target (45+ Total)

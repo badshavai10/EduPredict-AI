@@ -328,8 +328,8 @@ export default function StudentsManagementPage() {
       {/* ======================================================== */}
       {/* 3. Filter Controls Row                                   */}
       {/* ======================================================== */}
-      <div className="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div className="flex items-center gap-2.5 flex-1 min-w-[220px] max-w-sm">
+      <div className="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2.5 w-full lg:flex-1 lg:max-w-sm">
           <div className="relative w-full">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
             <input
@@ -479,9 +479,9 @@ export default function StudentsManagementPage() {
       {/* ======================================================== */}
       {/* 5. Main High-Density Students Table                      */}
       {/* ======================================================== */}
-      <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs space-y-3">
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
-          <table className="w-full text-left text-xs border-collapse">
+      <div className="p-3 sm:p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs space-y-3">
+        <div className="w-full overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full min-w-[820px] text-left text-xs border-collapse">
             <thead>
               <tr className="bg-slate-50/90 border-b border-slate-200 text-slate-500 text-[10px] font-bold uppercase tracking-wider">
                 <th className="py-3 px-3 text-center w-8">

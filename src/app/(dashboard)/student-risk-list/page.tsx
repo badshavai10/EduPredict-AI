@@ -577,9 +577,9 @@ export default function StudentRiskListPage() {
           </div>
 
           {/* Search and Secondary Filter Controls */}
-          <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 flex-wrap w-full lg:w-auto">
             {/* Search Box */}
-            <div className="relative min-w-[220px]">
+            <div className="relative w-full sm:w-auto sm:min-w-[220px]">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
               <input
                 type="text"
@@ -645,8 +645,8 @@ export default function StudentRiskListPage() {
         {/* ======================================================== */}
         {/* 5. Main Risk Monitored Students Table                    */}
         {/* ======================================================== */}
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
-          <table className="w-full text-left text-xs border-collapse">
+        <div className="w-full overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full min-w-[840px] text-left text-xs border-collapse">
             <thead>
               <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 text-[10px] font-bold uppercase tracking-wider">
                 <th className="py-3 px-4">Student ID</th>

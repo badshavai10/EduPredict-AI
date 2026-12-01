@@ -462,9 +462,9 @@ export default function ReportsPage() {
       {/* ======================================================== */}
       {/* 5. Main Reports Table                                    */}
       {/* ======================================================== */}
-      <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs space-y-3">
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
-          <table className="w-full text-left text-xs border-collapse">
+      <div className="p-3 sm:p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs space-y-3">
+        <div className="w-full overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full min-w-[680px] text-left text-xs border-collapse">
             <thead>
               <tr className="bg-slate-50/90 border-b border-slate-200 text-slate-500 text-[10px] font-bold uppercase tracking-wider">
                 <th className="py-3 px-4">Report Title &amp; Scope</th>
@@ -641,7 +641,7 @@ export default function ReportsPage() {
         {/* Content Split: 4 Metrics (Left) and Key Findings (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-1">
           {/* Left: 4 Metric Cards (2x2 Grid) */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3 text-xs">
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
               <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase block">
                 Monitored Cohort

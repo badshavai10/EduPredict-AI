@@ -287,49 +287,51 @@ export function CounselingReport({
               </span>
             </div>
 
-            <table className="w-full text-xs text-left border-collapse border border-slate-300">
-              <thead className="bg-slate-100 text-slate-700 uppercase text-[10px] font-bold">
-                <tr>
-                  <th className="border border-slate-300 p-2">Quiz (15)</th>
-                  <th className="border border-slate-300 p-2">Assignment (5)</th>
-                  <th className="border border-slate-300 p-2">Midterm (25)</th>
-                  <th className="border border-slate-300 p-2">Final (40)</th>
-                  <th className="border border-slate-300 p-2">Attendance (7)</th>
-                  <th className="border border-slate-300 p-2">Presentation (8)</th>
-                  <th className="border border-slate-300 p-2 bg-slate-200 font-black">Total (100)</th>
-                </tr>
-              </thead>
-              <tbody className="font-semibold text-slate-900">
-                <tr>
-                  <td className="border border-slate-300 p-2 text-center">{profile.componentMarks.quiz} / 15</td>
-                  <td className="border border-slate-300 p-2 text-center">{profile.componentMarks.assignment} / 5</td>
-                  <td className="border border-slate-300 p-2 text-center">{profile.componentMarks.midterm} / 25</td>
-                  <td className="border border-slate-300 p-2 text-center">
-                    {profile.componentMarks.final > 0 ? `${profile.componentMarks.final} / 40` : 'Pending (0/40)'}
-                  </td>
-                  <td className="border border-slate-300 p-2 text-center">{profile.componentMarks.attendance} / 7</td>
-                  <td className="border border-slate-300 p-2 text-center">{profile.componentMarks.presentation} / 8</td>
-                  <td className="border border-slate-300 p-2 text-center bg-slate-100 font-extrabold text-blue-700">
-                    {totalScore} / 100
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            <div className="w-full overflow-x-auto">
+              <table className="w-full min-w-[600px] print:min-w-0 text-xs text-left border-collapse border border-slate-300">
+                <thead className="bg-slate-100 text-slate-700 uppercase text-[10px] font-bold">
+                  <tr>
+                    <th className="border border-slate-300 p-2">Quiz (15)</th>
+                    <th className="border border-slate-300 p-2">Assignment (5)</th>
+                    <th className="border border-slate-300 p-2">Midterm (25)</th>
+                    <th className="border border-slate-300 p-2">Final (40)</th>
+                    <th className="border border-slate-300 p-2">Attendance (7)</th>
+                    <th className="border border-slate-300 p-2">Presentation (8)</th>
+                    <th className="border border-slate-300 p-2 bg-slate-200 font-black">Total (100)</th>
+                  </tr>
+                </thead>
+                <tbody className="font-semibold text-slate-900">
+                  <tr>
+                    <td className="border border-slate-300 p-2 text-center">{profile.componentMarks.quiz} / 15</td>
+                    <td className="border border-slate-300 p-2 text-center">{profile.componentMarks.assignment} / 5</td>
+                    <td className="border border-slate-300 p-2 text-center">{profile.componentMarks.midterm} / 25</td>
+                    <td className="border border-slate-300 p-2 text-center">
+                      {profile.componentMarks.final > 0 ? `${profile.componentMarks.final} / 40` : 'Pending (0/40)'}
+                    </td>
+                    <td className="border border-slate-300 p-2 text-center">{profile.componentMarks.attendance} / 7</td>
+                    <td className="border border-slate-300 p-2 text-center">{profile.componentMarks.presentation} / 8</td>
+                    <td className="border border-slate-300 p-2 text-center bg-slate-100 font-extrabold text-blue-700">
+                      {totalScore} / 100
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {/* Target Recovery Score & Mathematical Trajectory */}
           <div className="p-4 rounded-xl border border-blue-200 bg-blue-50/40 text-xs space-y-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span className="font-extrabold text-xs text-blue-900 uppercase flex items-center gap-1.5 tracking-wider">
-                <Target className="w-4 h-4 text-blue-700" />
+                <Target className="w-4 h-4 text-blue-700 shrink-0" />
                 <span>Target Recovery Score Calculation (Final Exam /40)</span>
               </span>
-              <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border bg-white text-blue-800 border-blue-300 uppercase">
+              <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border bg-white text-blue-800 border-blue-300 uppercase self-start sm:self-auto">
                 {profile.recoveryTarget.feasibility.replace(/_/g, ' ')}
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 bg-white p-3 rounded-lg border border-blue-100">
+            <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-3 bg-white p-3 rounded-lg border border-blue-100">
               <div>
                 <span className="text-[10px] text-slate-500 block uppercase font-bold">
                   Pass Threshold Target (45+ Total)
@@ -425,7 +427,7 @@ export function CounselingReport({
               Institutional Endorsement &amp; Commitment Signatures
             </h4>
 
-            <div className="grid grid-cols-3 gap-6 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 print:grid-cols-3 gap-6 text-xs">
               {/* Advisor Signature */}
               <div className="space-y-3">
                 <div className="h-12 border-b border-slate-400 flex items-end pb-1 font-serif italic text-slate-700">
