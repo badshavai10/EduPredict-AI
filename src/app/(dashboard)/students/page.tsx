@@ -17,10 +17,12 @@ import {
   X,
 } from 'lucide-react';
 
+import { PaginationControls, paginateItems } from '@/components/ui/pagination-controls';
 import { REAL_STUDENT_COHORT, type RealStudentCohortRecord } from '@/data/real-cohort-data';
 
 type StudentDossier = RealStudentCohortRecord;
 const studentsRoster: StudentDossier[] = REAL_STUDENT_COHORT;
+const PAGE_SIZE = 8;
 
 export default function StudentsManagementPage() {
   // State
@@ -29,7 +31,8 @@ export default function StudentsManagementPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProgram, setSelectedProgram] = useState('All Programs');
   const [selectedCohort, setSelectedCohort] = useState('All Cohorts');
-  const [selectedRiskTier, setSelectedRiskTier] = useState('All Tiers');
+  const [selectedRiskTier, setSelectedRiskTier] = useState('Risk Level: All Tiers');
+  const [currentPage, setCurrentPage] = useState(1);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [newStudentName, setNewStudentName] = useState('');
@@ -54,6 +57,7 @@ export default function StudentsManagementPage() {
 
       if (
         selectedCohort !== 'All Cohorts' &&
+        !student.cohort.includes(selectedCohort) &&
         !student.cohortDetail.includes(selectedCohort)
       ) {
         return false;
@@ -86,6 +90,15 @@ export default function StudentsManagementPage() {
       return true;
     });
   }, [selectedProgram, selectedCohort, selectedRiskTier, searchQuery]);
+
+  const {
+    paginatedItems: paginatedRoster,
+    safePage,
+    totalPages,
+    totalItems,
+    startIndex,
+    endIndex,
+  } = paginateItems(filteredRoster, currentPage, PAGE_SIZE);
 
   const toggleCheckbox = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -322,7 +335,10 @@ export default function StudentsManagementPage() {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setCurrentPage(1);
+              }}
               placeholder="Search student by name, ID, or email..."
               className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-slate-50/50"
             />
@@ -333,7 +349,10 @@ export default function StudentsManagementPage() {
           {/* Program Select */}
           <select
             value={selectedProgram}
-            onChange={(e) => setSelectedProgram(e.target.value)}
+            onChange={(e) => {
+              setSelectedProgram(e.target.value);
+              setCurrentPage(1);
+            }}
             className="py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none shadow-2xs font-medium"
           >
             <option>All Programs</option>
@@ -347,7 +366,10 @@ export default function StudentsManagementPage() {
           {/* Cohort Select */}
           <select
             value={selectedCohort}
-            onChange={(e) => setSelectedCohort(e.target.value)}
+            onChange={(e) => {
+              setSelectedCohort(e.target.value);
+              setCurrentPage(1);
+            }}
             className="py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none shadow-2xs font-medium"
           >
             <option>All Cohorts</option>
@@ -360,7 +382,10 @@ export default function StudentsManagementPage() {
           {/* Risk Level Select */}
           <select
             value={selectedRiskTier}
-            onChange={(e) => setSelectedRiskTier(e.target.value)}
+            onChange={(e) => {
+              setSelectedRiskTier(e.target.value);
+              setCurrentPage(1);
+            }}
             className="py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none shadow-2xs font-medium"
           >
             <option>Risk Level: All Tiers</option>
@@ -384,6 +409,7 @@ export default function StudentsManagementPage() {
               setSelectedProgram('All Programs');
               setSelectedCohort('All Cohorts');
               setSelectedRiskTier('Risk Level: All Tiers');
+              setCurrentPage(1);
             }}
             className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition"
             title="Reset Filters"
@@ -477,7 +503,14 @@ export default function StudentsManagementPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
-              {filteredRoster.map((student) => {
+              {paginatedRoster.length === 0 ? (
+                <tr>
+                  <td colSpan={9} className="py-8 text-center text-slate-400 text-xs">
+                    No students matching the selected criteria.
+                  </td>
+                </tr>
+              ) : (
+                paginatedRoster.map((student) => {
                 const isSelected = selectedStudentId === student.id;
                 const isChecked = checkedStudentIds.includes(student.id);
 
@@ -654,52 +687,22 @@ export default function StudentsManagementPage() {
                     </td>
                   </tr>
                 );
-              })}
+              })
+              )}
             </tbody>
           </table>
         </div>
 
         {/* Table Footer & Pagination */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1 text-xs text-slate-500">
-          <div>
-            Showing <span className="font-semibold text-slate-800">1 to 8</span> of{' '}
-            <span className="font-semibold text-slate-800">1,250</span> students • Page 1 of 157
-          </div>
-
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              className="w-7 h-7 rounded-lg bg-blue-600 text-white font-bold text-xs shadow-2xs"
-            >
-              1
-            </button>
-            <button
-              type="button"
-              className="w-7 h-7 rounded-lg text-slate-600 hover:bg-slate-100 font-semibold text-xs"
-            >
-              2
-            </button>
-            <button
-              type="button"
-              className="w-7 h-7 rounded-lg text-slate-600 hover:bg-slate-100 font-semibold text-xs"
-            >
-              3
-            </button>
-            <span className="px-1 text-slate-400">...</span>
-            <button
-              type="button"
-              className="w-7 h-7 rounded-lg text-slate-600 hover:bg-slate-100 font-semibold text-xs"
-            >
-              157
-            </button>
-            <button
-              type="button"
-              className="px-2 py-1 text-slate-600 hover:text-slate-900 font-medium text-xs cursor-pointer"
-            >
-              &gt;
-            </button>
-          </div>
-        </div>
+        <PaginationControls
+          currentPage={safePage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          startIndex={startIndex}
+          endIndex={endIndex}
+          onPageChange={setCurrentPage}
+          showPageMeta
+        />
       </div>
 
       {/* ======================================================== */}

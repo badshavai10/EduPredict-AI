@@ -1,4 +1,9 @@
+'use client';
+
 import Link from 'next/link';
+import { useState } from 'react';
+
+import { PaginationControls, paginateItems } from '@/components/ui/pagination-controls';
 
 interface StudentItem {
   id: string;
@@ -17,28 +22,53 @@ interface StudentItem {
   currentRiskLevel: string;
 }
 
-export function StudentTable({ students }: { students: StudentItem[] }) {
+export function StudentTable({
+  students,
+  pageSize = 10,
+}: {
+  students: StudentItem[];
+  pageSize?: number;
+}) {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const {
+    paginatedItems,
+    safePage,
+    totalPages,
+    totalItems,
+    startIndex,
+    endIndex,
+  } = paginateItems(students, currentPage, pageSize);
+
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
-      <table className="w-full text-left text-sm">
-        <thead className="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500">
-          <tr>
-            <th className="px-3 py-3">Code</th>
-            <th className="px-3 py-3">Department</th>
-            <th className="px-2 py-3">Sem</th>
-            <th className="px-2 py-3 text-center">Quiz (15)</th>
-            <th className="px-2 py-3 text-center">Assign (5)</th>
-            <th className="px-2 py-3 text-center">Mid (25)</th>
-            <th className="px-2 py-3 text-center">Final (40)</th>
-            <th className="px-2 py-3 text-center">Att (7)</th>
-            <th className="px-2 py-3 text-center">Pres (8)</th>
-            <th className="px-3 py-3 text-center font-bold">Total (100)</th>
-            <th className="px-3 py-3">Risk Level</th>
-            <th className="px-3 py-3">Actions</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
-          {students.map((s) => {
+    <div className="space-y-3">
+      <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase font-semibold text-slate-500">
+            <tr>
+              <th className="px-3 py-3">Code</th>
+              <th className="px-3 py-3">Department</th>
+              <th className="px-2 py-3">Sem</th>
+              <th className="px-2 py-3 text-center">Quiz (15)</th>
+              <th className="px-2 py-3 text-center">Assign (5)</th>
+              <th className="px-2 py-3 text-center">Mid (25)</th>
+              <th className="px-2 py-3 text-center">Final (40)</th>
+              <th className="px-2 py-3 text-center">Att (7)</th>
+              <th className="px-2 py-3 text-center">Pres (8)</th>
+              <th className="px-3 py-3 text-center font-bold">Total (100)</th>
+              <th className="px-3 py-3">Risk Level</th>
+              <th className="px-3 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+            {paginatedItems.length === 0 ? (
+              <tr>
+                <td colSpan={12} className="px-3 py-8 text-center text-slate-400">
+                  No student records found.
+                </td>
+              </tr>
+            ) : (
+              paginatedItems.map((s) => {
             const total =
               s.totalScore ??
               (s.quiz !== undefined &&
@@ -96,11 +126,23 @@ export function StudentTable({ students }: { students: StudentItem[] }) {
                     View Details
                   </Link>
                 </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                </tr>
+              );
+            })
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <PaginationControls
+        currentPage={safePage}
+        totalPages={totalPages}
+        totalItems={totalItems}
+        startIndex={startIndex}
+        endIndex={endIndex}
+        onPageChange={setCurrentPage}
+        showPageMeta
+      />
     </div>
   );
 }

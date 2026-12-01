@@ -37,7 +37,10 @@ interface StudentRecord {
   lastAiRun: string;
 }
 
+import { PaginationControls, paginateItems } from '@/components/ui/pagination-controls';
 import { REAL_STUDENT_COHORT } from '@/data/real-cohort-data';
+
+const PAGE_SIZE = 10;
 
 const mockStudents: StudentRecord[] = REAL_STUDENT_COHORT.map((s, idx) => ({
   id: s.code,
@@ -102,6 +105,15 @@ export default function StudentRiskListPage() {
       return true;
     });
   }, [selectedRiskTab, selectedDept, attendanceMax, searchQuery]);
+
+  const {
+    paginatedItems: paginatedStudents,
+    safePage,
+    totalPages,
+    totalItems,
+    startIndex,
+    endIndex,
+  } = paginateItems(filteredStudents, currentPage, PAGE_SIZE);
 
   const handleExportCohort = () => {
     const csvContent =
@@ -505,18 +517,24 @@ export default function StudentRiskListPage() {
           <div className="flex items-center gap-1.5 flex-wrap">
             <button
               type="button"
-              onClick={() => setSelectedRiskTab('All')}
+              onClick={() => {
+                setSelectedRiskTab('All');
+                setCurrentPage(1);
+              }}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                 selectedRiskTab === 'All'
                   ? 'bg-blue-600 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
-              All Students (1,250)
+              All Students ({mockStudents.length})
             </button>
             <button
               type="button"
-              onClick={() => setSelectedRiskTab('High')}
+              onClick={() => {
+                setSelectedRiskTab('High');
+                setCurrentPage(1);
+              }}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                 selectedRiskTab === 'High'
                   ? 'bg-red-600 text-white shadow-xs'
@@ -524,11 +542,14 @@ export default function StudentRiskListPage() {
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-red-500" />
-              <span>High Risk (42)</span>
+              <span>High Risk ({mockStudents.filter((s) => s.predictedRisk === 'High').length})</span>
             </button>
             <button
               type="button"
-              onClick={() => setSelectedRiskTab('Medium')}
+              onClick={() => {
+                setSelectedRiskTab('Medium');
+                setCurrentPage(1);
+              }}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                 selectedRiskTab === 'Medium'
                   ? 'bg-blue-600 text-white shadow-xs'
@@ -536,11 +557,14 @@ export default function StudentRiskListPage() {
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-blue-500" />
-              <span>Medium Risk (89)</span>
+              <span>Medium Risk ({mockStudents.filter((s) => s.predictedRisk === 'Medium').length})</span>
             </button>
             <button
               type="button"
-              onClick={() => setSelectedRiskTab('Safe')}
+              onClick={() => {
+                setSelectedRiskTab('Safe');
+                setCurrentPage(1);
+              }}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                 selectedRiskTab === 'Safe'
                   ? 'bg-emerald-600 text-white shadow-xs'
@@ -560,7 +584,10 @@ export default function StudentRiskListPage() {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
                 placeholder="Filter by name, ID, or major..."
                 className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-slate-50/50"
               />
@@ -569,7 +596,10 @@ export default function StudentRiskListPage() {
             {/* Department Dropdown */}
             <select
               value={selectedDept}
-              onChange={(e) => setSelectedDept(e.target.value)}
+              onChange={(e) => {
+                setSelectedDept(e.target.value);
+                setCurrentPage(1);
+              }}
               className="py-1.5 px-3 text-xs border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             >
               {departments.map((dept) => (
@@ -587,7 +617,10 @@ export default function StudentRiskListPage() {
                 min="50"
                 max="100"
                 value={attendanceMax}
-                onChange={(e) => setAttendanceMax(Number(e.target.value))}
+                onChange={(e) => {
+                  setAttendanceMax(Number(e.target.value));
+                  setCurrentPage(1);
+                }}
                 className="w-16 h-1 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-blue-600"
               />
               <span className="font-bold text-slate-800">{attendanceMax}%</span>
@@ -628,14 +661,14 @@ export default function StudentRiskListPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
-              {filteredStudents.length === 0 ? (
+              {paginatedStudents.length === 0 ? (
                 <tr>
                   <td colSpan={9} className="py-8 text-center text-slate-400 text-xs">
                     No students matching the selected criteria.
                   </td>
                 </tr>
               ) : (
-                filteredStudents.map((student) => {
+                paginatedStudents.map((student) => {
                   return (
                     <tr key={student.id} className="hover:bg-slate-50/60 transition-colors">
                       {/* ID */}
@@ -821,60 +854,15 @@ export default function StudentRiskListPage() {
         {/* ======================================================== */}
         {/* 6. Table Footer / Pagination                             */}
         {/* ======================================================== */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 text-xs text-slate-500">
-          <div>
-            Showing <span className="font-semibold text-slate-800">{filteredStudents.length}</span>{' '}
-            of <span className="font-semibold text-slate-800">1,250</span> total monitored students
-          </div>
-
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="px-2.5 py-1 text-slate-500 hover:text-slate-800 disabled:opacity-40 cursor-pointer font-medium"
-            >
-              &lt; Previous
-            </button>
-
-            {[1, 2, 3].map((page) => (
-              <button
-                key={page}
-                type="button"
-                onClick={() => setCurrentPage(page)}
-                className={`w-7 h-7 rounded-lg text-xs font-semibold cursor-pointer transition ${
-                  currentPage === page
-                    ? 'bg-blue-600 text-white shadow-2xs'
-                    : 'text-slate-600 hover:bg-slate-100'
-                }`}
-              >
-                {page}
-              </button>
-            ))}
-
-            <span className="px-1 text-slate-400">...</span>
-
-            <button
-              type="button"
-              onClick={() => setCurrentPage(25)}
-              className={`w-7 h-7 rounded-lg text-xs font-semibold cursor-pointer transition ${
-                currentPage === 25
-                  ? 'bg-blue-600 text-white shadow-2xs'
-                  : 'text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              25
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCurrentPage((p) => Math.min(25, p + 1))}
-              className="px-2.5 py-1 text-slate-500 hover:text-slate-800 cursor-pointer font-medium"
-            >
-              Next &gt;
-            </button>
-          </div>
-        </div>
+        <PaginationControls
+          currentPage={safePage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          startIndex={startIndex}
+          endIndex={endIndex}
+          onPageChange={setCurrentPage}
+          showPageMeta
+        />
       </div>
 
       {/* ======================================================== */}
