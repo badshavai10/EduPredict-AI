@@ -7,7 +7,7 @@ import type {
   RecommendationStatus,
   ModelAlgorithm,
   Role,
-} from '@prisma/client';
+} from '../src/generated/prisma';
 
 interface SeedStudentData {
   studentCode: string;

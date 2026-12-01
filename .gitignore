@@ -39,8 +39,6 @@ playwright-report/
 *.sw?
 
 
-/src/generated/prisma
-
 node_modules/
 .next/
 .env
