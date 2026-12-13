@@ -24,17 +24,17 @@ import {
 } from 'lucide-react';
 
 const advisorNavigationItems = [
-  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'Upload Dataset', href: '/upload-dataset', icon: UploadCloud },
-  { name: 'Student Management', href: '/students', icon: Users },
-  { name: 'Student Risk List', href: '/student-risk-list', icon: AlertTriangle },
-  { name: 'AI Prediction', href: '/prediction', icon: BrainCircuit },
-  { name: 'Recommendations', href: '/recommendations', icon: FileText },
-  { name: 'AI Insights', href: '/ai-insights', icon: Lightbulb },
-  { name: 'Model Performance', href: '/model-performance', icon: BarChart3 },
-  { name: 'Reports', href: '/reports', icon: FileSpreadsheet },
-  { name: 'Team Management', href: '/settings', icon: UserCheck },
-  { name: 'Settings', href: '/settings', icon: Settings },
+  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, adminOnly: false },
+  { name: 'Upload Dataset', href: '/upload-dataset', icon: UploadCloud, adminOnly: false },
+  { name: 'Student Management', href: '/students', icon: Users, adminOnly: false },
+  { name: 'Student Risk List', href: '/student-risk-list', icon: AlertTriangle, adminOnly: false },
+  { name: 'AI Prediction', href: '/prediction', icon: BrainCircuit, adminOnly: false },
+  { name: 'Recommendations', href: '/recommendations', icon: FileText, adminOnly: false },
+  { name: 'AI Insights', href: '/ai-insights', icon: Lightbulb, adminOnly: false },
+  { name: 'Model Performance', href: '/model-performance', icon: BarChart3, adminOnly: true },
+  { name: 'Reports', href: '/reports', icon: FileSpreadsheet, adminOnly: false },
+  { name: 'Team Management', href: '/team-management', icon: UserCheck, adminOnly: true },
+  { name: 'Settings', href: '/settings', icon: Settings, adminOnly: false },
 ];
 
 const studentNavigationItems = [

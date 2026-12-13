@@ -62,6 +62,7 @@ export namespace $Enums {
   CHAIRMAN: 'CHAIRMAN',
   ADVISOR: 'ADVISOR',
   FACULTY: 'FACULTY',
+  TEACHER: 'TEACHER',
   STUDENT: 'STUDENT',
   ADMIN: 'ADMIN',
   INSTRUCTOR: 'INSTRUCTOR',
@@ -6202,6 +6203,8 @@ export namespace Prisma {
     studentCode: string | null
     name: string | null
     department: string | null
+    teacherId: string | null
+    classId: string | null
     currentSemester: number | null
     cumulativeGpa: number | null
     quiz: number | null
@@ -6229,6 +6232,8 @@ export namespace Prisma {
     studentCode: string | null
     name: string | null
     department: string | null
+    teacherId: string | null
+    classId: string | null
     currentSemester: number | null
     cumulativeGpa: number | null
     quiz: number | null
@@ -6256,6 +6261,8 @@ export namespace Prisma {
     studentCode: number
     name: number
     department: number
+    teacherId: number
+    classId: number
     currentSemester: number
     cumulativeGpa: number
     quiz: number
@@ -6317,6 +6324,8 @@ export namespace Prisma {
     studentCode?: true
     name?: true
     department?: true
+    teacherId?: true
+    classId?: true
     currentSemester?: true
     cumulativeGpa?: true
     quiz?: true
@@ -6344,6 +6353,8 @@ export namespace Prisma {
     studentCode?: true
     name?: true
     department?: true
+    teacherId?: true
+    classId?: true
     currentSemester?: true
     cumulativeGpa?: true
     quiz?: true
@@ -6371,6 +6382,8 @@ export namespace Prisma {
     studentCode?: true
     name?: true
     department?: true
+    teacherId?: true
+    classId?: true
     currentSemester?: true
     cumulativeGpa?: true
     quiz?: true
@@ -6485,6 +6498,8 @@ export namespace Prisma {
     studentCode: string
     name: string | null
     department: string
+    teacherId: string | null
+    classId: string | null
     currentSemester: number
     cumulativeGpa: number
     quiz: number
@@ -6531,6 +6546,8 @@ export namespace Prisma {
     studentCode?: boolean
     name?: boolean
     department?: boolean
+    teacherId?: boolean
+    classId?: boolean
     currentSemester?: boolean
     cumulativeGpa?: boolean
     quiz?: boolean
@@ -6563,6 +6580,8 @@ export namespace Prisma {
     studentCode?: boolean
     name?: boolean
     department?: boolean
+    teacherId?: boolean
+    classId?: boolean
     currentSemester?: boolean
     cumulativeGpa?: boolean
     quiz?: boolean
@@ -6590,6 +6609,8 @@ export namespace Prisma {
     studentCode?: boolean
     name?: boolean
     department?: boolean
+    teacherId?: boolean
+    classId?: boolean
     currentSemester?: boolean
     cumulativeGpa?: boolean
     quiz?: boolean
@@ -6617,6 +6638,8 @@ export namespace Prisma {
     studentCode?: boolean
     name?: boolean
     department?: boolean
+    teacherId?: boolean
+    classId?: boolean
     currentSemester?: boolean
     cumulativeGpa?: boolean
     quiz?: boolean
@@ -6639,7 +6662,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type StudentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "studentCode" | "name" | "department" | "currentSemester" | "cumulativeGpa" | "quiz" | "assignment" | "midterm" | "final" | "attendance" | "presentation" | "totalScore" | "attendanceRate" | "weeklyStudyHours" | "priorFailures" | "selfStudyHours" | "revisionFrequency" | "aiDependency" | "preferredSupport" | "primaryRootCause" | "currentRiskLevel" | "createdAt" | "updatedAt", ExtArgs["result"]["student"]>
+  export type StudentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "studentCode" | "name" | "department" | "teacherId" | "classId" | "currentSemester" | "cumulativeGpa" | "quiz" | "assignment" | "midterm" | "final" | "attendance" | "presentation" | "totalScore" | "attendanceRate" | "weeklyStudyHours" | "priorFailures" | "selfStudyHours" | "revisionFrequency" | "aiDependency" | "preferredSupport" | "primaryRootCause" | "currentRiskLevel" | "createdAt" | "updatedAt", ExtArgs["result"]["student"]>
   export type StudentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     academicRecords?: boolean | Student$academicRecordsArgs<ExtArgs>
     predictions?: boolean | Student$predictionsArgs<ExtArgs>
@@ -6663,6 +6686,8 @@ export namespace Prisma {
       studentCode: string
       name: string | null
       department: string
+      teacherId: string | null
+      classId: string | null
       currentSemester: number
       cumulativeGpa: number
       quiz: number
@@ -7114,6 +7139,8 @@ export namespace Prisma {
     readonly studentCode: FieldRef<"Student", 'String'>
     readonly name: FieldRef<"Student", 'String'>
     readonly department: FieldRef<"Student", 'String'>
+    readonly teacherId: FieldRef<"Student", 'String'>
+    readonly classId: FieldRef<"Student", 'String'>
     readonly currentSemester: FieldRef<"Student", 'Int'>
     readonly cumulativeGpa: FieldRef<"Student", 'Float'>
     readonly quiz: FieldRef<"Student", 'Float'>
@@ -11392,6 +11419,8 @@ export namespace Prisma {
     studentCode: 'studentCode',
     name: 'name',
     department: 'department',
+    teacherId: 'teacherId',
+    classId: 'classId',
     currentSemester: 'currentSemester',
     cumulativeGpa: 'cumulativeGpa',
     quiz: 'quiz',
@@ -11955,6 +11984,8 @@ export namespace Prisma {
     studentCode?: StringFilter<"Student"> | string
     name?: StringNullableFilter<"Student"> | string | null
     department?: StringFilter<"Student"> | string
+    teacherId?: StringNullableFilter<"Student"> | string | null
+    classId?: StringNullableFilter<"Student"> | string | null
     currentSemester?: IntFilter<"Student"> | number
     cumulativeGpa?: FloatFilter<"Student"> | number
     quiz?: FloatFilter<"Student"> | number
@@ -11986,6 +12017,8 @@ export namespace Prisma {
     studentCode?: SortOrder
     name?: SortOrderInput | SortOrder
     department?: SortOrder
+    teacherId?: SortOrderInput | SortOrder
+    classId?: SortOrderInput | SortOrder
     currentSemester?: SortOrder
     cumulativeGpa?: SortOrder
     quiz?: SortOrder
@@ -12020,6 +12053,8 @@ export namespace Prisma {
     NOT?: StudentWhereInput | StudentWhereInput[]
     name?: StringNullableFilter<"Student"> | string | null
     department?: StringFilter<"Student"> | string
+    teacherId?: StringNullableFilter<"Student"> | string | null
+    classId?: StringNullableFilter<"Student"> | string | null
     currentSemester?: IntFilter<"Student"> | number
     cumulativeGpa?: FloatFilter<"Student"> | number
     quiz?: FloatFilter<"Student"> | number
@@ -12051,6 +12086,8 @@ export namespace Prisma {
     studentCode?: SortOrder
     name?: SortOrderInput | SortOrder
     department?: SortOrder
+    teacherId?: SortOrderInput | SortOrder
+    classId?: SortOrderInput | SortOrder
     currentSemester?: SortOrder
     cumulativeGpa?: SortOrder
     quiz?: SortOrder
@@ -12086,6 +12123,8 @@ export namespace Prisma {
     studentCode?: StringWithAggregatesFilter<"Student"> | string
     name?: StringNullableWithAggregatesFilter<"Student"> | string | null
     department?: StringWithAggregatesFilter<"Student"> | string
+    teacherId?: StringNullableWithAggregatesFilter<"Student"> | string | null
+    classId?: StringNullableWithAggregatesFilter<"Student"> | string | null
     currentSemester?: IntWithAggregatesFilter<"Student"> | number
     cumulativeGpa?: FloatWithAggregatesFilter<"Student"> | number
     quiz?: FloatWithAggregatesFilter<"Student"> | number
@@ -12708,6 +12747,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -12739,6 +12780,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -12770,6 +12813,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -12801,6 +12846,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -12832,6 +12879,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -12859,6 +12908,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -12886,6 +12937,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -13685,6 +13738,8 @@ export namespace Prisma {
     studentCode?: SortOrder
     name?: SortOrder
     department?: SortOrder
+    teacherId?: SortOrder
+    classId?: SortOrder
     currentSemester?: SortOrder
     cumulativeGpa?: SortOrder
     quiz?: SortOrder
@@ -13728,6 +13783,8 @@ export namespace Prisma {
     studentCode?: SortOrder
     name?: SortOrder
     department?: SortOrder
+    teacherId?: SortOrder
+    classId?: SortOrder
     currentSemester?: SortOrder
     cumulativeGpa?: SortOrder
     quiz?: SortOrder
@@ -13755,6 +13812,8 @@ export namespace Prisma {
     studentCode?: SortOrder
     name?: SortOrder
     department?: SortOrder
+    teacherId?: SortOrder
+    classId?: SortOrder
     currentSemester?: SortOrder
     cumulativeGpa?: SortOrder
     quiz?: SortOrder
@@ -14958,6 +15017,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -14988,6 +15049,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -15094,6 +15157,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -15124,6 +15189,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -15654,6 +15721,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -15684,6 +15753,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -15730,6 +15801,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -15760,6 +15833,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -15790,6 +15865,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -15820,6 +15897,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -15906,6 +15985,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -15936,6 +16017,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -15982,6 +16065,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -16012,6 +16097,8 @@ export namespace Prisma {
     studentCode: string
     name?: string | null
     department: string
+    teacherId?: string | null
+    classId?: string | null
     currentSemester?: number
     cumulativeGpa?: number
     quiz?: number
@@ -16093,6 +16180,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number
@@ -16123,6 +16212,8 @@ export namespace Prisma {
     studentCode?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    teacherId?: NullableStringFieldUpdateOperationsInput | string | null
+    classId?: NullableStringFieldUpdateOperationsInput | string | null
     currentSemester?: IntFieldUpdateOperationsInput | number
     cumulativeGpa?: FloatFieldUpdateOperationsInput | number
     quiz?: FloatFieldUpdateOperationsInput | number

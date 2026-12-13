@@ -1,85 +1,62 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BrainCircuit,
-  Database,
-  Sparkles,
-} from 'lucide-react';
-import { Navbar } from '@/components/layout/navbar';
-import { Footer } from '@/components/layout/footer';
+import { BrainCircuit } from 'lucide-react';
+import { HeroSection } from '@/components/landing/hero-section';
+import { FeaturesSection } from '@/components/landing/features-section';
+import { HowItWorksSection } from '@/components/landing/how-it-works-section';
+import { StatsTrustSection } from '@/components/landing/stats-trust-section';
+import { LandingFooter } from '@/components/landing/landing-footer';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col justify-between">
-      <Navbar />
-      <div className="max-w-6xl mx-auto px-6 py-16 space-y-16 flex-1">
-        {/* Hero Section */}
-        <section className="text-center space-y-6 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-            <Sparkles className="w-4 h-4 text-blue-600" />
-            <span>Final Year Degree Project (FYDP)</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-            AI-Based Early Student Performance Prediction &amp; Personalized Academic Recommendations
-          </h1>
-          <p className="text-base md:text-lg text-slate-600">
-            A full-stack machine learning early warning system empowering educational institutions to identify
-            at-risk students proactively and deliver personalized, prescriptive interventions.
-          </p>
-          <div className="flex justify-center gap-4 pt-2">
+    <div className="min-h-screen bg-slate-950 text-white selection:bg-violet-500/30">
+      {/* Sticky Glass Navbar */}
+      <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
+            <BrainCircuit className="h-6 w-6 text-violet-400" />
+            <span>EduPredict-AI</span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-7 text-sm text-slate-300">
+            <a href="#features" className="hover:text-white transition-colors">
+              Features
+            </a>
+            <a href="#how-it-works" className="hover:text-white transition-colors">
+              How It Works
+            </a>
+            <a href="#stats" className="hover:text-white transition-colors">
+              Metrics
+            </a>
+            <Link href="/about" className="hover:text-white transition-colors">
+              About
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/login"
+              className="rounded-[8px] px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors"
+            >
+              Sign In
+            </Link>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition shadow-sm"
+              className="rounded-[8px] bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500 transition-colors"
             >
-              <span>Launch Advisor Dashboard</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/methodology"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 transition"
-            >
-              <span>Read Methodology</span>
+              Dashboard
             </Link>
           </div>
-        </section>
+        </div>
+      </header>
 
-        {/* Feature Grid */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-xl border border-slate-200 bg-white shadow-sm space-y-3">
-            <div className="p-2.5 bg-blue-100 text-blue-600 rounded-lg w-fit">
-              <BrainCircuit className="w-5 h-5" />
-            </div>
-            <h3 className="font-bold text-lg text-slate-900">5 ML Algorithms</h3>
-            <p className="text-sm text-slate-600">
-              Logistic Regression, Decision Tree (CART), Random Forest, KNN, and SVM trained on student transcript
-              and attendance patterns.
-            </p>
-          </div>
+      <main>
+        <HeroSection />
+        <FeaturesSection />
+        <HowItWorksSection />
+        <StatsTrustSection />
+      </main>
 
-          <div className="p-6 rounded-xl border border-slate-200 bg-white shadow-sm space-y-3">
-            <div className="p-2.5 bg-emerald-100 text-emerald-600 rounded-lg w-fit">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <h3 className="font-bold text-lg text-slate-900">Prescriptive Rule Engine</h3>
-            <p className="text-sm text-slate-600">
-              Translates probabilistic ML risk scores into actionable, personalized study plans, tutoring referrals,
-              and academic probation remedies.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-xl border border-slate-200 bg-white shadow-sm space-y-3">
-            <div className="p-2.5 bg-purple-100 text-purple-600 rounded-lg w-fit">
-              <Database className="w-5 h-5" />
-            </div>
-            <h3 className="font-bold text-lg text-slate-900">PostgreSQL &amp; Supabase</h3>
-            <p className="text-sm text-slate-600">
-              Enterprise database architecture maintaining historical student records, serialized model artifacts, and
-              audit logs.
-            </p>
-          </div>
-        </section>
-      </div>
-      <Footer />
+      <LandingFooter />
     </div>
   );
 }

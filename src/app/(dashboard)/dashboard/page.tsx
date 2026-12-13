@@ -10,6 +10,7 @@ import { PriorityPredictionsTable } from '@/components/dashboard/priority-predic
 import { RiskDistributionDonut } from '@/components/dashboard/risk-distribution-donut';
 import { StatMetricsRow } from '@/components/dashboard/stat-metrics-row';
 import { StrategyProgressCard } from '@/components/dashboard/strategy-progress-card';
+import { DashboardRiskFactors } from '@/components/explain/dashboard-risk-factors';
 
 const gradeTabs = ['All Grades', 'Grade 9', 'Grade 10', 'Grade 11-12'];
 
@@ -86,6 +87,9 @@ export default function DashboardPage() {
           <AuditInterventionLog />
         </div>
       </div>
+
+      {/* Aggregated SHAP Risk Factors */}
+      <DashboardRiskFactors />
     </div>
   );
 }

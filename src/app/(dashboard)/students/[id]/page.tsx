@@ -25,6 +25,8 @@ import {
 } from '@/components/reports/counseling-report';
 import { REAL_STUDENT_COHORT } from '@/data/real-cohort-data';
 import { getBangladeshiStudentName } from '@/lib/student-names';
+import { WhyThisPrediction } from '@/components/explain/why-this-prediction';
+import { WhatIfSimulator } from '@/components/simulator/what-if-simulator';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -556,6 +558,25 @@ export default function StudentDetailPage({ params }: PageProps) {
           </Card>
         </div>
       </div>
+
+      {/* SHAP Explainability Breakdown */}
+      <WhyThisPrediction
+        features={{
+          quiz: 11,
+          assignment: 4,
+          midterm: 18,
+          final: 27,
+          attendance: 5.5,
+          presentation: 6,
+          studyHours: 3.2,
+          previousCgpa: 3.15,
+        }}
+        model="random_forest"
+        confidence={89}
+      />
+
+      {/* Interactive What-If Simulator */}
+      <WhatIfSimulator />
     </div>
   );
 }

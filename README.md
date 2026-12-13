@@ -87,3 +87,29 @@ pnpm lint
 # Production Build
 pnpm build
 ```
+
+
+## Production Deployment & CI/CD
+
+### 1. Frontend (Vercel)
+1. Import the GitHub repository into **Vercel** (pushing to `main` auto-deploys production; every PR gets a Preview URL).
+2. `vercel.json` is pre-configured with `"buildCommand": "pnpm exec prisma generate && pnpm run build"`.
+3. Add environment variables in Vercel Project Settings from `.env.example`:
+   - `DATABASE_URL`, `DIRECT_URL` (Supabase or Neon PostgreSQL)
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+   - `NEXTAUTH_SECRET`, `NEXTAUTH_URL`
+   - `ML_SERVICE_URL` (URL of your deployed Python FastAPI SHAP service)
+
+### 2. Python SHAP Microservice (Railway / Render)
+1. Deploy the `ml-service/` directory using `ml-service/Dockerfile` or `uvicorn main:app --host 0.0.0.0 --port $PORT`.
+2. Copy the public URL into Vercel's `ML_SERVICE_URL` environment variable.
+
+### 3. Local Dev with Docker Compose
+```bash
+docker compose up -d
+pnpm exec prisma db push
+pnpm prisma:seed
+```
+
+### 4. Health Check
+- `GET /api/health` returns `{ status: "ok", db: "connected" | "disconnected", ml: "up" | "down" }`.

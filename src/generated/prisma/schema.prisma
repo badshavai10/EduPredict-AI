@@ -14,6 +14,7 @@ enum Role {
   CHAIRMAN
   ADVISOR
   FACULTY
+  TEACHER
   STUDENT
   ADMIN
   INSTRUCTOR
@@ -129,6 +130,8 @@ model Student {
   studentCode     String  @unique
   name            String?
   department      String
+  teacherId       String?
+  classId         String?
   currentSemester Int     @default(4)
   cumulativeGpa   Float   @default(3.00)
 
