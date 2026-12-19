@@ -41,6 +41,7 @@ class ShapContribution(BaseModel):
     feature: str
     value: float
     contribution: float
+    direction: str
 
 
 class ExplainResponse(BaseModel):

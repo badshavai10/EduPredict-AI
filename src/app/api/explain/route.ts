@@ -7,32 +7,24 @@ const ExplainRequestSchema = z.object({
   model: z.string().min(1).default('random_forest'),
 });
 
-const FEATURE_BASELINES: Record<string, { baseline: number; weight: number }> = {
-  quiz: { baseline: 10, weight: 0.025 },
-  assignment: { baseline: 3.5, weight: 0.02 },
-  midterm: { baseline: 16, weight: 0.028 },
-  final: { baseline: 26, weight: 0.032 },
-  attendance: { baseline: 5, weight: 0.03 },
-  presentation: { baseline: 5.5, weight: 0.015 },
-  studyHours: { baseline: 3, weight: 0.022 },
-  previousCgpa: { baseline: 3.0, weight: 0.045 },
-};
+// Simple in-memory LRU cache (max 100 entries)
+const MAX_CACHE = 100;
+const shapCache = new Map<string, unknown>();
 
-function computeFallbackShap(features: Record<string, number>, model: string) {
-  const shap_values = Object.entries(features).map(([feature, value]) => {
-    const meta = FEATURE_BASELINES[feature] ?? { baseline: 50, weight: 0.005 };
-    const contribution = Number(((value - meta.baseline) * meta.weight).toFixed(4));
-    return { feature, value, contribution };
-  });
+function getCached(key: string) {
+  if (!shapCache.has(key)) return undefined;
+  const val = shapCache.get(key);
+  shapCache.delete(key);
+  shapCache.set(key, val);
+  return val;
+}
 
-  shap_values.sort((a, b) => Math.abs(b.contribution) - Math.abs(a.contribution));
-
-  return {
-    base_value: 0.5,
-    model,
-    source: 'fallback-ts',
-    shap_values,
-  };
+function setCached(key: string, val: unknown) {
+  if (shapCache.size >= MAX_CACHE) {
+    const firstKey = shapCache.keys().next().value;
+    if (firstKey !== undefined) shapCache.delete(firstKey);
+  }
+  shapCache.set(key, val);
 }
 
 export async function POST(request: Request) {
@@ -40,6 +32,7 @@ export async function POST(request: Request) {
   if (!allowed) {
     return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
   }
+
   try {
     const body = await request.json();
     const parsed = ExplainRequestSchema.safeParse(body);
@@ -51,7 +44,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const mlServiceUrl = process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000';
+    const cacheKey = JSON.stringify(parsed.data);
+    const cached = getCached(cacheKey);
+    if (cached) {
+      return NextResponse.json(cached);
+    }
+
+    const mlServiceUrl = process.env.ML_SERVICE_URL || 'http://localhost:8000';
 
     try {
       const controller = new AbortController();
@@ -68,13 +67,19 @@ export async function POST(request: Request) {
 
       if (res.ok) {
         const data = await res.json();
-        return NextResponse.json({ ...data, source: 'fastapi-shap' });
+        const payload = { available: true, ...data };
+        setCached(cacheKey, payload);
+        return NextResponse.json(payload);
       }
     } catch {
-      // Gracefully fall back when Python FastAPI service is offline
+      // Python FastAPI service is offline
     }
 
-    return NextResponse.json(computeFallbackShap(parsed.data.features, parsed.data.model));
+    return NextResponse.json({
+      available: false,
+      message: 'SHAP explainability service is currently offline. Start ml-service on port 8000 to view live SHAP values.',
+      shap_values: [],
+    });
   } catch {
     return NextResponse.json({ error: 'Malformed JSON body' }, { status: 400 });
   }
