@@ -53,6 +53,11 @@ export type Prediction = $Result.DefaultSelection<Prisma.$PredictionPayload>
  * 
  */
 export type Recommendation = $Result.DefaultSelection<Prisma.$RecommendationPayload>
+/**
+ * Model SimScenario
+ * 
+ */
+export type SimScenario = $Result.DefaultSelection<Prisma.$SimScenarioPayload>
 
 /**
  * Enums
@@ -354,6 +359,16 @@ export class PrismaClient<
     * ```
     */
   get recommendation(): Prisma.RecommendationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.simScenario`: Exposes CRUD operations for the **SimScenario** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SimScenarios
+    * const simScenarios = await prisma.simScenario.findMany()
+    * ```
+    */
+  get simScenario(): Prisma.SimScenarioDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -808,7 +823,8 @@ export namespace Prisma {
     Student: 'Student',
     AcademicRecord: 'AcademicRecord',
     Prediction: 'Prediction',
-    Recommendation: 'Recommendation'
+    Recommendation: 'Recommendation',
+    SimScenario: 'SimScenario'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -824,7 +840,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "account" | "session" | "verificationToken" | "student" | "academicRecord" | "prediction" | "recommendation"
+      modelProps: "user" | "account" | "session" | "verificationToken" | "student" | "academicRecord" | "prediction" | "recommendation" | "simScenario"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1420,6 +1436,80 @@ export namespace Prisma {
           }
         }
       }
+      SimScenario: {
+        payload: Prisma.$SimScenarioPayload<ExtArgs>
+        fields: Prisma.SimScenarioFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SimScenarioFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SimScenarioFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload>
+          }
+          findFirst: {
+            args: Prisma.SimScenarioFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SimScenarioFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload>
+          }
+          findMany: {
+            args: Prisma.SimScenarioFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload>[]
+          }
+          create: {
+            args: Prisma.SimScenarioCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload>
+          }
+          createMany: {
+            args: Prisma.SimScenarioCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SimScenarioCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload>[]
+          }
+          delete: {
+            args: Prisma.SimScenarioDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload>
+          }
+          update: {
+            args: Prisma.SimScenarioUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload>
+          }
+          deleteMany: {
+            args: Prisma.SimScenarioDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SimScenarioUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SimScenarioUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload>[]
+          }
+          upsert: {
+            args: Prisma.SimScenarioUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SimScenarioPayload>
+          }
+          aggregate: {
+            args: Prisma.SimScenarioAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSimScenario>
+          }
+          groupBy: {
+            args: Prisma.SimScenarioGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SimScenarioGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SimScenarioCountArgs<ExtArgs>
+            result: $Utils.Optional<SimScenarioCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1551,6 +1641,7 @@ export namespace Prisma {
     academicRecord?: AcademicRecordOmit
     prediction?: PredictionOmit
     recommendation?: RecommendationOmit
+    simScenario?: SimScenarioOmit
   }
 
   /* Types for Logging */
@@ -11349,6 +11440,1011 @@ export namespace Prisma {
 
 
   /**
+   * Model SimScenario
+   */
+
+  export type AggregateSimScenario = {
+    _count: SimScenarioCountAggregateOutputType | null
+    _min: SimScenarioMinAggregateOutputType | null
+    _max: SimScenarioMaxAggregateOutputType | null
+  }
+
+  export type SimScenarioMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    label: string | null
+    createdAt: Date | null
+  }
+
+  export type SimScenarioMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    label: string | null
+    createdAt: Date | null
+  }
+
+  export type SimScenarioCountAggregateOutputType = {
+    id: number
+    userId: number
+    label: number
+    features: number
+    result: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type SimScenarioMinAggregateInputType = {
+    id?: true
+    userId?: true
+    label?: true
+    createdAt?: true
+  }
+
+  export type SimScenarioMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    label?: true
+    createdAt?: true
+  }
+
+  export type SimScenarioCountAggregateInputType = {
+    id?: true
+    userId?: true
+    label?: true
+    features?: true
+    result?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type SimScenarioAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SimScenario to aggregate.
+     */
+    where?: SimScenarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SimScenarios to fetch.
+     */
+    orderBy?: SimScenarioOrderByWithRelationInput | SimScenarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SimScenarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SimScenarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SimScenarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SimScenarios
+    **/
+    _count?: true | SimScenarioCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SimScenarioMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SimScenarioMaxAggregateInputType
+  }
+
+  export type GetSimScenarioAggregateType<T extends SimScenarioAggregateArgs> = {
+        [P in keyof T & keyof AggregateSimScenario]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSimScenario[P]>
+      : GetScalarType<T[P], AggregateSimScenario[P]>
+  }
+
+
+
+
+  export type SimScenarioGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SimScenarioWhereInput
+    orderBy?: SimScenarioOrderByWithAggregationInput | SimScenarioOrderByWithAggregationInput[]
+    by: SimScenarioScalarFieldEnum[] | SimScenarioScalarFieldEnum
+    having?: SimScenarioScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SimScenarioCountAggregateInputType | true
+    _min?: SimScenarioMinAggregateInputType
+    _max?: SimScenarioMaxAggregateInputType
+  }
+
+  export type SimScenarioGroupByOutputType = {
+    id: string
+    userId: string | null
+    label: string
+    features: JsonValue
+    result: JsonValue
+    createdAt: Date
+    _count: SimScenarioCountAggregateOutputType | null
+    _min: SimScenarioMinAggregateOutputType | null
+    _max: SimScenarioMaxAggregateOutputType | null
+  }
+
+  type GetSimScenarioGroupByPayload<T extends SimScenarioGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SimScenarioGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SimScenarioGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SimScenarioGroupByOutputType[P]>
+            : GetScalarType<T[P], SimScenarioGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SimScenarioSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    label?: boolean
+    features?: boolean
+    result?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["simScenario"]>
+
+  export type SimScenarioSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    label?: boolean
+    features?: boolean
+    result?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["simScenario"]>
+
+  export type SimScenarioSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    label?: boolean
+    features?: boolean
+    result?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["simScenario"]>
+
+  export type SimScenarioSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    label?: boolean
+    features?: boolean
+    result?: boolean
+    createdAt?: boolean
+  }
+
+  export type SimScenarioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "label" | "features" | "result" | "createdAt", ExtArgs["result"]["simScenario"]>
+
+  export type $SimScenarioPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SimScenario"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string | null
+      label: string
+      features: Prisma.JsonValue
+      result: Prisma.JsonValue
+      createdAt: Date
+    }, ExtArgs["result"]["simScenario"]>
+    composites: {}
+  }
+
+  type SimScenarioGetPayload<S extends boolean | null | undefined | SimScenarioDefaultArgs> = $Result.GetResult<Prisma.$SimScenarioPayload, S>
+
+  type SimScenarioCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SimScenarioFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SimScenarioCountAggregateInputType | true
+    }
+
+  export interface SimScenarioDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SimScenario'], meta: { name: 'SimScenario' } }
+    /**
+     * Find zero or one SimScenario that matches the filter.
+     * @param {SimScenarioFindUniqueArgs} args - Arguments to find a SimScenario
+     * @example
+     * // Get one SimScenario
+     * const simScenario = await prisma.simScenario.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SimScenarioFindUniqueArgs>(args: SelectSubset<T, SimScenarioFindUniqueArgs<ExtArgs>>): Prisma__SimScenarioClient<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SimScenario that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SimScenarioFindUniqueOrThrowArgs} args - Arguments to find a SimScenario
+     * @example
+     * // Get one SimScenario
+     * const simScenario = await prisma.simScenario.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SimScenarioFindUniqueOrThrowArgs>(args: SelectSubset<T, SimScenarioFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SimScenarioClient<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SimScenario that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SimScenarioFindFirstArgs} args - Arguments to find a SimScenario
+     * @example
+     * // Get one SimScenario
+     * const simScenario = await prisma.simScenario.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SimScenarioFindFirstArgs>(args?: SelectSubset<T, SimScenarioFindFirstArgs<ExtArgs>>): Prisma__SimScenarioClient<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SimScenario that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SimScenarioFindFirstOrThrowArgs} args - Arguments to find a SimScenario
+     * @example
+     * // Get one SimScenario
+     * const simScenario = await prisma.simScenario.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SimScenarioFindFirstOrThrowArgs>(args?: SelectSubset<T, SimScenarioFindFirstOrThrowArgs<ExtArgs>>): Prisma__SimScenarioClient<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SimScenarios that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SimScenarioFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SimScenarios
+     * const simScenarios = await prisma.simScenario.findMany()
+     * 
+     * // Get first 10 SimScenarios
+     * const simScenarios = await prisma.simScenario.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const simScenarioWithIdOnly = await prisma.simScenario.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SimScenarioFindManyArgs>(args?: SelectSubset<T, SimScenarioFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SimScenario.
+     * @param {SimScenarioCreateArgs} args - Arguments to create a SimScenario.
+     * @example
+     * // Create one SimScenario
+     * const SimScenario = await prisma.simScenario.create({
+     *   data: {
+     *     // ... data to create a SimScenario
+     *   }
+     * })
+     * 
+     */
+    create<T extends SimScenarioCreateArgs>(args: SelectSubset<T, SimScenarioCreateArgs<ExtArgs>>): Prisma__SimScenarioClient<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SimScenarios.
+     * @param {SimScenarioCreateManyArgs} args - Arguments to create many SimScenarios.
+     * @example
+     * // Create many SimScenarios
+     * const simScenario = await prisma.simScenario.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SimScenarioCreateManyArgs>(args?: SelectSubset<T, SimScenarioCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SimScenarios and returns the data saved in the database.
+     * @param {SimScenarioCreateManyAndReturnArgs} args - Arguments to create many SimScenarios.
+     * @example
+     * // Create many SimScenarios
+     * const simScenario = await prisma.simScenario.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SimScenarios and only return the `id`
+     * const simScenarioWithIdOnly = await prisma.simScenario.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SimScenarioCreateManyAndReturnArgs>(args?: SelectSubset<T, SimScenarioCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SimScenario.
+     * @param {SimScenarioDeleteArgs} args - Arguments to delete one SimScenario.
+     * @example
+     * // Delete one SimScenario
+     * const SimScenario = await prisma.simScenario.delete({
+     *   where: {
+     *     // ... filter to delete one SimScenario
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SimScenarioDeleteArgs>(args: SelectSubset<T, SimScenarioDeleteArgs<ExtArgs>>): Prisma__SimScenarioClient<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SimScenario.
+     * @param {SimScenarioUpdateArgs} args - Arguments to update one SimScenario.
+     * @example
+     * // Update one SimScenario
+     * const simScenario = await prisma.simScenario.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SimScenarioUpdateArgs>(args: SelectSubset<T, SimScenarioUpdateArgs<ExtArgs>>): Prisma__SimScenarioClient<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SimScenarios.
+     * @param {SimScenarioDeleteManyArgs} args - Arguments to filter SimScenarios to delete.
+     * @example
+     * // Delete a few SimScenarios
+     * const { count } = await prisma.simScenario.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SimScenarioDeleteManyArgs>(args?: SelectSubset<T, SimScenarioDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SimScenarios.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SimScenarioUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SimScenarios
+     * const simScenario = await prisma.simScenario.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SimScenarioUpdateManyArgs>(args: SelectSubset<T, SimScenarioUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SimScenarios and returns the data updated in the database.
+     * @param {SimScenarioUpdateManyAndReturnArgs} args - Arguments to update many SimScenarios.
+     * @example
+     * // Update many SimScenarios
+     * const simScenario = await prisma.simScenario.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SimScenarios and only return the `id`
+     * const simScenarioWithIdOnly = await prisma.simScenario.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SimScenarioUpdateManyAndReturnArgs>(args: SelectSubset<T, SimScenarioUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SimScenario.
+     * @param {SimScenarioUpsertArgs} args - Arguments to update or create a SimScenario.
+     * @example
+     * // Update or create a SimScenario
+     * const simScenario = await prisma.simScenario.upsert({
+     *   create: {
+     *     // ... data to create a SimScenario
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SimScenario we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SimScenarioUpsertArgs>(args: SelectSubset<T, SimScenarioUpsertArgs<ExtArgs>>): Prisma__SimScenarioClient<$Result.GetResult<Prisma.$SimScenarioPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SimScenarios.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SimScenarioCountArgs} args - Arguments to filter SimScenarios to count.
+     * @example
+     * // Count the number of SimScenarios
+     * const count = await prisma.simScenario.count({
+     *   where: {
+     *     // ... the filter for the SimScenarios we want to count
+     *   }
+     * })
+    **/
+    count<T extends SimScenarioCountArgs>(
+      args?: Subset<T, SimScenarioCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SimScenarioCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SimScenario.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SimScenarioAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SimScenarioAggregateArgs>(args: Subset<T, SimScenarioAggregateArgs>): Prisma.PrismaPromise<GetSimScenarioAggregateType<T>>
+
+    /**
+     * Group by SimScenario.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SimScenarioGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SimScenarioGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SimScenarioGroupByArgs['orderBy'] }
+        : { orderBy?: SimScenarioGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SimScenarioGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSimScenarioGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SimScenario model
+   */
+  readonly fields: SimScenarioFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SimScenario.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SimScenarioClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SimScenario model
+   */
+  interface SimScenarioFieldRefs {
+    readonly id: FieldRef<"SimScenario", 'String'>
+    readonly userId: FieldRef<"SimScenario", 'String'>
+    readonly label: FieldRef<"SimScenario", 'String'>
+    readonly features: FieldRef<"SimScenario", 'Json'>
+    readonly result: FieldRef<"SimScenario", 'Json'>
+    readonly createdAt: FieldRef<"SimScenario", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SimScenario findUnique
+   */
+  export type SimScenarioFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * Filter, which SimScenario to fetch.
+     */
+    where: SimScenarioWhereUniqueInput
+  }
+
+  /**
+   * SimScenario findUniqueOrThrow
+   */
+  export type SimScenarioFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * Filter, which SimScenario to fetch.
+     */
+    where: SimScenarioWhereUniqueInput
+  }
+
+  /**
+   * SimScenario findFirst
+   */
+  export type SimScenarioFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * Filter, which SimScenario to fetch.
+     */
+    where?: SimScenarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SimScenarios to fetch.
+     */
+    orderBy?: SimScenarioOrderByWithRelationInput | SimScenarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SimScenarios.
+     */
+    cursor?: SimScenarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SimScenarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SimScenarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SimScenarios.
+     */
+    distinct?: SimScenarioScalarFieldEnum | SimScenarioScalarFieldEnum[]
+  }
+
+  /**
+   * SimScenario findFirstOrThrow
+   */
+  export type SimScenarioFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * Filter, which SimScenario to fetch.
+     */
+    where?: SimScenarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SimScenarios to fetch.
+     */
+    orderBy?: SimScenarioOrderByWithRelationInput | SimScenarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SimScenarios.
+     */
+    cursor?: SimScenarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SimScenarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SimScenarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SimScenarios.
+     */
+    distinct?: SimScenarioScalarFieldEnum | SimScenarioScalarFieldEnum[]
+  }
+
+  /**
+   * SimScenario findMany
+   */
+  export type SimScenarioFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * Filter, which SimScenarios to fetch.
+     */
+    where?: SimScenarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SimScenarios to fetch.
+     */
+    orderBy?: SimScenarioOrderByWithRelationInput | SimScenarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SimScenarios.
+     */
+    cursor?: SimScenarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SimScenarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SimScenarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SimScenarios.
+     */
+    distinct?: SimScenarioScalarFieldEnum | SimScenarioScalarFieldEnum[]
+  }
+
+  /**
+   * SimScenario create
+   */
+  export type SimScenarioCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * The data needed to create a SimScenario.
+     */
+    data: XOR<SimScenarioCreateInput, SimScenarioUncheckedCreateInput>
+  }
+
+  /**
+   * SimScenario createMany
+   */
+  export type SimScenarioCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SimScenarios.
+     */
+    data: SimScenarioCreateManyInput | SimScenarioCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SimScenario createManyAndReturn
+   */
+  export type SimScenarioCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * The data used to create many SimScenarios.
+     */
+    data: SimScenarioCreateManyInput | SimScenarioCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SimScenario update
+   */
+  export type SimScenarioUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * The data needed to update a SimScenario.
+     */
+    data: XOR<SimScenarioUpdateInput, SimScenarioUncheckedUpdateInput>
+    /**
+     * Choose, which SimScenario to update.
+     */
+    where: SimScenarioWhereUniqueInput
+  }
+
+  /**
+   * SimScenario updateMany
+   */
+  export type SimScenarioUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SimScenarios.
+     */
+    data: XOR<SimScenarioUpdateManyMutationInput, SimScenarioUncheckedUpdateManyInput>
+    /**
+     * Filter which SimScenarios to update
+     */
+    where?: SimScenarioWhereInput
+    /**
+     * Limit how many SimScenarios to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SimScenario updateManyAndReturn
+   */
+  export type SimScenarioUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * The data used to update SimScenarios.
+     */
+    data: XOR<SimScenarioUpdateManyMutationInput, SimScenarioUncheckedUpdateManyInput>
+    /**
+     * Filter which SimScenarios to update
+     */
+    where?: SimScenarioWhereInput
+    /**
+     * Limit how many SimScenarios to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SimScenario upsert
+   */
+  export type SimScenarioUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * The filter to search for the SimScenario to update in case it exists.
+     */
+    where: SimScenarioWhereUniqueInput
+    /**
+     * In case the SimScenario found by the `where` argument doesn't exist, create a new SimScenario with this data.
+     */
+    create: XOR<SimScenarioCreateInput, SimScenarioUncheckedCreateInput>
+    /**
+     * In case the SimScenario was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SimScenarioUpdateInput, SimScenarioUncheckedUpdateInput>
+  }
+
+  /**
+   * SimScenario delete
+   */
+  export type SimScenarioDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+    /**
+     * Filter which SimScenario to delete.
+     */
+    where: SimScenarioWhereUniqueInput
+  }
+
+  /**
+   * SimScenario deleteMany
+   */
+  export type SimScenarioDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SimScenarios to delete
+     */
+    where?: SimScenarioWhereInput
+    /**
+     * Limit how many SimScenarios to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SimScenario without action
+   */
+  export type SimScenarioDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SimScenario
+     */
+    select?: SimScenarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SimScenario
+     */
+    omit?: SimScenarioOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -11506,6 +12602,18 @@ export namespace Prisma {
   export type RecommendationScalarFieldEnum = (typeof RecommendationScalarFieldEnum)[keyof typeof RecommendationScalarFieldEnum]
 
 
+  export const SimScenarioScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    label: 'label',
+    features: 'features',
+    result: 'result',
+    createdAt: 'createdAt'
+  };
+
+  export type SimScenarioScalarFieldEnum = (typeof SimScenarioScalarFieldEnum)[keyof typeof SimScenarioScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -11520,6 +12628,13 @@ export namespace Prisma {
   };
 
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -12457,6 +13572,63 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Recommendation"> | Date | string
   }
 
+  export type SimScenarioWhereInput = {
+    AND?: SimScenarioWhereInput | SimScenarioWhereInput[]
+    OR?: SimScenarioWhereInput[]
+    NOT?: SimScenarioWhereInput | SimScenarioWhereInput[]
+    id?: StringFilter<"SimScenario"> | string
+    userId?: StringNullableFilter<"SimScenario"> | string | null
+    label?: StringFilter<"SimScenario"> | string
+    features?: JsonFilter<"SimScenario">
+    result?: JsonFilter<"SimScenario">
+    createdAt?: DateTimeFilter<"SimScenario"> | Date | string
+  }
+
+  export type SimScenarioOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    label?: SortOrder
+    features?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SimScenarioWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SimScenarioWhereInput | SimScenarioWhereInput[]
+    OR?: SimScenarioWhereInput[]
+    NOT?: SimScenarioWhereInput | SimScenarioWhereInput[]
+    userId?: StringNullableFilter<"SimScenario"> | string | null
+    label?: StringFilter<"SimScenario"> | string
+    features?: JsonFilter<"SimScenario">
+    result?: JsonFilter<"SimScenario">
+    createdAt?: DateTimeFilter<"SimScenario"> | Date | string
+  }, "id">
+
+  export type SimScenarioOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    label?: SortOrder
+    features?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+    _count?: SimScenarioCountOrderByAggregateInput
+    _max?: SimScenarioMaxOrderByAggregateInput
+    _min?: SimScenarioMinOrderByAggregateInput
+  }
+
+  export type SimScenarioScalarWhereWithAggregatesInput = {
+    AND?: SimScenarioScalarWhereWithAggregatesInput | SimScenarioScalarWhereWithAggregatesInput[]
+    OR?: SimScenarioScalarWhereWithAggregatesInput[]
+    NOT?: SimScenarioScalarWhereWithAggregatesInput | SimScenarioScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SimScenario"> | string
+    userId?: StringNullableWithAggregatesFilter<"SimScenario"> | string | null
+    label?: StringWithAggregatesFilter<"SimScenario"> | string
+    features?: JsonWithAggregatesFilter<"SimScenario">
+    result?: JsonWithAggregatesFilter<"SimScenario">
+    createdAt?: DateTimeWithAggregatesFilter<"SimScenario"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     name?: string | null
@@ -13316,6 +14488,69 @@ export namespace Prisma {
     advisorNotes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SimScenarioCreateInput = {
+    id?: string
+    userId?: string | null
+    label: string
+    features: JsonNullValueInput | InputJsonValue
+    result: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type SimScenarioUncheckedCreateInput = {
+    id?: string
+    userId?: string | null
+    label: string
+    features: JsonNullValueInput | InputJsonValue
+    result: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type SimScenarioUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    features?: JsonNullValueInput | InputJsonValue
+    result?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SimScenarioUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    features?: JsonNullValueInput | InputJsonValue
+    result?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SimScenarioCreateManyInput = {
+    id?: string
+    userId?: string | null
+    label: string
+    features: JsonNullValueInput | InputJsonValue
+    result: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type SimScenarioUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    features?: JsonNullValueInput | InputJsonValue
+    result?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SimScenarioUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    label?: StringFieldUpdateOperationsInput | string
+    features?: JsonNullValueInput | InputJsonValue
+    result?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -14208,6 +15443,78 @@ export namespace Prisma {
     _min?: NestedEnumRecommendationStatusFilter<$PrismaModel>
     _max?: NestedEnumRecommendationStatusFilter<$PrismaModel>
   }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type SimScenarioCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    label?: SortOrder
+    features?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SimScenarioMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    label?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SimScenarioMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    label?: SortOrder
+    createdAt?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
 
   export type StudentCreateNestedOneWithoutUserInput = {
     create?: XOR<StudentCreateWithoutUserInput, StudentUncheckedCreateWithoutUserInput>
@@ -15010,6 +16317,29 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumRecommendationStatusFilter<$PrismaModel>
     _max?: NestedEnumRecommendationStatusFilter<$PrismaModel>
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type StudentCreateWithoutUserInput = {

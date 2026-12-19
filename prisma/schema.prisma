@@ -247,3 +247,12 @@ model Recommendation {
   @@index([status])
   @@map("recommendations")
 }
+
+model SimScenario {
+  id        String   @id @default(cuid())
+  userId    String?
+  label     String
+  features  Json
+  result    Json
+  createdAt DateTime @default(now())
+}

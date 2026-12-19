@@ -240,6 +240,15 @@ exports.Prisma.RecommendationScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SimScenarioScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  label: 'label',
+  features: 'features',
+  result: 'result',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -247,6 +256,10 @@ exports.Prisma.SortOrder = {
 
 exports.Prisma.NullableJsonNullValueInput = {
   DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.JsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
@@ -326,7 +339,8 @@ exports.Prisma.ModelName = {
   Student: 'Student',
   AcademicRecord: 'AcademicRecord',
   Prediction: 'Prediction',
-  Recommendation: 'Recommendation'
+  Recommendation: 'Recommendation',
+  SimScenario: 'SimScenario'
 };
 
 /**
