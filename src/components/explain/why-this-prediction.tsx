@@ -215,11 +215,29 @@ export function WhyThisPrediction({
         {/* Waterfall / Contribution Bar Chart */}
         <div className="lg:col-span-8 h-72 w-full">
           {loading ? (
-            <div className="flex h-full items-center justify-center text-sm text-slate-400">
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex h-full items-center justify-center text-sm text-slate-500"
+            >
               Computing SHAP feature contributions...
             </div>
+          ) : chartData.length === 0 ? (
+            <div className="flex h-full flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 p-6 text-center dark:border-white/10">
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                No SHAP explanation available yet
+              </p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Enter student details and run a prediction to view feature contributions.
+              </p>
+            </div>
           ) : (
-            <ResponsiveContainer width="100%" height="100%">
+            <figure className="h-full w-full">
+              <figcaption className="sr-only">
+                Horizontal bar chart showing positive and negative SHAP feature contributions to the
+                student&apos;s predicted academic outcome.
+              </figcaption>
+              <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={chartData}
                 layout="vertical"
@@ -259,6 +277,7 @@ export function WhyThisPrediction({
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
+            </figure>
           )}
         </div>
 
